@@ -255,11 +255,7 @@ mod imp {
 
     impl Contact {
         fn is_self(&self) -> bool {
-            if let Some(contact) = self.contact.borrow().as_ref() {
-                contact.uuid == self.manager.borrow().as_ref().unwrap().uuid()
-            } else {
-                false
-            }
+            self.obj().uuid() == self.manager.borrow().as_ref().unwrap().uuid()
         }
 
         fn title(&self) -> String {
