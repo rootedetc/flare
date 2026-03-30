@@ -37,6 +37,11 @@
   </description>
 
   <releases>
+    <release version="0.20.2" date="2026-03-30">
+      <description translate="no">
+        <p>HOTFIX</p> <ul> <li>Fix panic when trying to send a message to certain persons.</li> <li>Fix messages from oneself being displayed on the wrong side within certain chats.</li> </ul>
+      </description>
+    </release>
     <release version="0.20.1" date="2026-03-25">
       <description translate="no">
         <p>Added</p> <ul> <li>Added context information in the empty channel list.</li> <li>Application no longer prompts to select a channel when none are available.</li> <li>Wrapped channel list strings for i18n.</li> <li>Removed incorrect flow promise from the onboarding prompt.</li> </ul>
