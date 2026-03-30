@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### HOTFIX
 
 - Fix panic when trying to send a message to certain persons.
+- Fix messages from oneself being displayed on the wrong side within certain chats.
 
 ## [0.20.1] - 2026-03-25
 
