@@ -134,6 +134,7 @@ impl Contact {
             .borrow()
             .as_ref()
             .map(|c| ServiceId::Aci(c.uuid.into()))
+            .or(self.imp().uuid.borrow().map(|u| ServiceId::Aci(u.into())))
     }
 
     pub fn expire_timer(&self) -> u32 {
