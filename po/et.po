@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-03 17:08+0200\n"
-"PO-Revision-Date: 2026-02-21 15:09+0000\n"
+"PO-Revision-Date: 2026-04-04 23:09+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/flare/et/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.1-dev\n"
+"X-Generator: Weblate 5.17-dev\n"
 
 #. translators: One per line: How you want to be credited as a, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
 #: data/resources/ui/about.blp:13 src/gui/window.rs:410
@@ -60,23 +60,19 @@ msgid "Search"
 msgstr "Otsing"
 
 #: data/resources/ui/channel_list.blp:50
-#, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Add Conversation"
 msgid "No Conversations"
-msgstr "Lisa vestlus"
+msgstr "Vestlusi pole"
 
 #: data/resources/ui/channel_list.blp:51
-#, fuzzy
-#| msgctxt "shortcut window"
-#| msgid "Load more messages"
 msgid "Waiting for messages"
-msgstr "Laadi veel sõnumeid"
+msgstr "Ootan sõnumeid"
 
 #: data/resources/ui/channel_list.blp:87
 msgid ""
 "Conversations you start or receive after linking this device will appear here"
 msgstr ""
+"Peale selle seadme sidumist algatatud ja vastuvõetud vestlused saavad olema "
+"nähtaval siin"
 
 #: data/resources/ui/channel_messages.blp:29
 msgid "No Channel Selected"
@@ -251,13 +247,11 @@ msgstr "Ava rakendusega…"
 
 #: data/resources/ui/message_item.blp:84
 msgid "This message is currently being sent"
-msgstr ""
+msgstr "See sõnum on hetkel saatmisel"
 
 #: data/resources/ui/message_item.blp:95
-#, fuzzy
-#| msgid "Sending a message failed."
 msgid "Sending this message failed"
-msgstr "Sõnumit ei õnnestunud saata."
+msgstr "Seda sõnumit ei õnnestunud saata"
 
 #: data/resources/ui/new_channel_dialog.blp:13
 msgid "New Chat"
@@ -443,10 +437,8 @@ msgstr ""
 "põhiseadmega. Seda režiimi on põhjalikult testitud ja ta üldjoontes toimib."
 
 #: data/resources/ui/setup_window.blp:137
-#, fuzzy
-#| msgid "Primary Device (Experimental)"
 msgid "Primary Device (Currently Broken)"
-msgstr "Põhiseade (katseline)"
+msgstr "Põhiseade (hetkel katki)"
 
 #: data/resources/ui/setup_window.blp:142
 msgid ""
@@ -471,6 +463,10 @@ msgid ""
 "the latest version to use Flare. See <a href=\"https://github.com/"
 "whisperfish/presage/issues/371\">this issue</a> for more information."
 msgstr ""
+"Flare'i lisamine põhiseadmeks hetkel ei tööta. Registreerimiseks palun "
+"ajutisel paigalda Flare'i rakenduse vanem versioon 0.18.1 ning seejärel "
+"uuenda viimase versioonini. Lisateavet leiad <a href=\"https://github.com/"
+"whisperfish/presage/issues/371\">siit veakirjeldusest</a>."
 
 #: data/resources/ui/setup_window.blp:199
 msgid ""
@@ -596,19 +592,13 @@ msgid "Finished"
 msgstr "Valmis"
 
 #: data/resources/ui/setup_window.blp:504
-#, fuzzy
-#| msgid ""
-#| "Flare is almost ready, it is waiting for contacts to finish syncing. This "
-#| "may take a few seconds, you can start to use Flare once the contacts are "
-#| "synced. A few final notes before you start using Flare:"
 msgid ""
 "Flare is almost ready, it will now attempt to sync your contacts. A few "
 "final notes before you start using Flare:"
 msgstr ""
 "Flare on praktiliselt töövalmis, vaid kontaktide sünkroniseerimine on "
-"lõpetamisel. Selleks võib kuluda mõni sekund ja peale sünkroniseerimist saad "
-"Flare'iga toimetama hakata. Enne, kui alustad Flare'i kasutamist, siis siin "
-"on viimased märkused:"
+"lõpetamisel. Enne, kui alustad Flare'i kasutamist, siis siin on viimased "
+"märkused:"
 
 #: data/resources/ui/setup_window.blp:514
 msgid "Known Bugs"
@@ -754,10 +744,8 @@ msgid "Insert emoji"
 msgstr "Lisa emoji"
 
 #: data/resources/ui/window.blp:42
-#, fuzzy
-#| msgid "Voice Messages"
 msgid "Loading Messages"
-msgstr "Häälsõnumid"
+msgstr "Laadin sõnumeid"
 
 #: data/resources/ui/window.blp:57
 msgid "Channel list"
@@ -801,12 +789,10 @@ msgid "is typing"
 msgstr "kirjutab"
 
 #: src/backend/channel.rs:838
-#, fuzzy
-#| msgid "is typing"
 msgid "{} is typing"
 msgid_plural "{} are typing"
-msgstr[0] "kirjutab"
-msgstr[1] "kirjutab"
+msgstr[0] "{} kirjutab"
+msgstr[1] "{} kirjutavad"
 
 #: src/backend/contact.rs:213 src/backend/contact.rs:291
 msgid "Unknown contact"
@@ -913,11 +899,8 @@ msgid "Receiving a message failed."
 msgstr "Sõnumit ei õnnestunud vastu võtta."
 
 #: src/error.rs:164
-#, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Add an attachment"
 msgid "Failed to upload an attachment"
-msgstr "Lisa manus"
+msgstr "Manuse üleslaadimine ei õnnestunud"
 
 #: src/error.rs:170
 msgid ""
@@ -1082,13 +1065,11 @@ msgstr "Järgnevaga kustutad kohalikust seadmest kõik selle kanali sõnumid"
 
 #: src/gui/window.rs:786
 msgid "Loading messages from: {date}"
-msgstr ""
+msgstr "Laadin sõnumeid kuupäevast: {date}"
 
 #: src/gui/window.rs:791
-#, fuzzy
-#| msgid "Unlink but keep messages"
 msgid "Preparing to receive messages"
-msgstr "Eemalda seotud seade, aga säilita sõnumid"
+msgstr "Valmistun sõnumite vastuvõtmiseks"
 
 #. Translators: Flare summary in metainfo.
 #: data/de.schmidhuberj.Flare.desktop.in.in:5
