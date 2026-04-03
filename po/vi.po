@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-19 13:15+0100\n"
+"POT-Creation-Date: 2026-04-03 17:08+0200\n"
 "PO-Revision-Date: 2026-02-13 05:09+0000\n"
 "Last-Translator: Loc Huynh <huynhloc.contact@gmail.com>\n"
 "Language-Team: Vietnamese <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -20,14 +20,14 @@ msgstr ""
 "X-Generator: Weblate 5.16-dev\n"
 
 #. translators: One per line: How you want to be credited as a, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
-#: data/resources/ui/about.blp:13 src/gui/window.rs:368
+#: data/resources/ui/about.blp:13 src/gui/window.rs:410
 msgid "translator-credits"
 msgstr ""
 "Vietnam Linux L10n <https://github.com/linux-l10n-vi>\n"
 "Loc Huynh <https://github.com/hthienloc>"
 
 #: data/resources/ui/channel_info_dialog.blp:54
-#: data/resources/ui/setup_window.blp:369
+#: data/resources/ui/setup_window.blp:377
 msgid "Phone Number"
 msgstr "Số điện thoại"
 
@@ -56,65 +56,84 @@ msgstr "Ngoại tuyến"
 msgid "Search"
 msgstr "Tìm kiếm"
 
-#: data/resources/ui/channel_list.blp:26 data/resources/ui/window.blp:61
+#: data/resources/ui/channel_list.blp:26 data/resources/ui/window.blp:93
 msgctxt "accessibility"
 msgid "Search"
 msgstr "Tìm kiếm"
 
-#: data/resources/ui/channel_messages.blp:21
+#: data/resources/ui/channel_list.blp:50
+#, fuzzy
+#| msgctxt "accessibility"
+#| msgid "Add Conversation"
+msgid "No Conversations"
+msgstr "Thêm cuộc trò chuyện"
+
+#: data/resources/ui/channel_list.blp:51
+#, fuzzy
+#| msgctxt "shortcut window"
+#| msgid "Load more messages"
+msgid "Waiting for messages"
+msgstr "Tải thêm tin nhắn"
+
+#: data/resources/ui/channel_list.blp:87
+msgid ""
+"Conversations you start or receive after linking this device will appear here"
+msgstr ""
+
+#: data/resources/ui/channel_messages.blp:29
 msgid "No Channel Selected"
 msgstr "Không có kênh nào được chọn"
 
-#: data/resources/ui/channel_messages.blp:22
+#: data/resources/ui/channel_messages.blp:30
 msgid "Select a channel"
 msgstr "Chọn một kênh"
 
-#: data/resources/ui/channel_messages.blp:182
+#: data/resources/ui/channel_messages.blp:192
 msgctxt "accessibility"
 msgid "Remove the reply"
 msgstr "Xóa câu trả lời"
 
-#: data/resources/ui/channel_messages.blp:185
+#: data/resources/ui/channel_messages.blp:195
 msgctxt "tooltip"
 msgid "Remove reply"
 msgstr "Xóa câu trả lời"
 
-#: data/resources/ui/channel_messages.blp:205
+#: data/resources/ui/channel_messages.blp:215
 msgctxt "accessibility"
 msgid "Remove an attachment"
 msgstr "Xóa phần đính kèm"
 
-#: data/resources/ui/channel_messages.blp:208
+#: data/resources/ui/channel_messages.blp:218
 msgctxt "tooltip"
 msgid "Remove attachment"
 msgstr "Xóa tệp đính kèm"
 
-#: data/resources/ui/channel_messages.blp:230
+#: data/resources/ui/channel_messages.blp:240
 msgctxt "accessibility"
 msgid "Add an attachment"
 msgstr "Thêm tệp đính kèm"
 
-#: data/resources/ui/channel_messages.blp:238
+#: data/resources/ui/channel_messages.blp:248
 msgctxt "tooltip"
 msgid "Add attachment"
 msgstr "Thêm tệp đính kèm"
 
-#: data/resources/ui/channel_messages.blp:255
+#: data/resources/ui/channel_messages.blp:265
 msgctxt "accessibility"
 msgid "Message input"
 msgstr "Nhập tin nhắn"
 
-#: data/resources/ui/channel_messages.blp:261
+#: data/resources/ui/channel_messages.blp:271
 msgctxt "tooltip"
 msgid "Message input"
 msgstr "Nhập tin nhắn"
 
-#: data/resources/ui/channel_messages.blp:273
+#: data/resources/ui/channel_messages.blp:283
 msgctxt "accessibility"
 msgid "Send"
 msgstr "Gửi"
 
-#: data/resources/ui/channel_messages.blp:277
+#: data/resources/ui/channel_messages.blp:287
 msgctxt "tooltip"
 msgid "Send"
 msgstr "Gửi"
@@ -124,7 +143,7 @@ msgid "Unlink Device"
 msgstr "Hủy liên kết thiết bị"
 
 #: data/resources/ui/dialog_clear_messages.blp:5
-#: data/resources/ui/window.blp:168
+#: data/resources/ui/window.blp:203
 msgid "Clear messages"
 msgstr "Xóa tin nhắn"
 
@@ -139,7 +158,7 @@ msgstr ""
 #: data/resources/ui/dialog_clear_messages.blp:11
 #: data/resources/ui/dialog_unlink.blp:11
 #: data/resources/ui/linked_devices_window.blp:78
-#: src/gui/linked_devices_window.rs:139 src/gui/window.rs:416
+#: src/gui/linked_devices_window.rs:139 src/gui/window.rs:458
 msgid "Cancel"
 msgstr "Hủy"
 
@@ -147,7 +166,7 @@ msgstr "Hủy"
 msgid "Clear"
 msgstr "Xóa"
 
-#: data/resources/ui/dialog_unlink.blp:5 data/resources/ui/window.blp:157
+#: data/resources/ui/dialog_unlink.blp:5 data/resources/ui/window.blp:192
 #: src/gui/linked_devices_window.rs:138
 msgid "Unlink"
 msgstr "Hủy Liên Kết"
@@ -178,7 +197,7 @@ msgstr "Lỗi"
 msgid "Please consider reporting this error."
 msgstr "Vui lòng xem xét việc báo cáo lỗi này."
 
-#: data/resources/ui/error_dialog.blp:43 data/resources/ui/setup_window.blp:480
+#: data/resources/ui/error_dialog.blp:43 data/resources/ui/setup_window.blp:488
 #: data/resources/ui/submit_captcha_dialog.blp:28
 msgid "Close"
 msgstr "Đóng"
@@ -188,7 +207,7 @@ msgid "Report"
 msgstr "Báo cáo"
 
 #: data/resources/ui/linked_devices_window.blp:13
-#: data/resources/ui/window.blp:162
+#: data/resources/ui/window.blp:197
 msgid "Linked Devices"
 msgstr "Thiết bị được liên kết"
 
@@ -232,11 +251,21 @@ msgstr "Lưu dưới dạng…"
 msgid "Open with…"
 msgstr "Mở bằng…"
 
+#: data/resources/ui/message_item.blp:84
+msgid "This message is currently being sent"
+msgstr ""
+
+#: data/resources/ui/message_item.blp:95
+#, fuzzy
+#| msgid "Sending a message failed."
+msgid "Sending this message failed"
+msgstr "Gửi tin nhắn không thành công."
+
 #: data/resources/ui/new_channel_dialog.blp:13
 msgid "New Chat"
 msgstr "Trò chuyện mới"
 
-#: data/resources/ui/new_channel_dialog.blp:19 data/resources/ui/window.blp:49
+#: data/resources/ui/new_channel_dialog.blp:19 data/resources/ui/window.blp:81
 msgctxt "accessibility"
 msgid "Menu"
 msgstr "Menu"
@@ -384,26 +413,26 @@ msgstr ""
 msgid "Setup Primary Device or Link Device?"
 msgstr "Thiết lập thiết bị chính hoặc thiết bị liên kết?"
 
-#: data/resources/ui/setup_window.blp:85 data/resources/ui/setup_window.blp:316
-#: data/resources/ui/setup_window.blp:323
+#: data/resources/ui/setup_window.blp:85 data/resources/ui/setup_window.blp:324
+#: data/resources/ui/setup_window.blp:331
 msgid "Primary Device"
 msgstr "Thiết bị chính"
 
-#: data/resources/ui/setup_window.blp:96 data/resources/ui/setup_window.blp:150
-#: data/resources/ui/setup_window.blp:157
-#: data/resources/ui/setup_window.blp:174
+#: data/resources/ui/setup_window.blp:97 data/resources/ui/setup_window.blp:158
+#: data/resources/ui/setup_window.blp:165
+#: data/resources/ui/setup_window.blp:182
 msgid "Link Device"
 msgstr "Liên kết thiết bị"
 
-#: data/resources/ui/setup_window.blp:111
+#: data/resources/ui/setup_window.blp:112
 msgid "You can use Flare either as a primary or secondary device."
 msgstr "Bạn có thể sử dụng Flare làm thiết bị chính hoặc phụ."
 
-#: data/resources/ui/setup_window.blp:121
+#: data/resources/ui/setup_window.blp:122
 msgid "Linked Device (Recommended)"
 msgstr "Thiết Bị Được Liên Kết (Được Khuyến Nghị)"
 
-#: data/resources/ui/setup_window.blp:126
+#: data/resources/ui/setup_window.blp:127
 msgid ""
 "Flare can be an application linked to your primary device, similar to the "
 "official Signal Desktop. This mode has been more extensively tested and "
@@ -413,11 +442,13 @@ msgstr ""
 "tự như Signal Desktop chính thức. Chế độ này đã được thử nghiệm rộng rãi hơn "
 "và hầu hết đều hoạt động."
 
-#: data/resources/ui/setup_window.blp:136
-msgid "Primary Device (Experimental)"
+#: data/resources/ui/setup_window.blp:137
+#, fuzzy
+#| msgid "Primary Device (Experimental)"
+msgid "Primary Device (Currently Broken)"
 msgstr "Thiết bị chính (Thử nghiệm)"
 
-#: data/resources/ui/setup_window.blp:141
+#: data/resources/ui/setup_window.blp:142
 msgid ""
 "Flare can act as a primary device, similar to the official Signal "
 "applications on Android or IOS. This mode is currently experimental in "
@@ -433,7 +464,15 @@ msgstr ""
 "diện của mình cũng như để bắt đầu trò chuyện với người khác (cả hai điều này "
 "đều chưa thể thực hiện được trong Flare)."
 
-#: data/resources/ui/setup_window.blp:191
+#: data/resources/ui/setup_window.blp:148
+msgid ""
+"Setting up Flare as a primary device is currently broken. Please downgrade "
+"Flare to version 0.18.1 temporarily to register, and afterwards update to "
+"the latest version to use Flare. See <a href=\"https://github.com/"
+"whisperfish/presage/issues/371\">this issue</a> for more information."
+msgstr ""
+
+#: data/resources/ui/setup_window.blp:199
 msgid ""
 "For linking as a secondary device, Flare will need a device name that will "
 "be shown in the official application."
@@ -441,21 +480,21 @@ msgstr ""
 "Để liên kết dưới dạng thiết bị phụ, Flare sẽ cần tên thiết bị hiển thị trong "
 "ứng dụng chính thức."
 
-#: data/resources/ui/setup_window.blp:202
+#: data/resources/ui/setup_window.blp:210
 msgid "Device Name"
 msgstr "Tên thiết bị"
 
-#: data/resources/ui/setup_window.blp:206
-#: data/resources/ui/setup_window.blp:377
+#: data/resources/ui/setup_window.blp:214
+#: data/resources/ui/setup_window.blp:385
 msgid "Developer Options"
 msgstr "Tùy chọn nhà phát triển"
 
-#: data/resources/ui/setup_window.blp:209
-#: data/resources/ui/setup_window.blp:380
+#: data/resources/ui/setup_window.blp:217
+#: data/resources/ui/setup_window.blp:388
 msgid "Signal Servers"
 msgstr "Máy chủ Signal"
 
-#: data/resources/ui/setup_window.blp:215
+#: data/resources/ui/setup_window.blp:223
 msgid ""
 "The next page will show a QR code which has to be scanned from the primary "
 "device. Note that you only have a timeframe of about one minute to scan the "
@@ -466,34 +505,34 @@ msgstr ""
 "rằng bạn chỉ có khoảng thời gian khoảng một phút để quét mã, vì vậy vui lòng "
 "chuẩn bị sẵn đơn đăng ký chính thức để quét mã QR."
 
-#: data/resources/ui/setup_window.blp:224
-#: data/resources/ui/setup_window.blp:236
-#: data/resources/ui/setup_window.blp:290
+#: data/resources/ui/setup_window.blp:232
+#: data/resources/ui/setup_window.blp:244
+#: data/resources/ui/setup_window.blp:298
 msgid "Link device"
 msgstr "Liên kết thiết bị"
 
-#: data/resources/ui/setup_window.blp:241
+#: data/resources/ui/setup_window.blp:249
 msgid "Scan Code"
 msgstr "Quét mã"
 
-#: data/resources/ui/setup_window.blp:242
+#: data/resources/ui/setup_window.blp:250
 msgid "Scan this code with another Signal app logged into your account."
 msgstr ""
 "Quét mã này bằng ứng dụng Signal khác đã đăng nhập vào tài khoản của bạn."
 
-#: data/resources/ui/setup_window.blp:269
+#: data/resources/ui/setup_window.blp:277
 msgid "Link without scanning"
 msgstr "Liên kết mà không cần quét"
 
-#: data/resources/ui/setup_window.blp:279
+#: data/resources/ui/setup_window.blp:287
 msgid "Manual linking"
 msgstr "Liên kết thủ công"
 
-#: data/resources/ui/setup_window.blp:295
+#: data/resources/ui/setup_window.blp:303
 msgid "Manual Linking"
 msgstr "Liên kết thủ công"
 
-#: data/resources/ui/setup_window.blp:296
+#: data/resources/ui/setup_window.blp:304
 msgid ""
 "If your device can't scan the QR code, you can manually enter the link "
 "provided here"
@@ -501,15 +540,15 @@ msgstr ""
 "Nếu thiết bị của bạn không quét được mã QR, bạn có thể nhập thủ công liên "
 "kết được cung cấp tại đây"
 
-#: data/resources/ui/setup_window.blp:307
+#: data/resources/ui/setup_window.blp:315
 msgid "Copy to clipboard"
 msgstr "Sao chép vào bộ nhớ tạm"
 
-#: data/resources/ui/setup_window.blp:340
+#: data/resources/ui/setup_window.blp:348
 msgid "Continue"
 msgstr "Tiếp tục"
 
-#: data/resources/ui/setup_window.blp:357
+#: data/resources/ui/setup_window.blp:365
 msgid ""
 "For registering as a primary device, Flare will need your phone number and a "
 "completion of the captcha. Please give the phone number in international "
@@ -527,12 +566,12 @@ msgstr ""
 "vào trường bên dưới. Lưu ý rằng hình ảnh xác thực này chỉ có hiệu lực trong "
 "khoảng một phút, vì vậy hãy tiến hành nhanh chóng."
 
-#: data/resources/ui/setup_window.blp:373
+#: data/resources/ui/setup_window.blp:381
 #: data/resources/ui/submit_captcha_dialog.blp:20
 msgid "Captcha"
 msgstr "Captcha"
 
-#: data/resources/ui/setup_window.blp:386
+#: data/resources/ui/setup_window.blp:394
 msgid ""
 "After submitting this information, you will get a SMS from Signal with a "
 "verification code. Insert this verification code on the next page."
@@ -540,38 +579,42 @@ msgstr ""
 "Sau khi gửi thông tin này, bạn sẽ nhận được SMS từ Signal kèm theo mã xác "
 "minh. Chèn mã xác minh này vào trang tiếp theo."
 
-#: data/resources/ui/setup_window.blp:396
 #: data/resources/ui/setup_window.blp:404
-#: data/resources/ui/setup_window.blp:421
-#: data/resources/ui/setup_window.blp:447
+#: data/resources/ui/setup_window.blp:412
+#: data/resources/ui/setup_window.blp:429
+#: data/resources/ui/setup_window.blp:455
 msgid "Confirm"
 msgstr "Xác nhận"
 
-#: data/resources/ui/setup_window.blp:437
+#: data/resources/ui/setup_window.blp:445
 msgid "Insert the verification code you received from Signal here."
 msgstr "Chèn mã xác minh bạn nhận được từ Signal vào đây."
 
-#: data/resources/ui/setup_window.blp:455
 #: data/resources/ui/setup_window.blp:463
+#: data/resources/ui/setup_window.blp:471
 msgid "Finished"
 msgstr "Hoàn thành"
 
-#: data/resources/ui/setup_window.blp:496
+#: data/resources/ui/setup_window.blp:504
+#, fuzzy
+#| msgid ""
+#| "Flare is almost ready, it is waiting for contacts to finish syncing. This "
+#| "may take a few seconds, you can start to use Flare once the contacts are "
+#| "synced. A few final notes before you start using Flare:"
 msgid ""
-"Flare is almost ready, it is waiting for contacts to finish syncing. This "
-"may take a few seconds, you can start to use Flare once the contacts are "
-"synced. A few final notes before you start using Flare:"
+"Flare is almost ready, it will now attempt to sync your contacts. A few "
+"final notes before you start using Flare:"
 msgstr ""
 "Flare gần như đã sẵn sàng, nó đang chờ các liên hệ đồng bộ hóa xong. Quá "
 "trình này có thể mất vài giây, bạn có thể bắt đầu sử dụng Flare sau khi danh "
 "bạ được đồng bộ hóa. Một số lưu ý cuối cùng trước khi bạn bắt đầu sử dụng "
 "Flare:"
 
-#: data/resources/ui/setup_window.blp:506
+#: data/resources/ui/setup_window.blp:514
 msgid "Known Bugs"
 msgstr "Lỗi đã biết"
 
-#: data/resources/ui/setup_window.blp:511
+#: data/resources/ui/setup_window.blp:519
 msgid ""
 "Due to an upstream bug, most synced contacts display as \"Unknown Contact\" "
 "or only with the phone number. After receiving messages from those contacts "
@@ -592,11 +635,11 @@ msgstr ""
 "đầy đủ các lỗi, hãy truy cập <a href=\"https://gitlab.com/schmiddi-on-mobile/"
 "flare/-/issues/?label_name%5B%5D=bug\">trình theo dõi vấn đề</a>."
 
-#: data/resources/ui/setup_window.blp:522
+#: data/resources/ui/setup_window.blp:530
 msgid "Contact"
 msgstr "Liên hệ"
 
-#: data/resources/ui/setup_window.blp:527
+#: data/resources/ui/setup_window.blp:535
 msgid ""
 "Want to leave some feedback about Flare, or just talk a little bit? Our <a "
 "href=\"https://matrix.to/#/#flare-signal:matrix.org\">Matrix room</a> is "
@@ -606,68 +649,68 @@ msgstr ""
 "href=\"https://matrix.to/#/#flare-signal:matrix.org\">Phòng Matrix</a> của "
 "chúng tôi mở cửa cho tất cả mọi người."
 
-#: data/resources/ui/shortcuts.blp:11
+#: data/resources/ui/shortcuts.blp:6
 msgctxt "shortcut window"
 msgid "General"
 msgstr "Tổng quan"
 
-#: data/resources/ui/shortcuts.blp:14
+#: data/resources/ui/shortcuts.blp:9
 msgctxt "shortcut window"
 msgid "Show shortcuts"
 msgstr "Hiển thị phím tắt"
 
-#: data/resources/ui/shortcuts.blp:19
+#: data/resources/ui/shortcuts.blp:14
 msgctxt "shortcut window"
 msgid "Go to settings"
 msgstr "Đi tới cài đặt"
 
-#: data/resources/ui/shortcuts.blp:24
+#: data/resources/ui/shortcuts.blp:19
 msgctxt "shortcut window"
 msgid "Go to about page"
 msgstr "Tới trang giới thiệu"
 
-#: data/resources/ui/shortcuts.blp:29
+#: data/resources/ui/shortcuts.blp:24
 msgctxt "shortcut window"
 msgid "Open menu"
 msgstr "Mở menu"
 
-#: data/resources/ui/shortcuts.blp:34
+#: data/resources/ui/shortcuts.blp:29
 msgctxt "shortcut window"
 msgid "Close window"
 msgstr "Đóng cửa sổ"
 
-#: data/resources/ui/shortcuts.blp:40
+#: data/resources/ui/shortcuts.blp:35
 msgctxt "shortcut window"
 msgid "Channels"
 msgstr "Kênh"
 
-#: data/resources/ui/shortcuts.blp:43
+#: data/resources/ui/shortcuts.blp:38
 msgctxt "shortcut window"
 msgid "Go to channel 1…9"
 msgstr "Chuyển đến kênh 1…9"
 
-#: data/resources/ui/shortcuts.blp:48
+#: data/resources/ui/shortcuts.blp:43
 msgctxt "shortcut window"
 msgid "Search in channels"
 msgstr "Tìm kiếm trong các kênh"
 
-#: data/resources/ui/shortcuts.blp:53
+#: data/resources/ui/shortcuts.blp:48
 msgctxt "shortcut window"
 msgid "Upload attachment"
 msgstr "Tải lên tệp đính kèm"
 
-#: data/resources/ui/shortcuts.blp:58
+#: data/resources/ui/shortcuts.blp:53
 msgctxt "shortcut window"
 msgid "Focus the text input box"
 msgstr "Tập trung vào hộp nhập văn bản"
 
-#: data/resources/ui/shortcuts.blp:63
+#: data/resources/ui/shortcuts.blp:58
 msgctxt "shortcut window"
 msgid "Load more messages"
 msgstr "Tải thêm tin nhắn"
 
 #: data/resources/ui/submit_captcha_dialog.blp:5
-#: data/resources/ui/window.blp:173
+#: data/resources/ui/window.blp:208
 msgid "Submit Captcha"
 msgstr "Gửi Captcha"
 
@@ -708,52 +751,65 @@ msgctxt "tooltip"
 msgid "Insert emoji"
 msgstr "Chèn biểu tượng cảm xúc"
 
-#: data/resources/ui/window.blp:25
+#: data/resources/ui/window.blp:42
+#, fuzzy
+#| msgid "Voice Messages"
+msgid "Loading Messages"
+msgstr "Tin nhắn thoại"
+
+#: data/resources/ui/window.blp:57
 msgid "Channel list"
 msgstr "Danh sách kênh"
 
-#: data/resources/ui/window.blp:38
+#: data/resources/ui/window.blp:70
 msgctxt "accessibility"
 msgid "Add Conversation"
 msgstr "Thêm cuộc trò chuyện"
 
-#: data/resources/ui/window.blp:79
+#: data/resources/ui/window.blp:111
 msgid "Chat"
 msgstr "Trò chuyện"
 
-#: data/resources/ui/window.blp:123 src/gui/channel_item.rs:59
-msgid "is typing"
-msgstr "đang gõ"
-
-#: data/resources/ui/window.blp:152
+#: data/resources/ui/window.blp:187
 msgid "Settings"
 msgstr "Cài đặt"
 
-#: data/resources/ui/window.blp:178
+#: data/resources/ui/window.blp:213
 msgid "Synchronize Contacts"
 msgstr "Đồng bộ hóa danh bạ"
 
-#: data/resources/ui/window.blp:183
+#: data/resources/ui/window.blp:218
 msgid "Keybindings"
 msgstr "Tổ hợp phím"
 
-#: data/resources/ui/window.blp:188
+#: data/resources/ui/window.blp:223
 msgid "About"
 msgstr "Giới thiệu về"
 
-#: data/resources/ui/window.blp:193
+#: data/resources/ui/window.blp:228
 msgid "Quit"
 msgstr "Thoát"
 
-#: src/backend/channel.rs:558 src/backend/channel.rs:699
+#: src/backend/channel.rs:589 src/backend/channel.rs:773
 msgid "Note to self"
 msgstr "Lưu ý cho bản thân"
 
-#: src/backend/contact.rs:212 src/backend/contact.rs:294
+#: src/backend/channel.rs:828
+msgid "is typing"
+msgstr "đang gõ"
+
+#: src/backend/channel.rs:838
+#, fuzzy
+#| msgid "is typing"
+msgid "{} is typing"
+msgid_plural "{} are typing"
+msgstr[0] "đang gõ"
+
+#: src/backend/contact.rs:213 src/backend/contact.rs:291
 msgid "Unknown contact"
 msgstr "Địa chỉ liên hệ không xác định"
 
-#: src/backend/manager.rs:429
+#: src/backend/manager.rs:466
 msgid "You"
 msgstr "Bạn"
 
@@ -781,51 +837,51 @@ msgstr "Cuộc gọi bị từ chối"
 msgid "Unanswered call"
 msgstr "Cuộc gọi không được trả lời"
 
-#: src/backend/message/reaction_message.rs:72
+#: src/backend/message/reaction_message.rs:79
 msgid "{sender} reacted {emoji} to a message."
 msgstr "{sender} đã phản hồi {emoji} với tin nhắn."
 
-#: src/backend/message/reaction_message.rs:80
+#: src/backend/message/reaction_message.rs:87
 msgid "Reacted {emoji} to a message."
 msgstr "Đã phản ứng {emoji} với tin nhắn."
 
-#: src/backend/message/text_message.rs:410
+#: src/backend/message/text_message.rs:428
 msgid "Sent an image"
 msgid_plural "Sent {} images"
 msgstr[0] "Đã gửi {} hình ảnh"
 
-#: src/backend/message/text_message.rs:412
+#: src/backend/message/text_message.rs:430
 msgid "Sent an video"
 msgid_plural "Sent {} videos"
 msgstr[0] "Đã gửi {} video"
 
-#: src/backend/message/text_message.rs:415
+#: src/backend/message/text_message.rs:433
 msgid "Sent a voice message"
 msgid_plural "Sent {} voice messages"
 msgstr[0] "Đã gửi {} tin nhắn thoại"
 
-#: src/backend/message/text_message.rs:420
+#: src/backend/message/text_message.rs:438
 msgid "Sent a file"
 msgid_plural "Sent {} files"
 msgstr[0] "Đã gửi tệp {}"
 
-#: src/error.rs:124
+#: src/error.rs:131
 msgid "I/O Error."
 msgstr "Lỗi vào/ra."
 
-#: src/error.rs:128
+#: src/error.rs:135
 msgid "There does not seem to be a connection to the internet available."
 msgstr "Dường như không có kết nối Internet."
 
-#: src/error.rs:131
+#: src/error.rs:138
 msgid "Something glib-related failed."
 msgstr "Một cái gì đó liên quan đến glib đã thất bại."
 
-#: src/error.rs:134
+#: src/error.rs:141
 msgid "The communication with libsecret failed."
 msgstr "Giao tiếp với libsecret không thành công."
 
-#: src/error.rs:140
+#: src/error.rs:147
 msgid ""
 "The backend database failed. Please restart the application or delete the "
 "database and relink the application."
@@ -833,7 +889,7 @@ msgstr ""
 "Cơ sở dữ liệu phụ trợ không thành công. Vui lòng khởi động lại ứng dụng hoặc "
 "xóa cơ sở dữ liệu và liên kết lại ứng dụng."
 
-#: src/error.rs:147
+#: src/error.rs:154
 msgid ""
 "You do not seem to be authorized with Signal. Please delete the database and "
 "relink the application."
@@ -841,45 +897,52 @@ msgstr ""
 "Có vẻ như bạn không được ủy quyền với Signal. Vui lòng xóa cơ sở dữ liệu và "
 "liên kết lại ứng dụng."
 
-#: src/error.rs:151
+#: src/error.rs:158
 msgid "Sending a message failed."
 msgstr "Gửi tin nhắn không thành công."
 
-#: src/error.rs:154
+#: src/error.rs:161
 msgid "Receiving a message failed."
 msgstr "Nhận được tin nhắn không thành công."
 
-#: src/error.rs:160
+#: src/error.rs:164
+#, fuzzy
+#| msgctxt "accessibility"
+#| msgid "Add an attachment"
+msgid "Failed to upload an attachment"
+msgstr "Thêm tệp đính kèm"
+
+#: src/error.rs:170
 msgid ""
 "Something unexpected happened with the signal backend. Please retry later."
 msgstr ""
 "Đã xảy ra điều gì đó bất ngờ với phần phụ trợ signal. Vui lòng thử lại sau."
 
-#: src/error.rs:166
+#: src/error.rs:176
 msgid "The application seems to be misconfigured."
 msgstr "Ứng dụng này dường như bị định cấu hình sai."
 
-#: src/error.rs:169
+#: src/error.rs:179
 msgid "A part of the application crashed."
 msgstr "Một phần của ứng dụng bị lỗi."
 
-#: src/error.rs:179
+#: src/error.rs:189
 msgid "Please check your internet connection."
 msgstr "Vui lòng kiểm tra kết nối internet của bạn."
 
-#: src/error.rs:184
+#: src/error.rs:194
 msgid "Please delete the database and relink the device."
 msgstr "Vui lòng xóa cơ sở dữ liệu và liên kết lại thiết bị."
 
-#: src/error.rs:191
+#: src/error.rs:204
 msgid "The database path at {} is no folder."
 msgstr "Đường dẫn cơ sở dữ liệu tại {} không có thư mục."
 
-#: src/error.rs:196
+#: src/error.rs:209
 msgid "The database path at {path} is cannot be created due to error {error}."
 msgstr "Không thể tạo đường dẫn cơ sở dữ liệu tại {path} do lỗi {error}."
 
-#: src/error.rs:203
+#: src/error.rs:216
 msgid "Please restart the application with logging and report this issue."
 msgstr ""
 "Vui lòng khởi động lại ứng dụng bằng cách ghi nhật ký và báo cáo sự cố này."
@@ -996,13 +1059,23 @@ msgstr "%a., %e. %b"
 msgid "Attachment"
 msgstr "Tệp đính kèm"
 
-#: src/gui/window.rs:409 src/gui/window.rs:418
+#: src/gui/window.rs:451 src/gui/window.rs:460
 msgid "Remove Messages"
 msgstr "Xóa tin nhắn"
 
-#: src/gui/window.rs:411
+#: src/gui/window.rs:453
 msgid "This will remove all locally stored messages from this channel"
 msgstr "Thao tác này sẽ xóa tất cả tin nhắn được lưu trữ cục bộ khỏi kênh này"
+
+#: src/gui/window.rs:786
+msgid "Loading messages from: {date}"
+msgstr ""
+
+#: src/gui/window.rs:791
+#, fuzzy
+#| msgid "Unlink but keep messages"
+msgid "Preparing to receive messages"
+msgstr "Hủy liên kết nhưng vẫn giữ tin nhắn"
 
 #. Translators: Flare summary in metainfo.
 #: data/de.schmidhuberj.Flare.desktop.in.in:5
@@ -1015,7 +1088,7 @@ msgid "messaging;chat;signal;"
 msgstr "messaging;chat;signal;nhắn tin;"
 
 #. Translators: Description of Flare in metainfo.
-#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:29
+#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:28
 msgid ""
 "Flare is an unofficial app for Signal. It is still in development and "
 "doesn't include all the features that the official Signal apps do. More "
@@ -1026,7 +1099,7 @@ msgstr ""
 "cung cấp. Thông tin thêm có thể được tìm thấy trên lộ trình tính năng của nó."
 
 #. Translators: Description of Flare in metainfo: Security note
-#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:33
+#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:32
 msgid ""
 "Please note that using this application will probably worsen your security "
 "compared to using official Signal applications. Use with care when handling "
@@ -1038,7 +1111,7 @@ msgstr ""
 "khi xử lý dữ liệu nhạy cảm. Xem các dự án README để biết thêm thông tin về "
 "bảo mật."
 
-#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:837
+#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:901
 msgid "Overview of the application"
 msgstr "Tổng quan về ứng dụng"
 

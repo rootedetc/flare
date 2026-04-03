@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-19 13:15+0100\n"
+"POT-Creation-Date: 2026-04-03 17:08+0200\n"
 "PO-Revision-Date: 2025-12-17 16:00+0000\n"
 "Last-Translator: Davide Ariel Rossolato <arielrossolato@gmail.com>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -20,12 +20,12 @@ msgstr ""
 "X-Generator: Weblate 5.15.1-dev\n"
 
 #. translators: One per line: How you want to be credited as a, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
-#: data/resources/ui/about.blp:13 src/gui/window.rs:368
+#: data/resources/ui/about.blp:13 src/gui/window.rs:410
 msgid "translator-credits"
 msgstr "Bob Sponge <boblaspugna@null.net>"
 
 #: data/resources/ui/channel_info_dialog.blp:54
-#: data/resources/ui/setup_window.blp:369
+#: data/resources/ui/setup_window.blp:377
 msgid "Phone Number"
 msgstr "Numero di telefono"
 
@@ -54,65 +54,82 @@ msgstr "Non in linea"
 msgid "Search"
 msgstr "Cerca"
 
-#: data/resources/ui/channel_list.blp:26 data/resources/ui/window.blp:61
+#: data/resources/ui/channel_list.blp:26 data/resources/ui/window.blp:93
 msgctxt "accessibility"
 msgid "Search"
 msgstr "Ricerca"
 
-#: data/resources/ui/channel_messages.blp:21
+#: data/resources/ui/channel_list.blp:50
+#, fuzzy
+#| msgctxt "accessibility"
+#| msgid "Add Conversation"
+msgid "No Conversations"
+msgstr "Aggiungi Conversazione"
+
+#: data/resources/ui/channel_list.blp:51
+#, fuzzy
+msgid "Waiting for messages"
+msgstr "Cancella messaggi"
+
+#: data/resources/ui/channel_list.blp:87
+msgid ""
+"Conversations you start or receive after linking this device will appear here"
+msgstr ""
+
+#: data/resources/ui/channel_messages.blp:29
 msgid "No Channel Selected"
 msgstr "Nessun canale selezionato"
 
-#: data/resources/ui/channel_messages.blp:22
+#: data/resources/ui/channel_messages.blp:30
 msgid "Select a channel"
 msgstr "Seleziona un canale"
 
-#: data/resources/ui/channel_messages.blp:182
+#: data/resources/ui/channel_messages.blp:192
 msgctxt "accessibility"
 msgid "Remove the reply"
 msgstr "Rimuovi la risposta"
 
-#: data/resources/ui/channel_messages.blp:185
+#: data/resources/ui/channel_messages.blp:195
 msgctxt "tooltip"
 msgid "Remove reply"
 msgstr "Rimuovi la risposta"
 
-#: data/resources/ui/channel_messages.blp:205
+#: data/resources/ui/channel_messages.blp:215
 msgctxt "accessibility"
 msgid "Remove an attachment"
 msgstr "Rimuovi un allegato"
 
-#: data/resources/ui/channel_messages.blp:208
+#: data/resources/ui/channel_messages.blp:218
 msgctxt "tooltip"
 msgid "Remove attachment"
 msgstr "Rimuovi l'allegato"
 
-#: data/resources/ui/channel_messages.blp:230
+#: data/resources/ui/channel_messages.blp:240
 msgctxt "accessibility"
 msgid "Add an attachment"
 msgstr "Aggiungi un allegato"
 
-#: data/resources/ui/channel_messages.blp:238
+#: data/resources/ui/channel_messages.blp:248
 msgctxt "tooltip"
 msgid "Add attachment"
 msgstr "Aggiungi un allegato"
 
-#: data/resources/ui/channel_messages.blp:255
+#: data/resources/ui/channel_messages.blp:265
 msgctxt "accessibility"
 msgid "Message input"
 msgstr "Inserimento del messaggio"
 
-#: data/resources/ui/channel_messages.blp:261
+#: data/resources/ui/channel_messages.blp:271
 msgctxt "tooltip"
 msgid "Message input"
 msgstr "Inserimento del messaggio"
 
-#: data/resources/ui/channel_messages.blp:273
+#: data/resources/ui/channel_messages.blp:283
 msgctxt "accessibility"
 msgid "Send"
 msgstr "Invia"
 
-#: data/resources/ui/channel_messages.blp:277
+#: data/resources/ui/channel_messages.blp:287
 msgctxt "tooltip"
 msgid "Send"
 msgstr "Invia"
@@ -122,7 +139,7 @@ msgid "Unlink Device"
 msgstr "Scollegare dispositivo"
 
 #: data/resources/ui/dialog_clear_messages.blp:5
-#: data/resources/ui/window.blp:168
+#: data/resources/ui/window.blp:203
 msgid "Clear messages"
 msgstr "Cancella messaggi"
 
@@ -137,7 +154,7 @@ msgstr ""
 #: data/resources/ui/dialog_clear_messages.blp:11
 #: data/resources/ui/dialog_unlink.blp:11
 #: data/resources/ui/linked_devices_window.blp:78
-#: src/gui/linked_devices_window.rs:139 src/gui/window.rs:416
+#: src/gui/linked_devices_window.rs:139 src/gui/window.rs:458
 msgid "Cancel"
 msgstr "Annulla"
 
@@ -145,7 +162,7 @@ msgstr "Annulla"
 msgid "Clear"
 msgstr "Cancella"
 
-#: data/resources/ui/dialog_unlink.blp:5 data/resources/ui/window.blp:157
+#: data/resources/ui/dialog_unlink.blp:5 data/resources/ui/window.blp:192
 #: src/gui/linked_devices_window.rs:138
 msgid "Unlink"
 msgstr "Scollega"
@@ -176,7 +193,7 @@ msgstr "Errore"
 msgid "Please consider reporting this error."
 msgstr "Si prega di considerare la possibilità di segnalare questo errore."
 
-#: data/resources/ui/error_dialog.blp:43 data/resources/ui/setup_window.blp:480
+#: data/resources/ui/error_dialog.blp:43 data/resources/ui/setup_window.blp:488
 #: data/resources/ui/submit_captcha_dialog.blp:28
 msgid "Close"
 msgstr "Chiudi"
@@ -186,7 +203,7 @@ msgid "Report"
 msgstr "Segnala"
 
 #: data/resources/ui/linked_devices_window.blp:13
-#: data/resources/ui/window.blp:162
+#: data/resources/ui/window.blp:197
 msgid "Linked Devices"
 msgstr "Dispositivi collegati"
 
@@ -230,11 +247,21 @@ msgstr "Salva come…"
 msgid "Open with…"
 msgstr "Apri con…"
 
+#: data/resources/ui/message_item.blp:84
+msgid "This message is currently being sent"
+msgstr ""
+
+#: data/resources/ui/message_item.blp:95
+#, fuzzy
+#| msgid "Sending a message failed."
+msgid "Sending this message failed"
+msgstr "L'invio di un messaggio non è riuscito."
+
 #: data/resources/ui/new_channel_dialog.blp:13
 msgid "New Chat"
 msgstr "Nuova conversazione"
 
-#: data/resources/ui/new_channel_dialog.blp:19 data/resources/ui/window.blp:49
+#: data/resources/ui/new_channel_dialog.blp:19 data/resources/ui/window.blp:81
 msgctxt "accessibility"
 msgid "Menu"
 msgstr "Menù"
@@ -384,26 +411,26 @@ msgstr ""
 msgid "Setup Primary Device or Link Device?"
 msgstr "Imposta un Dispositivo Primario o Colega un Dispostivo?"
 
-#: data/resources/ui/setup_window.blp:85 data/resources/ui/setup_window.blp:316
-#: data/resources/ui/setup_window.blp:323
+#: data/resources/ui/setup_window.blp:85 data/resources/ui/setup_window.blp:324
+#: data/resources/ui/setup_window.blp:331
 msgid "Primary Device"
 msgstr "Dispositivo Primario"
 
-#: data/resources/ui/setup_window.blp:96 data/resources/ui/setup_window.blp:150
-#: data/resources/ui/setup_window.blp:157
-#: data/resources/ui/setup_window.blp:174
+#: data/resources/ui/setup_window.blp:97 data/resources/ui/setup_window.blp:158
+#: data/resources/ui/setup_window.blp:165
+#: data/resources/ui/setup_window.blp:182
 msgid "Link Device"
 msgstr "Collega il dispositivo"
 
-#: data/resources/ui/setup_window.blp:111
+#: data/resources/ui/setup_window.blp:112
 msgid "You can use Flare either as a primary or secondary device."
 msgstr "Puoi usare Flare sia come dispositivio primario che secondario."
 
-#: data/resources/ui/setup_window.blp:121
+#: data/resources/ui/setup_window.blp:122
 msgid "Linked Device (Recommended)"
 msgstr "Dispositivo Collegato (Raccomandato)"
 
-#: data/resources/ui/setup_window.blp:126
+#: data/resources/ui/setup_window.blp:127
 msgid ""
 "Flare can be an application linked to your primary device, similar to the "
 "official Signal Desktop. This mode has been more extensively tested and "
@@ -413,13 +440,13 @@ msgstr ""
 "simile al Signal Desktop ufficiale. Questa modalità è stata testata più "
 "ampiamente e per lo più funziona."
 
-#: data/resources/ui/setup_window.blp:136
+#: data/resources/ui/setup_window.blp:137
 #, fuzzy
 #| msgid "Primary Device (Disabled)"
-msgid "Primary Device (Experimental)"
+msgid "Primary Device (Currently Broken)"
 msgstr "Dispositivo Primario (Disabilitato)"
 
-#: data/resources/ui/setup_window.blp:141
+#: data/resources/ui/setup_window.blp:142
 #, fuzzy
 #| msgid ""
 #| "Flare can act as a primary device, similar to the official Signal "
@@ -443,7 +470,15 @@ msgstr ""
 "(e se non sai come farlo, non dovresti pensare di testare il supporto per "
 "dispositivo primario)."
 
-#: data/resources/ui/setup_window.blp:191
+#: data/resources/ui/setup_window.blp:148
+msgid ""
+"Setting up Flare as a primary device is currently broken. Please downgrade "
+"Flare to version 0.18.1 temporarily to register, and afterwards update to "
+"the latest version to use Flare. See <a href=\"https://github.com/"
+"whisperfish/presage/issues/371\">this issue</a> for more information."
+msgstr ""
+
+#: data/resources/ui/setup_window.blp:199
 msgid ""
 "For linking as a secondary device, Flare will need a device name that will "
 "be shown in the official application."
@@ -451,21 +486,21 @@ msgstr ""
 "Per collegare un dispositivo secondario, Flare avrà bisogno di un nome per "
 "il disposivito che verrà mostrato nell'applicazione ufficiale."
 
-#: data/resources/ui/setup_window.blp:202
+#: data/resources/ui/setup_window.blp:210
 msgid "Device Name"
 msgstr "Nome del dispositivo"
 
-#: data/resources/ui/setup_window.blp:206
-#: data/resources/ui/setup_window.blp:377
+#: data/resources/ui/setup_window.blp:214
+#: data/resources/ui/setup_window.blp:385
 msgid "Developer Options"
 msgstr "Impostazioni Sviluppatore"
 
-#: data/resources/ui/setup_window.blp:209
-#: data/resources/ui/setup_window.blp:380
+#: data/resources/ui/setup_window.blp:217
+#: data/resources/ui/setup_window.blp:388
 msgid "Signal Servers"
 msgstr "Server di Signal"
 
-#: data/resources/ui/setup_window.blp:215
+#: data/resources/ui/setup_window.blp:223
 msgid ""
 "The next page will show a QR code which has to be scanned from the primary "
 "device. Note that you only have a timeframe of about one minute to scan the "
@@ -477,35 +512,35 @@ msgstr ""
 "un minuto per la scansione del codice, quindi si prega di preparare "
 "l'applicazione ufficiale per la scansione del codice QR."
 
-#: data/resources/ui/setup_window.blp:224
-#: data/resources/ui/setup_window.blp:236
-#: data/resources/ui/setup_window.blp:290
+#: data/resources/ui/setup_window.blp:232
+#: data/resources/ui/setup_window.blp:244
+#: data/resources/ui/setup_window.blp:298
 msgid "Link device"
 msgstr "Collega il dispositivo"
 
-#: data/resources/ui/setup_window.blp:241
+#: data/resources/ui/setup_window.blp:249
 msgid "Scan Code"
 msgstr "Scansiona il codice"
 
-#: data/resources/ui/setup_window.blp:242
+#: data/resources/ui/setup_window.blp:250
 msgid "Scan this code with another Signal app logged into your account."
 msgstr ""
 "Scansione questo codice attraverso un'altra applicazione di Signal collegata "
 "al tuo account."
 
-#: data/resources/ui/setup_window.blp:269
+#: data/resources/ui/setup_window.blp:277
 msgid "Link without scanning"
 msgstr "Collega senza scansionare"
 
-#: data/resources/ui/setup_window.blp:279
+#: data/resources/ui/setup_window.blp:287
 msgid "Manual linking"
 msgstr "Collegamento manuale"
 
-#: data/resources/ui/setup_window.blp:295
+#: data/resources/ui/setup_window.blp:303
 msgid "Manual Linking"
 msgstr "Collegamento manuale"
 
-#: data/resources/ui/setup_window.blp:296
+#: data/resources/ui/setup_window.blp:304
 msgid ""
 "If your device can't scan the QR code, you can manually enter the link "
 "provided here"
@@ -513,15 +548,15 @@ msgstr ""
 "Se il vostro dispositivo non è in grado di scansionare il codice QR, potete "
 "inserire manualmente il link fornito qui"
 
-#: data/resources/ui/setup_window.blp:307
+#: data/resources/ui/setup_window.blp:315
 msgid "Copy to clipboard"
 msgstr "Copia negli appunti"
 
-#: data/resources/ui/setup_window.blp:340
+#: data/resources/ui/setup_window.blp:348
 msgid "Continue"
 msgstr "Continua"
 
-#: data/resources/ui/setup_window.blp:357
+#: data/resources/ui/setup_window.blp:365
 msgid ""
 "For registering as a primary device, Flare will need your phone number and a "
 "completion of the captcha. Please give the phone number in international "
@@ -539,12 +574,12 @@ msgstr ""
 "Signal\" e incollalo nel campo sottostante. Nota che questo captcha è valido "
 "solo per circa un minuto, quindi procedi velocemente."
 
-#: data/resources/ui/setup_window.blp:373
+#: data/resources/ui/setup_window.blp:381
 #: data/resources/ui/submit_captcha_dialog.blp:20
 msgid "Captcha"
 msgstr "Captcha"
 
-#: data/resources/ui/setup_window.blp:386
+#: data/resources/ui/setup_window.blp:394
 msgid ""
 "After submitting this information, you will get a SMS from Signal with a "
 "verification code. Insert this verification code on the next page."
@@ -553,38 +588,42 @@ msgstr ""
 "codice di verifica. Inserite questo codice di verifica nella pagina "
 "successiva."
 
-#: data/resources/ui/setup_window.blp:396
 #: data/resources/ui/setup_window.blp:404
-#: data/resources/ui/setup_window.blp:421
-#: data/resources/ui/setup_window.blp:447
+#: data/resources/ui/setup_window.blp:412
+#: data/resources/ui/setup_window.blp:429
+#: data/resources/ui/setup_window.blp:455
 msgid "Confirm"
 msgstr "Conferma"
 
-#: data/resources/ui/setup_window.blp:437
+#: data/resources/ui/setup_window.blp:445
 msgid "Insert the verification code you received from Signal here."
 msgstr "Inserire qui il codice di verifica ricevuto da Signal."
 
-#: data/resources/ui/setup_window.blp:455
 #: data/resources/ui/setup_window.blp:463
+#: data/resources/ui/setup_window.blp:471
 msgid "Finished"
 msgstr "Finito"
 
-#: data/resources/ui/setup_window.blp:496
+#: data/resources/ui/setup_window.blp:504
+#, fuzzy
+#| msgid ""
+#| "Flare is almost ready, it is waiting for contacts to finish syncing. This "
+#| "may take a few seconds, you can start to use Flare once the contacts are "
+#| "synced. A few final notes before you start using Flare:"
 msgid ""
-"Flare is almost ready, it is waiting for contacts to finish syncing. This "
-"may take a few seconds, you can start to use Flare once the contacts are "
-"synced. A few final notes before you start using Flare:"
+"Flare is almost ready, it will now attempt to sync your contacts. A few "
+"final notes before you start using Flare:"
 msgstr ""
 "Flare è quasi pronto, sta aspettando che i contatti finiscano di essere "
 "sincronizzati. Questa operazione potrebbe richiedere alcuni secondi; una "
 "volta sincronizzati i contatti, è possibile iniziare a utilizzare Flare. "
 "Alcune note finali prima di iniziare a usare Flare:"
 
-#: data/resources/ui/setup_window.blp:506
+#: data/resources/ui/setup_window.blp:514
 msgid "Known Bugs"
 msgstr "Problemi conosciuti"
 
-#: data/resources/ui/setup_window.blp:511
+#: data/resources/ui/setup_window.blp:519
 msgid ""
 "Due to an upstream bug, most synced contacts display as \"Unknown Contact\" "
 "or only with the phone number. After receiving messages from those contacts "
@@ -606,11 +645,11 @@ msgstr ""
 "href=\"https://gitlab.com/schmiddi-on-mobile/flare/-/issues/?"
 "label_name%5B%5D=bug\">tracker dei problemi</a>."
 
-#: data/resources/ui/setup_window.blp:522
+#: data/resources/ui/setup_window.blp:530
 msgid "Contact"
 msgstr "Contatta"
 
-#: data/resources/ui/setup_window.blp:527
+#: data/resources/ui/setup_window.blp:535
 msgid ""
 "Want to leave some feedback about Flare, or just talk a little bit? Our <a "
 "href=\"https://matrix.to/#/#flare-signal:matrix.org\">Matrix room</a> is "
@@ -620,68 +659,68 @@ msgstr ""
 "nostra <a href=\"https://matrix.to/#/#flare-signal:matrix.org\">stanza "
 "Matrix</a> è aperta a tutti."
 
-#: data/resources/ui/shortcuts.blp:11
+#: data/resources/ui/shortcuts.blp:6
 msgctxt "shortcut window"
 msgid "General"
 msgstr "Generale"
 
-#: data/resources/ui/shortcuts.blp:14
+#: data/resources/ui/shortcuts.blp:9
 msgctxt "shortcut window"
 msgid "Show shortcuts"
 msgstr "Mostra le scorciatoie"
 
-#: data/resources/ui/shortcuts.blp:19
+#: data/resources/ui/shortcuts.blp:14
 msgctxt "shortcut window"
 msgid "Go to settings"
 msgstr "Vai alle impostazioni"
 
-#: data/resources/ui/shortcuts.blp:24
+#: data/resources/ui/shortcuts.blp:19
 msgctxt "shortcut window"
 msgid "Go to about page"
 msgstr "Vai alla pagina di informazioni"
 
-#: data/resources/ui/shortcuts.blp:29
+#: data/resources/ui/shortcuts.blp:24
 msgctxt "shortcut window"
 msgid "Open menu"
 msgstr "Apri il menù"
 
-#: data/resources/ui/shortcuts.blp:34
+#: data/resources/ui/shortcuts.blp:29
 msgctxt "shortcut window"
 msgid "Close window"
 msgstr "Chiudi finestra"
 
-#: data/resources/ui/shortcuts.blp:40
+#: data/resources/ui/shortcuts.blp:35
 msgctxt "shortcut window"
 msgid "Channels"
 msgstr "Canali"
 
-#: data/resources/ui/shortcuts.blp:43
+#: data/resources/ui/shortcuts.blp:38
 msgctxt "shortcut window"
 msgid "Go to channel 1…9"
 msgstr "Vai al canale 1...9"
 
-#: data/resources/ui/shortcuts.blp:48
+#: data/resources/ui/shortcuts.blp:43
 msgctxt "shortcut window"
 msgid "Search in channels"
 msgstr "Seleziona nei canali"
 
-#: data/resources/ui/shortcuts.blp:53
+#: data/resources/ui/shortcuts.blp:48
 msgctxt "shortcut window"
 msgid "Upload attachment"
 msgstr "Carica l'allegato"
 
-#: data/resources/ui/shortcuts.blp:58
+#: data/resources/ui/shortcuts.blp:53
 msgctxt "shortcut window"
 msgid "Focus the text input box"
 msgstr "Focalizza la casella di immissione del testo"
 
-#: data/resources/ui/shortcuts.blp:63
+#: data/resources/ui/shortcuts.blp:58
 msgctxt "shortcut window"
 msgid "Load more messages"
 msgstr "Carica altri messaggi"
 
 #: data/resources/ui/submit_captcha_dialog.blp:5
-#: data/resources/ui/window.blp:173
+#: data/resources/ui/window.blp:208
 msgid "Submit Captcha"
 msgstr "Invia il Captcha"
 
@@ -722,52 +761,65 @@ msgctxt "tooltip"
 msgid "Insert emoji"
 msgstr "Inserisci emoji"
 
-#: data/resources/ui/window.blp:25
+#: data/resources/ui/window.blp:42
+#, fuzzy
+msgid "Loading Messages"
+msgstr "Cancella messaggi"
+
+#: data/resources/ui/window.blp:57
 msgid "Channel list"
 msgstr "Lista Canali"
 
-#: data/resources/ui/window.blp:38
+#: data/resources/ui/window.blp:70
 msgctxt "accessibility"
 msgid "Add Conversation"
 msgstr "Aggiungi Conversazione"
 
-#: data/resources/ui/window.blp:79
+#: data/resources/ui/window.blp:111
 msgid "Chat"
 msgstr "Chat"
 
-#: data/resources/ui/window.blp:123 src/gui/channel_item.rs:59
-msgid "is typing"
-msgstr "sta scrivendo"
-
-#: data/resources/ui/window.blp:152
+#: data/resources/ui/window.blp:187
 msgid "Settings"
 msgstr "Impostazioni"
 
-#: data/resources/ui/window.blp:178
+#: data/resources/ui/window.blp:213
 msgid "Synchronize Contacts"
 msgstr "Sincronizza i Contatti"
 
-#: data/resources/ui/window.blp:183
+#: data/resources/ui/window.blp:218
 msgid "Keybindings"
 msgstr "Scorciatoie"
 
-#: data/resources/ui/window.blp:188
+#: data/resources/ui/window.blp:223
 msgid "About"
 msgstr "Informazioni"
 
-#: data/resources/ui/window.blp:193
+#: data/resources/ui/window.blp:228
 msgid "Quit"
 msgstr "Esci"
 
-#: src/backend/channel.rs:558 src/backend/channel.rs:699
+#: src/backend/channel.rs:589 src/backend/channel.rs:773
 msgid "Note to self"
 msgstr "Nota per me"
 
-#: src/backend/contact.rs:212 src/backend/contact.rs:294
+#: src/backend/channel.rs:828
+msgid "is typing"
+msgstr "sta scrivendo"
+
+#: src/backend/channel.rs:838
+#, fuzzy
+#| msgid "is typing"
+msgid "{} is typing"
+msgid_plural "{} are typing"
+msgstr[0] "sta scrivendo"
+msgstr[1] "sta scrivendo"
+
+#: src/backend/contact.rs:213 src/backend/contact.rs:291
 msgid "Unknown contact"
 msgstr "Contatto Sconosciuto"
 
-#: src/backend/manager.rs:429
+#: src/backend/manager.rs:466
 msgid "You"
 msgstr "Tu"
 
@@ -795,55 +847,55 @@ msgstr "Chiamata rifiutata"
 msgid "Unanswered call"
 msgstr "Chiamata senza risposta"
 
-#: src/backend/message/reaction_message.rs:72
+#: src/backend/message/reaction_message.rs:79
 msgid "{sender} reacted {emoji} to a message."
 msgstr "{sender} ha reagito con {emoji} a un messaggio."
 
-#: src/backend/message/reaction_message.rs:80
+#: src/backend/message/reaction_message.rs:87
 msgid "Reacted {emoji} to a message."
 msgstr "Ha reagito con {emoji} a un messaggio."
 
-#: src/backend/message/text_message.rs:410
+#: src/backend/message/text_message.rs:428
 msgid "Sent an image"
 msgid_plural "Sent {} images"
 msgstr[0] "Ha inviato un'immagine"
 msgstr[1] "Ha inviato {} immagini"
 
-#: src/backend/message/text_message.rs:412
+#: src/backend/message/text_message.rs:430
 msgid "Sent an video"
 msgid_plural "Sent {} videos"
 msgstr[0] "Ha inviato un video"
 msgstr[1] "Ha inviato {} video"
 
-#: src/backend/message/text_message.rs:415
+#: src/backend/message/text_message.rs:433
 msgid "Sent a voice message"
 msgid_plural "Sent {} voice messages"
 msgstr[0] "Ha inviato un messaggio vocale"
 msgstr[1] "Ha inviato {} dei messaggi vocali"
 
-#: src/backend/message/text_message.rs:420
+#: src/backend/message/text_message.rs:438
 msgid "Sent a file"
 msgid_plural "Sent {} files"
 msgstr[0] "Ha inviato un file"
 msgstr[1] "Ha inviato {} file"
 
-#: src/error.rs:124
+#: src/error.rs:131
 msgid "I/O Error."
 msgstr "Errore di ingresso/uscita."
 
-#: src/error.rs:128
+#: src/error.rs:135
 msgid "There does not seem to be a connection to the internet available."
 msgstr "Non sembra essere disponibile una connessione a Internet."
 
-#: src/error.rs:131
+#: src/error.rs:138
 msgid "Something glib-related failed."
 msgstr "Qualcosa relativo a glib è fallito."
 
-#: src/error.rs:134
+#: src/error.rs:141
 msgid "The communication with libsecret failed."
 msgstr "La comunicazione con libsecret è fallita."
 
-#: src/error.rs:140
+#: src/error.rs:147
 msgid ""
 "The backend database failed. Please restart the application or delete the "
 "database and relink the application."
@@ -851,7 +903,7 @@ msgstr ""
 "La base di dati di backend non è riuscito. Riavvia l'applicazione o elimina "
 "la base di dati e ricollega l'applicazione."
 
-#: src/error.rs:147
+#: src/error.rs:154
 msgid ""
 "You do not seem to be authorized with Signal. Please delete the database and "
 "relink the application."
@@ -859,47 +911,54 @@ msgstr ""
 "L'utente non sembra essere autorizzato da Signal. Elimina la base di dati e "
 "ricollega l'applicazione."
 
-#: src/error.rs:151
+#: src/error.rs:158
 msgid "Sending a message failed."
 msgstr "L'invio di un messaggio non è riuscito."
 
-#: src/error.rs:154
+#: src/error.rs:161
 msgid "Receiving a message failed."
 msgstr "La ricezione di un messaggio è fallita."
 
-#: src/error.rs:160
+#: src/error.rs:164
+#, fuzzy
+#| msgctxt "accessibility"
+#| msgid "Add an attachment"
+msgid "Failed to upload an attachment"
+msgstr "Aggiungi un allegato"
+
+#: src/error.rs:170
 msgid ""
 "Something unexpected happened with the signal backend. Please retry later."
 msgstr ""
 "È successo qualcosa di imprevisto con il backend Signal. Riprova più tardi."
 
-#: src/error.rs:166
+#: src/error.rs:176
 msgid "The application seems to be misconfigured."
 msgstr "L'applicazione sembra essere mal configurata."
 
-#: src/error.rs:169
+#: src/error.rs:179
 msgid "A part of the application crashed."
 msgstr "Una parte dell'applicazione si è arrestata in modo anomalo."
 
-#: src/error.rs:179
+#: src/error.rs:189
 msgid "Please check your internet connection."
 msgstr "Controllare la connessione a Internet."
 
-#: src/error.rs:184
+#: src/error.rs:194
 msgid "Please delete the database and relink the device."
 msgstr "Elimina la base di dati e ricollega il dispositivo."
 
-#: src/error.rs:191
+#: src/error.rs:204
 msgid "The database path at {} is no folder."
 msgstr "Il percorso della base di dati in {} non è una cartella."
 
-#: src/error.rs:196
+#: src/error.rs:209
 msgid "The database path at {path} is cannot be created due to error {error}."
 msgstr ""
 "Il percorso del database {path} non può essere creato a causa dell'errore "
 "{error}."
 
-#: src/error.rs:203
+#: src/error.rs:216
 msgid "Please restart the application with logging and report this issue."
 msgstr "Riavvia l'applicazione con il logging e segnala questo problema."
 
@@ -1020,14 +1079,23 @@ msgstr "%a., %e. %b"
 msgid "Attachment"
 msgstr "Allegato"
 
-#: src/gui/window.rs:409 src/gui/window.rs:418
+#: src/gui/window.rs:451 src/gui/window.rs:460
 msgid "Remove Messages"
 msgstr "Rimuovi messaggi"
 
-#: src/gui/window.rs:411
+#: src/gui/window.rs:453
 msgid "This will remove all locally stored messages from this channel"
 msgstr ""
 "Questo rimuoverà tutti i messaggi memorizzati localmente da questo canale"
+
+#: src/gui/window.rs:786
+msgid "Loading messages from: {date}"
+msgstr ""
+
+#: src/gui/window.rs:791
+#, fuzzy
+msgid "Preparing to receive messages"
+msgstr "Cancella messaggi"
 
 #. Translators: Flare summary in metainfo.
 #: data/de.schmidhuberj.Flare.desktop.in.in:5
@@ -1040,7 +1108,7 @@ msgid "messaging;chat;signal;"
 msgstr "messaggistica;chat;signal;"
 
 #. Translators: Description of Flare in metainfo.
-#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:29
+#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:28
 msgid ""
 "Flare is an unofficial app for Signal. It is still in development and "
 "doesn't include all the features that the official Signal apps do. More "
@@ -1051,7 +1119,7 @@ msgstr ""
 "informazioni sono disponibili nella roadmap delle funzionalità."
 
 #. Translators: Description of Flare in metainfo: Security note
-#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:33
+#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:32
 msgid ""
 "Please note that using this application will probably worsen your security "
 "compared to using official Signal applications. Use with care when handling "
@@ -1063,7 +1131,7 @@ msgstr ""
 "quando si gestiscono dati sensibili. Per ulteriori informazioni sulla "
 "sicurezza, consultare il README del progetto."
 
-#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:837
+#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:901
 msgid "Overview of the application"
 msgstr "Panoramica dell'applicazione"
 
@@ -1149,19 +1217,7 @@ msgstr "Come ordinare i contatti, ad esempio con “nome” o “cognome”"
 #~ msgstr "Collega il dispositivo"
 
 #, fuzzy
-#~ msgid "Sending messages"
-#~ msgstr "Cancella messaggi"
-
-#, fuzzy
 #~ msgid "Receiving messages"
-#~ msgstr "Cancella messaggi"
-
-#, fuzzy
-#~ msgid "Replying to a message"
-#~ msgstr "Cancella messaggi"
-
-#, fuzzy
-#~ msgid "Reacting to a message"
 #~ msgstr "Cancella messaggi"
 
 #~ msgid "Attachments"
