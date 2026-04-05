@@ -27,10 +27,15 @@ template $FlWindow: Adw.ApplicationWindow {
           };
 
           [end]
-          Gtk.Button {
-            tooltip-text: "About Flare";
-            icon-name: "info-outline-symbolic";
-            action-name: "win.about";
+          MenuButton {
+            accessibility {
+              label: C_("accessibility", "Menu");
+            }
+
+            tooltip-text: "Menu";
+            menu-model: loading-menubar;
+            primary: true;
+            icon-name: "open-menu-symbolic";
           }
         }
 
@@ -217,6 +222,25 @@ menu menubar {
     item {
       label: _("Keybindings");
       action: "win.show-help-overlay";
+    }
+
+    item {
+      label: _("About");
+      action: "win.about";
+    }
+
+    item {
+      label: _("Quit");
+      action: "win.kill";
+    }
+  }
+}
+
+menu loading-menubar {
+  section {
+    item {
+      label: _("Unlink");
+      action: "win.unlink";
     }
 
     item {
