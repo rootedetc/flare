@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.20.3] - 2026-04-05
+
 ### Added
 
 - Menu entry to unlink Flare and quit it in the loading page.
@@ -916,7 +918,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed cargo clippy.
 - Updated presage to official repository.
 
-[Unreleased]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.20.2...master
+[Unreleased]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.20.3...master
+[0.20.3]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.20.2...0.20.3
 [0.20.2]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.20.1...0.20.2
 [0.20.1]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.20.0...0.20.1
 [0.20.0]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.19.1...0.20.0
