@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-03 17:08+0200\n"
-"PO-Revision-Date: 2026-01-20 13:01+0000\n"
+"PO-Revision-Date: 2026-04-07 07:09+0000\n"
 "Last-Translator: pacavarn <nahadster@gmail.com>\n"
 "Language-Team: Bosnian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/flare/bs/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 5.16-dev\n"
+"X-Generator: Weblate 5.17-dev\n"
 
 #. translators: One per line: How you want to be credited as a, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
 #: data/resources/ui/about.blp:13 src/gui/window.rs:410
@@ -61,23 +61,19 @@ msgid "Search"
 msgstr "Pretražujem"
 
 #: data/resources/ui/channel_list.blp:50
-#, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Add Conversation"
 msgid "No Conversations"
-msgstr "Dodaj razgovor"
+msgstr "Nema razgovora"
 
 #: data/resources/ui/channel_list.blp:51
-#, fuzzy
-#| msgctxt "shortcut window"
-#| msgid "Load more messages"
 msgid "Waiting for messages"
-msgstr "Učitaj još poruka"
+msgstr "Čekanje poruka"
 
 #: data/resources/ui/channel_list.blp:87
 msgid ""
 "Conversations you start or receive after linking this device will appear here"
 msgstr ""
+"Razgovori koje započnete ili primite nakon povezivanja ovog uređaja će se "
+"pojaviti ovdje"
 
 #: data/resources/ui/channel_messages.blp:29
 msgid "No Channel Selected"
@@ -252,13 +248,11 @@ msgstr "Otvori sa…"
 
 #: data/resources/ui/message_item.blp:84
 msgid "This message is currently being sent"
-msgstr ""
+msgstr "Ova poruka se trenutno šalje"
 
 #: data/resources/ui/message_item.blp:95
-#, fuzzy
-#| msgid "Sending a message failed."
 msgid "Sending this message failed"
-msgstr "Slanje poruke nije uspjelo."
+msgstr "Slanje ove poruke nije uspjelo"
 
 #: data/resources/ui/new_channel_dialog.blp:13
 msgid "New Chat"
@@ -445,10 +439,8 @@ msgstr ""
 "uglavnom radi."
 
 #: data/resources/ui/setup_window.blp:137
-#, fuzzy
-#| msgid "Primary Device (Experimental)"
 msgid "Primary Device (Currently Broken)"
-msgstr "Primarni uređaj (eksperimentalno)"
+msgstr "Primarni uređaj (trenutno neispravan)"
 
 #: data/resources/ui/setup_window.blp:142
 msgid ""
@@ -473,6 +465,11 @@ msgid ""
 "the latest version to use Flare. See <a href=\"https://github.com/"
 "whisperfish/presage/issues/371\">this issue</a> for more information."
 msgstr ""
+"Postavljanje Flare-a kao primarnog uređaja trenutno ne radi. Molimo vas da "
+"privremeno vratite Flare na verziju 0.18.1 da biste se registrovali, a nakon "
+"toga ažurirate na najnoviju verziju da biste koristili Flare. Pogledajte <a "
+"href=\"https://github.com/whisperfish/presage/issues/371\">ovaj problem</a> "
+"za više informacija."
 
 #: data/resources/ui/setup_window.blp:199
 msgid ""
@@ -599,19 +596,12 @@ msgid "Finished"
 msgstr "Završeno"
 
 #: data/resources/ui/setup_window.blp:504
-#, fuzzy
-#| msgid ""
-#| "Flare is almost ready, it is waiting for contacts to finish syncing. This "
-#| "may take a few seconds, you can start to use Flare once the contacts are "
-#| "synced. A few final notes before you start using Flare:"
 msgid ""
 "Flare is almost ready, it will now attempt to sync your contacts. A few "
 "final notes before you start using Flare:"
 msgstr ""
-"Flare je skoro spreman, čeka se da se završi sinhronizacija kontakata. Ovo "
-"može potrajati nekoliko sekundi, možete početi koristiti Flare nakon što se "
-"kontakti sinhroniziraju. Nekoliko završnih napomena prije nego što počnete "
-"koristiti Flare:"
+"Flare je skoro spreman, sada će pokušati sinhronizirati vaše kontakte. "
+"Nekoliko završnih napomena prije nego što počnete koristiti Flare:"
 
 #: data/resources/ui/setup_window.blp:514
 msgid "Known Bugs"
@@ -755,10 +745,8 @@ msgid "Insert emoji"
 msgstr "Umetanje emoji"
 
 #: data/resources/ui/window.blp:42
-#, fuzzy
-#| msgid "Voice Messages"
 msgid "Loading Messages"
-msgstr "Glasovne poruke"
+msgstr "Učitavanje poruka"
 
 #: data/resources/ui/window.blp:57
 msgid "Channel list"
@@ -802,12 +790,10 @@ msgid "is typing"
 msgstr "tipka"
 
 #: src/backend/channel.rs:838
-#, fuzzy
-#| msgid "is typing"
 msgid "{} is typing"
 msgid_plural "{} are typing"
 msgstr[0] "tipka"
-msgstr[1] "tipka"
+msgstr[1] "tipkaju"
 msgstr[2] "tipka"
 
 #: src/backend/contact.rs:213 src/backend/contact.rs:291
@@ -919,11 +905,8 @@ msgid "Receiving a message failed."
 msgstr "Primanje poruke nije uspjelo."
 
 #: src/error.rs:164
-#, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Add an attachment"
 msgid "Failed to upload an attachment"
-msgstr "Dodaj prilog"
+msgstr "Nije uspjelo otpremanje priloga"
 
 #: src/error.rs:170
 msgid ""
@@ -1095,13 +1078,11 @@ msgstr "Ovo će ukloniti sve lokalno pohranjene poruke s ovog kanala"
 
 #: src/gui/window.rs:786
 msgid "Loading messages from: {date}"
-msgstr ""
+msgstr "Učitavanje poruka od: {date}"
 
 #: src/gui/window.rs:791
-#, fuzzy
-#| msgid "Unlink but keep messages"
 msgid "Preparing to receive messages"
-msgstr "Prekini vezu, ali zadrži poruke"
+msgstr "Priprema za primanje poruka"
 
 #. Translators: Flare summary in metainfo.
 #: data/de.schmidhuberj.Flare.desktop.in.in:5
