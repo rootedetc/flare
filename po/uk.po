@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-03 17:08+0200\n"
-"PO-Revision-Date: 2025-11-27 05:00+0000\n"
+"PO-Revision-Date: 2026-04-16 15:09+0000\n"
 "Last-Translator: Roma <roma.shulha@gmail.com>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/flare/uk/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 5.15-dev\n"
+"X-Generator: Weblate 5.17.1-dev\n"
 
 #. translators: One per line: How you want to be credited as a, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
 #: data/resources/ui/about.blp:13 src/gui/window.rs:410
@@ -61,23 +61,19 @@ msgid "Search"
 msgstr "Пошук"
 
 #: data/resources/ui/channel_list.blp:50
-#, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Add Conversation"
 msgid "No Conversations"
-msgstr "Додати розмову"
+msgstr "Немає розмов"
 
 #: data/resources/ui/channel_list.blp:51
-#, fuzzy
-#| msgctxt "shortcut window"
-#| msgid "Load more messages"
 msgid "Waiting for messages"
-msgstr "Завантажити більше повідомлень"
+msgstr "Очікування повідомлень"
 
 #: data/resources/ui/channel_list.blp:87
 msgid ""
 "Conversations you start or receive after linking this device will appear here"
 msgstr ""
+"Тут відображатимуться розмови, розпочаті або отримані після підключення "
+"цього пристрою"
 
 #: data/resources/ui/channel_messages.blp:29
 msgid "No Channel Selected"
@@ -251,13 +247,11 @@ msgstr "Відкрити за допомогою…"
 
 #: data/resources/ui/message_item.blp:84
 msgid "This message is currently being sent"
-msgstr ""
+msgstr "Це повідомлення зараз надсилається"
 
 #: data/resources/ui/message_item.blp:95
-#, fuzzy
-#| msgid "Sending a message failed."
 msgid "Sending this message failed"
-msgstr "Не вдалося надіслати повідомлення."
+msgstr "Не вдалося надіслати це повідомлення"
 
 #: data/resources/ui/new_channel_dialog.blp:13
 msgid "New Chat"
@@ -442,20 +436,10 @@ msgstr ""
 "здебільшого працює."
 
 #: data/resources/ui/setup_window.blp:137
-#, fuzzy
-#| msgid "Primary Device (Disabled)"
 msgid "Primary Device (Currently Broken)"
-msgstr "Основний пристрій (вимкнено)"
+msgstr "Основний пристрій (наразі не працює)"
 
 #: data/resources/ui/setup_window.blp:142
-#, fuzzy
-#| msgid ""
-#| "Flare can act as a primary device, similar to the official Signal "
-#| "applications on Android or IOS. This mode is currently not supported by "
-#| "Flare, even though initial tests seem to indicate that it works. If you "
-#| "are willing to test it, you may enable the button below (and if you don't "
-#| "know how to do that, you should not think about testing primary-device "
-#| "support)."
 msgid ""
 "Flare can act as a primary device, similar to the official Signal "
 "applications on Android or IOS. This mode is currently experimental in "
@@ -465,10 +449,11 @@ msgid ""
 "which cannot yet be done in Flare)."
 msgstr ""
 "Flare може діяти як основний пристрій, подібно до офіційних додатків Signal "
-"на Android або IOS. Наразі Flare не підтримує цей режим, хоча попередні "
-"тести показують, що він працює. Якщо ви хочете протестувати його, ви можете "
-"увімкнути кнопку нижче (а якщо ви не знаєте, як це зробити, не варто думати "
-"про тестування підтримки основного пристрою)."
+"на Android або IOS. Цей режим у Flare наразі є експериментальним. Після "
+"того, як ви налаштуєте Flare як основний пристрій, ми наполегливо "
+"рекомендуємо підключити офіційний настільний додаток Signal, щоб налаштувати "
+"ім’я свого профілю та аватар, а також розпочати чати з іншими користувачами "
+"(наразі це неможливо зробити у Flare)."
 
 #: data/resources/ui/setup_window.blp:148
 msgid ""
@@ -477,6 +462,11 @@ msgid ""
 "the latest version to use Flare. See <a href=\"https://github.com/"
 "whisperfish/presage/issues/371\">this issue</a> for more information."
 msgstr ""
+"Наразі не вдається встановити Flare як основний пристрій. Щоб скористатися "
+"Flare, тимчасово поверніть Flare до версії 0.18.1 і зареєструйтеся, а потім "
+"оновіть програму до останньої версії. Для отримання додаткової інформації "
+"див. <a href=\"https://github.com/whisperfish/presage/issues/371\">цю "
+"проблему</a>."
 
 #: data/resources/ui/setup_window.blp:199
 msgid ""
@@ -604,19 +594,12 @@ msgid "Finished"
 msgstr "Завершено"
 
 #: data/resources/ui/setup_window.blp:504
-#, fuzzy
-#| msgid ""
-#| "Flare is almost ready, it is waiting for contacts to finish syncing. This "
-#| "may take a few seconds, you can start to use Flare once the contacts are "
-#| "synced. A few final notes before you start using Flare:"
 msgid ""
 "Flare is almost ready, it will now attempt to sync your contacts. A few "
 "final notes before you start using Flare:"
 msgstr ""
-"Flare майже готовий, він чекає на завершення синхронізації контактів. Це "
-"може зайняти кілька секунд, ви можете почати користуватися Flare, як тільки "
-"контакти будуть синхронізовані. Кілька останніх зауважень перед початком "
-"використання Flare:"
+"Flare майже готовий, зараз він спробує синхронізувати ваші контакти. Кілька "
+"останніх зауважень перед початком використання Flare:"
 
 #: data/resources/ui/setup_window.blp:514
 msgid "Known Bugs"
@@ -761,10 +744,8 @@ msgid "Insert emoji"
 msgstr "Вставити емодзі"
 
 #: data/resources/ui/window.blp:42
-#, fuzzy
-#| msgid "Voice Messages"
 msgid "Loading Messages"
-msgstr "Голосові повідомлення"
+msgstr "Завантаження повідомлень"
 
 #: data/resources/ui/window.blp:57
 msgid "Channel list"
@@ -808,12 +789,10 @@ msgid "is typing"
 msgstr "друкує"
 
 #: src/backend/channel.rs:838
-#, fuzzy
-#| msgid "is typing"
 msgid "{} is typing"
 msgid_plural "{} are typing"
 msgstr[0] "друкує"
-msgstr[1] "друкує"
+msgstr[1] "друкують"
 msgstr[2] "друкує"
 
 #: src/backend/contact.rs:213 src/backend/contact.rs:291
@@ -925,11 +904,8 @@ msgid "Receiving a message failed."
 msgstr "Не вдалося отримати повідомлення."
 
 #: src/error.rs:164
-#, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Add an attachment"
 msgid "Failed to upload an attachment"
-msgstr "Додати вкладення"
+msgstr "Не вдалося завантажити вкладення"
 
 #: src/error.rs:170
 msgid ""
@@ -1102,13 +1078,11 @@ msgstr ""
 
 #: src/gui/window.rs:786
 msgid "Loading messages from: {date}"
-msgstr ""
+msgstr "Завантаження повідомлень за: {date}"
 
 #: src/gui/window.rs:791
-#, fuzzy
-#| msgid "Unlink but keep messages"
 msgid "Preparing to receive messages"
-msgstr "Від'єднати, але зберегти повідомлення"
+msgstr "Підготовка до отримання повідомлень"
 
 #. Translators: Flare summary in metainfo.
 #: data/de.schmidhuberj.Flare.desktop.in.in:5
