@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-03 17:08+0200\n"
-"PO-Revision-Date: 2026-03-28 20:09+0000\n"
-"Last-Translator: Pavel Borecki <pavel.borecki@gmail.com>\n"
+"PO-Revision-Date: 2026-04-19 12:09+0000\n"
+"Last-Translator: Rosťa Václavík <placa22@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/schmiddi-on-mobile/"
 "flare/cs/>\n"
 "Language: cs\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 5.17-dev\n"
+"X-Generator: Weblate 5.17.1-dev\n"
 
 #. translators: One per line: How you want to be credited as a, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
 #: data/resources/ui/about.blp:13 src/gui/window.rs:410
@@ -60,23 +60,19 @@ msgid "Search"
 msgstr "Hledat"
 
 #: data/resources/ui/channel_list.blp:50
-#, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Add Conversation"
 msgid "No Conversations"
-msgstr "Nová konverzace"
+msgstr "Žádné konverzace"
 
 #: data/resources/ui/channel_list.blp:51
-#, fuzzy
-#| msgctxt "shortcut window"
-#| msgid "Load more messages"
 msgid "Waiting for messages"
-msgstr "Načíst více zpráv"
+msgstr "Čekám na zprávy"
 
 #: data/resources/ui/channel_list.blp:87
 msgid ""
 "Conversations you start or receive after linking this device will appear here"
 msgstr ""
+"Zde se zobrazí konverzace, které zahájíte nebo obdržíte po propojení tohoto "
+"zařízení"
 
 #: data/resources/ui/channel_messages.blp:29
 msgid "No Channel Selected"
