@@ -9,8 +9,8 @@ msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-03 17:08+0200\n"
-"PO-Revision-Date: 2026-04-04 23:09+0000\n"
-"Last-Translator: laalsaas <laalsaas@systemli.org>\n"
+"PO-Revision-Date: 2026-04-19 12:09+0000\n"
+"Last-Translator: Kachelkaiser <kachelkaiser@htpst.de>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/flare/de/>\n"
 "Language: de\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17-dev\n"
+"X-Generator: Weblate 5.17.1-dev\n"
 
 #. translators: One per line: How you want to be credited as a, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
 #: data/resources/ui/about.blp:13 src/gui/window.rs:410
@@ -66,17 +66,12 @@ msgid "Search"
 msgstr "Suchen"
 
 #: data/resources/ui/channel_list.blp:50
-#, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Add Conversation"
 msgid "No Conversations"
-msgstr "Unterhaltung Hinzufügen"
+msgstr "Keine Unterhaltungen"
 
 #: data/resources/ui/channel_list.blp:51
-#, fuzzy
-#| msgid "Reacting to a message"
 msgid "Waiting for messages"
-msgstr "Auf eine Nachricht reagieren"
+msgstr "Auf Nachrichten warten"
 
 #: data/resources/ui/channel_list.blp:87
 msgid ""
