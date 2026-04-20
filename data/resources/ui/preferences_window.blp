@@ -50,7 +50,9 @@ template $FlPreferencesWindow: Adw.PreferencesDialog {
 
     Adw.PreferencesGroup {
       title: _("Mobile Compatibility");
-      description: _("These options may want to be changed for a better experience on touch- and mobile devices. The default values of those preferences are chosen to be useful on desktop devices.");
+      description: _(
+        "These options may want to be changed for a better experience on touch- and mobile devices. The default values of those preferences are chosen to be useful on desktop devices."
+      );
 
       Adw.SwitchRow row_messages_selectable {
         title: _("Selectable Message Text");
@@ -59,7 +61,9 @@ template $FlPreferencesWindow: Adw.PreferencesDialog {
 
       Adw.SwitchRow row_send_on_enter {
         title: _("Press “Enter” to Send Message");
-        subtitle: _("It may not be possible to send messages with newlines on touch keyboards not allowing “Control + Enter”");
+        subtitle: _(
+          "It may not be possible to send messages with newlines on touch keyboards not allowing “Control + Enter”"
+        );
       }
     }
   }

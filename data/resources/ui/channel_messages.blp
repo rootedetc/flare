@@ -277,7 +277,10 @@ template $FlChannelMessages: Box {
                 "suggested-action",
               ]
 
-              sensitive: bind $and($or(template.has-attachments, $not(text_entry.is-empty) as <bool>) as <bool>, $network_monitor() as <$GNetworkMonitor>.network-available) as <bool>;
+              sensitive: bind $and(
+                $or(template.has-attachments, $not(text_entry.is-empty) as <bool>) as <bool>,
+                $network_monitor() as <$GNetworkMonitor>.network-available
+                ) as <bool>;
 
               accessibility {
                 label: C_("accessibility", "Send");

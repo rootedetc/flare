@@ -3,7 +3,10 @@ using Adw 1;
 
 template $FlDeviceInfoItem: Adw.ActionRow {
   title: bind template.device-info as <$FlDeviceInfo>.name;
-  subtitle: bind $format_subtitle(template.device-info as <$FlDeviceInfo>.created, template.device-info as <$FlDeviceInfo>.last-seen) as <string>;
+  subtitle: bind $format_subtitle(
+    template.device-info as <$FlDeviceInfo>.created,
+    template.device-info as <$FlDeviceInfo>.last-seen
+    ) as <string>;
 
   [suffix]
   Button {

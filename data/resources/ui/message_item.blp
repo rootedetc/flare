@@ -178,7 +178,9 @@ template $FlMessageItem: $ContextMenuBin {
               hexpand: true;
               halign: start;
               use-markup: true;
-              label: bind $attachment_placeholder($markup_urls(template.message as <$FlTextMessage>.quote as <$FlTextMessage>.body) as <string>) as <string>;
+              label: bind $attachment_placeholder(
+                $markup_urls(template.message as <$FlTextMessage>.quote as <$FlTextMessage>.body) as <string>
+              ) as <string>;
               attributes: bind template.message as <$FlTextMessage>.quote as <$FlTextMessage>.message-attributes;
 
               layout {

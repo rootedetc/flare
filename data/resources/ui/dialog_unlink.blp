@@ -3,7 +3,9 @@ using Adw 1;
 
 Adw.AlertDialog dialog {
   heading: _("Unlink");
-  body: _("This will unlink this device and remove all locally saved data. This will also close the application such that it can be relinked when opening it again.");
+  body: _(
+    "This will unlink this device and remove all locally saved data. This will also close the application such that it can be relinked when opening it again."
+  );
   default-response: "cancel";
   close-response: "cancel";
 

@@ -4,7 +4,9 @@ using Adw 1;
 Adw.AlertDialog dialog {
   heading: _("Submit Captcha");
   // Translators: Do not translate tags around "on this website".
-  body: _("Submit a Captcha challenge. The token can be obtained from the error message that was displayed from Flare. The captcha must be filled out <a href=\"https://signalcaptchas.org/challenge/generate.html\">on this website</a> and the link to open Signal must be pasted to the corresponding entry. Note that the captcha is only valid for about one minute.");
+  body: _(
+    "Submit a Captcha challenge. The token can be obtained from the error message that was displayed from Flare. The captcha must be filled out <a href=\"https://signalcaptchas.org/challenge/generate.html\">on this website</a> and the link to open Signal must be pasted to the corresponding entry. Note that the captcha is only valid for about one minute."
+  );
   body-use-markup: true;
 
   extra-child: ListBox {
