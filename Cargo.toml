@@ -25,8 +25,8 @@ tokio = { version = "1.51.0", features = ["rt", "macros", "rt-multi-thread", "ti
 regex = "1.12.3"
 lazy_static = "1.5.0"
 
-presage = { git = "https://github.com/Schmiddiii/presage", rev = "7b3acf550300fa3675e65616efe7ed8dbf85774d", default-features = false }
-presage-store-sqlite = { git = "https://github.com/Schmiddiii/presage", rev = "7b3acf550300fa3675e65616efe7ed8dbf85774d", default-features = false}
+presage = { git = "https://github.com/whisperfish/presage", rev = "600c4ede51865f7de6ca21507e738a7bd70cc7ae" }
+presage-store-sqlite = { git = "https://github.com/whisperfish/presage", rev = "600c4ede51865f7de6ca21507e738a7bd70cc7ae" }
 libsignal-service = { git = "https://github.com/whisperfish/libsignal-service-rs", rev = "782c0d6bf0c4a6ab52f98d7b6d950a13f28f3020", default-features = false, features = ["phonenumber"] }
 
 oo7 = { version = "0.6.0", default-features = false, features = ["native_crypto", "tokio"] }
