@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fixed expire timer being broken.
+- Fixed some attachment images being rotated.
 
 ## [0.20.3] - 2026-04-05
 

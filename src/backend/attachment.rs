@@ -1,9 +1,10 @@
 use super::Manager;
 use crate::prelude::*;
 
-use gdk::{Paintable, Texture};
+use gdk::Texture;
 use gio::{Cancellable, File, FileCreateFlags};
 use glib::{Bytes, Object, Priority};
+use gtk::gdk_pixbuf::Pixbuf;
 use gtk::{MediaFile, MediaStream};
 
 use libsignal_service::proto::AttachmentPointer;
@@ -109,7 +110,11 @@ impl Attachment {
             .build();
 
         if mime.starts_with("image/") {
-            let image = Texture::from_file(&file).ok().and_upcast::<Paintable>();
+            let image = file
+                .path()
+                .and_then(|p| Pixbuf::from_file(p).ok())
+                .and_then(|p| p.apply_embedded_orientation())
+                .map(|p| gdk::Texture::for_pixbuf(&p));
             obj.set_property("image", &image);
 
             if let Some(paintable) = image.as_ref() {
@@ -336,7 +341,13 @@ impl Attachment {
             match &pointer.content_type {
                 Some(t) if t.starts_with("image/") => {
                     log::trace!("Attachment is a image, converting to usable type");
-                    image = Texture::from_bytes(raw.as_ref().expect("Raw bytes to be set")).ok();
+                    image = file
+                        .as_ref()
+                        .expect("File to be set")
+                        .path()
+                        .and_then(|p| Pixbuf::from_file(p).ok())
+                        .and_then(|p| p.apply_embedded_orientation())
+                        .map(|p| gdk::Texture::for_pixbuf(&p));
                 }
                 Some(t) if t.starts_with("video/") => {
                     log::trace!("Attachment is a video, converting to usable type");
