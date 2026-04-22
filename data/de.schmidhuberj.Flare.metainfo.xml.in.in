@@ -37,6 +37,11 @@
   </description>
 
   <releases>
+    <release version="0.20.4" date="2026-04-22">
+      <description translate="no">
+        <p>Fixed</p> <ul> <li>Fixed expire timer being broken.</li> <li>Fixed some attachment images being rotated.</li> </ul>
+      </description>
+    </release>
     <release version="0.20.3" date="2026-04-05">
       <description translate="no">
         <p>Added</p> <ul> <li>Menu entry to unlink Flare and quit it in the loading page.</li> </ul>
