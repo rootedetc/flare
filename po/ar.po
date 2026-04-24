@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-03 17:08+0200\n"
-"PO-Revision-Date: 2025-05-23 19:48+0000\n"
-"Last-Translator: Moa'th <irondragondev@gmail.com>\n"
+"PO-Revision-Date: 2026-04-25 09:09+0000\n"
+"Last-Translator: Abdullah Albaroty <albaroty@gmail.com>\n"
 "Language-Team: Arabic <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/flare/ar/>\n"
 "Language: ar\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
-"X-Generator: Weblate 5.12-dev\n"
+"X-Generator: Weblate 5.17.1-dev\n"
 
 #. translators: One per line: How you want to be credited as a, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
 #: data/resources/ui/about.blp:13 src/gui/window.rs:410
@@ -61,18 +61,12 @@ msgid "Search"
 msgstr "ابحث"
 
 #: data/resources/ui/channel_list.blp:50
-#, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Add Conversation"
 msgid "No Conversations"
-msgstr "أضِف محادثة"
+msgstr "لا محادثات"
 
 #: data/resources/ui/channel_list.blp:51
-#, fuzzy
-#| msgctxt "shortcut window"
-#| msgid "Load more messages"
 msgid "Waiting for messages"
-msgstr "حمِّل المزيد من الرسائل"
+msgstr "في انتظار الرسائل"
 
 #: data/resources/ui/channel_list.blp:87
 msgid ""
@@ -208,9 +202,8 @@ msgid "Linked Devices"
 msgstr "الأجهزة المرتبطة"
 
 #: data/resources/ui/linked_devices_window.blp:36
-#, fuzzy
 msgid "Link New Device"
-msgstr "ربط الجهاز"
+msgstr "اربط جهازا جديدا"
 
 #: data/resources/ui/linked_devices_window.blp:59
 msgid "Add Linked Device"
@@ -253,10 +246,8 @@ msgid "This message is currently being sent"
 msgstr ""
 
 #: data/resources/ui/message_item.blp:95
-#, fuzzy
-#| msgid "Sending a message failed."
 msgid "Sending this message failed"
-msgstr "تعذَّر إرسال الرسالة."
+msgstr "تعذَّر إرسال هذه الرسالة"
 
 #: data/resources/ui/new_channel_dialog.blp:13
 msgid "New Chat"
@@ -777,16 +768,14 @@ msgid "is typing"
 msgstr "يكتب"
 
 #: src/backend/channel.rs:838
-#, fuzzy
-#| msgid "is typing"
 msgid "{} is typing"
 msgid_plural "{} are typing"
-msgstr[0] "يكتب"
-msgstr[1] "يكتب"
-msgstr[2] "يكتب"
-msgstr[3] "يكتب"
-msgstr[4] "يكتب"
-msgstr[5] "يكتب"
+msgstr[0] "{} لا يكتب"
+msgstr[1] "{} يكتب"
+msgstr[2] "{} يكتبان"
+msgstr[3] "{} يكتبوا"
+msgstr[4] "{} يكتبوا"
+msgstr[5] "{} يكتبوا"
 
 #: src/backend/contact.rs:213 src/backend/contact.rs:291
 msgid "Unknown contact"
@@ -1003,9 +992,8 @@ msgid "Draft"
 msgstr "مسودَّة"
 
 #: src/gui/device_info_item.rs:47
-#, fuzzy
 msgid "Linked: {}"
-msgstr "مرتبط:"
+msgstr "مرتبط: {}"
 
 #: src/gui/device_info_item.rs:48
 msgid "Last Seen: {}"
@@ -1049,13 +1037,13 @@ msgstr "نُسِخَت إلى الحافظة"
 #. then minutes from 00-59). For a full list of supported identifiers, see <https://docs.gtk.org/glib/method.DateTime.format.html>
 #: src/gui/utility.rs:102 src/gui/utility.rs:126
 msgid "%H:%M"
-msgstr "%OH:%OM"
+msgstr "%H:%M"
 
 #. How to format a date with time. Should probably be similar to %Y-%m-%d %H:%M (meaning print year, month from 01-12, day from 01-31 (each separated by -), hours from 00-23, then a :,
 #. then minutes from 00-59). For a full list of supported identifiers, see <https://docs.gtk.org/glib/method.DateTime.format.html>
 #: src/gui/utility.rs:105
 msgid "%Y-%m-%d %H:%M"
-msgstr "%Oy-%Om-%Od %OH:%OM"
+msgstr "%Y-%m-%d %H:%M"
 
 #: src/gui/utility.rs:138
 msgid "Today"
@@ -1076,7 +1064,7 @@ msgstr "%Oy-%Om-%Od"
 #: src/gui/utility.rs:151
 #, c-format
 msgid "%a., %e. %b"
-msgstr "%Oa.، %Oe. %Ob"
+msgstr "%a., %e. %b"
 
 #: src/gui/utility.rs:159
 msgid "Attachment"
