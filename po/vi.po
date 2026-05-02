@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-03 17:08+0200\n"
-"PO-Revision-Date: 2026-02-13 05:09+0000\n"
+"PO-Revision-Date: 2026-05-03 08:09+0000\n"
 "Last-Translator: Loc Huynh <huynhloc.contact@gmail.com>\n"
 "Language-Team: Vietnamese <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/flare/vi/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.16-dev\n"
+"X-Generator: Weblate 5.17.1\n"
 
 #. translators: One per line: How you want to be credited as a, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
 #: data/resources/ui/about.blp:13 src/gui/window.rs:410
@@ -62,23 +62,19 @@ msgid "Search"
 msgstr "Tìm kiếm"
 
 #: data/resources/ui/channel_list.blp:50
-#, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Add Conversation"
 msgid "No Conversations"
-msgstr "Thêm cuộc trò chuyện"
+msgstr "Không có cuộc trò chuyện"
 
 #: data/resources/ui/channel_list.blp:51
-#, fuzzy
-#| msgctxt "shortcut window"
-#| msgid "Load more messages"
 msgid "Waiting for messages"
-msgstr "Tải thêm tin nhắn"
+msgstr "Đang chờ tin nhắn"
 
 #: data/resources/ui/channel_list.blp:87
 msgid ""
 "Conversations you start or receive after linking this device will appear here"
 msgstr ""
+"Các cuộc trò chuyện bạn bắt đầu hoặc nhận được sau khi liên kết thiết bị này "
+"sẽ xuất hiện ở đây"
 
 #: data/resources/ui/channel_messages.blp:29
 msgid "No Channel Selected"
@@ -253,13 +249,11 @@ msgstr "Mở bằng…"
 
 #: data/resources/ui/message_item.blp:84
 msgid "This message is currently being sent"
-msgstr ""
+msgstr "Tin nhắn này hiện đang được gửi"
 
 #: data/resources/ui/message_item.blp:95
-#, fuzzy
-#| msgid "Sending a message failed."
 msgid "Sending this message failed"
-msgstr "Gửi tin nhắn không thành công."
+msgstr "Gửi tin nhắn không thành công"
 
 #: data/resources/ui/new_channel_dialog.blp:13
 msgid "New Chat"
@@ -443,10 +437,8 @@ msgstr ""
 "và hầu hết đều hoạt động."
 
 #: data/resources/ui/setup_window.blp:137
-#, fuzzy
-#| msgid "Primary Device (Experimental)"
 msgid "Primary Device (Currently Broken)"
-msgstr "Thiết bị chính (Thử nghiệm)"
+msgstr "Thiết bị chính (hiện tại đang lỗi)"
 
 #: data/resources/ui/setup_window.blp:142
 msgid ""
@@ -471,6 +463,10 @@ msgid ""
 "the latest version to use Flare. See <a href=\"https://github.com/"
 "whisperfish/presage/issues/371\">this issue</a> for more information."
 msgstr ""
+"Việc thiết lập Flare làm thiết bị chính hiện bị lỗi. Vui lòng hạ cấp Flare "
+"tạm thời xuống phiên bản 0.18.1 để đăng ký và sau đó cập nhật lên phiên bản "
+"mới nhất để sử dụng Flare. Xem <a href=\"https://github.com/whisperfish/"
+"presage/issues/371\">vấn đề này</a> để biết thêm thông tin."
 
 #: data/resources/ui/setup_window.blp:199
 msgid ""
@@ -596,19 +592,12 @@ msgid "Finished"
 msgstr "Hoàn thành"
 
 #: data/resources/ui/setup_window.blp:504
-#, fuzzy
-#| msgid ""
-#| "Flare is almost ready, it is waiting for contacts to finish syncing. This "
-#| "may take a few seconds, you can start to use Flare once the contacts are "
-#| "synced. A few final notes before you start using Flare:"
 msgid ""
 "Flare is almost ready, it will now attempt to sync your contacts. A few "
 "final notes before you start using Flare:"
 msgstr ""
-"Flare gần như đã sẵn sàng, nó đang chờ các liên hệ đồng bộ hóa xong. Quá "
-"trình này có thể mất vài giây, bạn có thể bắt đầu sử dụng Flare sau khi danh "
-"bạ được đồng bộ hóa. Một số lưu ý cuối cùng trước khi bạn bắt đầu sử dụng "
-"Flare:"
+"Flare gần như đã sẵn sàng, bây giờ nó sẽ cố gắng đồng bộ hóa danh bạ của "
+"bạn. Một số lưu ý cuối cùng trước khi bạn bắt đầu sử dụng Flare:"
 
 #: data/resources/ui/setup_window.blp:514
 msgid "Known Bugs"
@@ -752,10 +741,8 @@ msgid "Insert emoji"
 msgstr "Chèn biểu tượng cảm xúc"
 
 #: data/resources/ui/window.blp:42
-#, fuzzy
-#| msgid "Voice Messages"
 msgid "Loading Messages"
-msgstr "Tin nhắn thoại"
+msgstr "Đang tải tin nhắn"
 
 #: data/resources/ui/window.blp:57
 msgid "Channel list"
@@ -799,8 +786,6 @@ msgid "is typing"
 msgstr "đang gõ"
 
 #: src/backend/channel.rs:838
-#, fuzzy
-#| msgid "is typing"
 msgid "{} is typing"
 msgid_plural "{} are typing"
 msgstr[0] "đang gõ"
@@ -906,9 +891,6 @@ msgid "Receiving a message failed."
 msgstr "Nhận được tin nhắn không thành công."
 
 #: src/error.rs:164
-#, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Add an attachment"
 msgid "Failed to upload an attachment"
 msgstr "Thêm tệp đính kèm"
 
@@ -1069,13 +1051,11 @@ msgstr "Thao tác này sẽ xóa tất cả tin nhắn được lưu trữ cục
 
 #: src/gui/window.rs:786
 msgid "Loading messages from: {date}"
-msgstr ""
+msgstr "Đang tải tin nhắn từ: {date}"
 
 #: src/gui/window.rs:791
-#, fuzzy
-#| msgid "Unlink but keep messages"
 msgid "Preparing to receive messages"
-msgstr "Hủy liên kết nhưng vẫn giữ tin nhắn"
+msgstr "Đang chuẩn bị nhận tin nhắn"
 
 #. Translators: Flare summary in metainfo.
 #: data/de.schmidhuberj.Flare.desktop.in.in:5
