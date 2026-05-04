@@ -27,14 +27,7 @@
             stdenv.mkDerivation rec {
               cargoDeps = rustPlatform.importCargoLock {
                 lockFile = ./Cargo.lock;
-                outputHashes = {
-                  "curve25519-dalek-4.1.3" = "sha256-bPh7eEgcZnq9C3wmSnnYv0C4aAP+7pnwk9Io29GrI4A=";
-                  "libsignal-protocol-0.1.0" = "sha256-k0V5wnHGUwE76mZlG/2kWRWVgpvTgGDt9JuxdsoJZ7Y=";
-                  "libsignal-service-0.1.0" = "sha256-ZPNGklQZ0MOvusi51TrbSfBqvMWrjIhEC0q6TU8wB6Y=";
-                  "presage-0.8.0-dev" = "sha256-TFLfo8zDWgRVWG64StlOQGDzSn3WeLk1XHmA1AeIHdw=";
-                  "blurhash-0.2.3" = "sha256-vxNhcWGAIjVwzAb3Y/0cDJxrq43cF/tnoiWTPmMNFN4=";
-                  "spqr-1.4.0" = "sha256-2jZGm9ePg431jvjqBXU7d1NJ00TPIKtwsfdspme1okM=";
-                };
+                allowBuiltinFetchGit = true;
               };
               src = let fs = lib.fileset; in fs.toSource {
                 root = ./.;
