@@ -389,9 +389,7 @@ impl super::Manager {
             .clone()
             .downcast::<TextMessage>()
             .unwrap()
-            .add_attachment(attachment)
-            .await
-            .expect("Failed to add attachment");
+            .add_attachment(attachment);
 
         vec![
             msg_replied,
