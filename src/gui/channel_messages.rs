@@ -191,7 +191,14 @@ pub mod imp {
 
             let old = self.active_channel.replace(chan);
             if let Some(old) = old {
+                // In screenshot mode `Manager::messages()` returns an empty
+                // iterator, so trimming the previous channel's timeline
+                // would permanently strip the dummy conversation down to a
+                // single message after the user navigates away and back.
+                #[cfg(not(feature = "screenshot"))]
                 old.trim_old();
+                #[cfg(feature = "screenshot")]
+                let _ = old;
             }
 
             self.obj().focus_input();
