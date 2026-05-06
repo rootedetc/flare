@@ -490,12 +490,7 @@ impl Manager {
             Thread::Contact(uuid)
         };
 
-        // Fast path: if we already know this thread, return the cached
-        // `Channel` so callers see notify-signals (e.g. `is-typing`) on the
-        // same GObject instance the UI is bound to. Without this, the
-        // incoming `TypingMessage` handler would toggle `is-typing` on a
-        // freshly-built orphan `Channel` and the typing indicator would
-        // silently never light up for known contacts.
+        // Try and use already cached channel
         if let Some(cached) = self.imp().channels.borrow().get(&thread).cloned() {
             return cached;
         }
