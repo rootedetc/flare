@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-03 17:08+0200\n"
-"PO-Revision-Date: 2024-07-20 23:09+0000\n"
-"Last-Translator: Owen Higgins <owen@higgins.id>\n"
+"PO-Revision-Date: 2026-05-13 14:11+0000\n"
+"Last-Translator: drapeol <dr.apeol@yahoo.com>\n"
 "Language-Team: Danish <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/flare/da/>\n"
 "Language: da\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.7-dev\n"
+"X-Generator: Weblate 2026.5.dev0\n"
 
 #. translators: One per line: How you want to be credited as a, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
 #: data/resources/ui/about.blp:13 src/gui/window.rs:410
@@ -27,28 +27,29 @@ msgstr ""
 #: data/resources/ui/channel_info_dialog.blp:54
 #: data/resources/ui/setup_window.blp:377
 msgid "Phone Number"
-msgstr ""
+msgstr "Telefonnummer"
 
 #: data/resources/ui/channel_info_dialog.blp:74
 msgid "Description"
-msgstr ""
+msgstr "Beskrivelse"
 
 #: data/resources/ui/channel_info_dialog.blp:86
+#, fuzzy
 msgid "Disappearing Messages"
-msgstr ""
+msgstr "Forsvindende beskeder"
 
 #: data/resources/ui/channel_info_dialog.blp:101
 msgid "Reset Session"
-msgstr ""
+msgstr "Nulstil session"
 
 #: data/resources/ui/channel_info_dialog.blp:112
 msgid "Clear Messages"
-msgstr ""
+msgstr "Ryd beskeder"
 
 #: data/resources/ui/channel_list.blp:10
 #: data/resources/ui/channel_messages.blp:15
 msgid "Offline"
-msgstr ""
+msgstr "Offline"
 
 #: data/resources/ui/channel_list.blp:23
 msgid "Search"
@@ -57,109 +58,115 @@ msgstr "Søg"
 #: data/resources/ui/channel_list.blp:26 data/resources/ui/window.blp:93
 msgctxt "accessibility"
 msgid "Search"
-msgstr ""
+msgstr "Søg"
 
 #: data/resources/ui/channel_list.blp:50
 msgid "No Conversations"
-msgstr ""
+msgstr "Ingen samtaler"
 
 #: data/resources/ui/channel_list.blp:51
 msgid "Waiting for messages"
-msgstr ""
+msgstr "Venter på beskeder"
 
 #: data/resources/ui/channel_list.blp:87
+#, fuzzy
 msgid ""
 "Conversations you start or receive after linking this device will appear here"
 msgstr ""
+"Samtaler som du starter eller modtager efter at have forbundet denne enhed "
+"vil vises her"
 
 #: data/resources/ui/channel_messages.blp:29
 msgid "No Channel Selected"
-msgstr ""
+msgstr "Ingen kanal valgt"
 
 #: data/resources/ui/channel_messages.blp:30
 msgid "Select a channel"
-msgstr ""
+msgstr "Vælg en kanal"
 
 #: data/resources/ui/channel_messages.blp:192
 msgctxt "accessibility"
 msgid "Remove the reply"
-msgstr ""
+msgstr "Fjern svaret"
 
 #: data/resources/ui/channel_messages.blp:195
 msgctxt "tooltip"
 msgid "Remove reply"
-msgstr ""
+msgstr "Fjern svar"
 
 #: data/resources/ui/channel_messages.blp:215
 msgctxt "accessibility"
 msgid "Remove an attachment"
-msgstr ""
+msgstr "Fjern en vedhæftet fil"
 
 #: data/resources/ui/channel_messages.blp:218
 msgctxt "tooltip"
 msgid "Remove attachment"
-msgstr ""
+msgstr "Fjern vedhæftet fil"
 
 #: data/resources/ui/channel_messages.blp:240
 msgctxt "accessibility"
 msgid "Add an attachment"
-msgstr ""
+msgstr "Vedhæft en fil"
 
 #: data/resources/ui/channel_messages.blp:248
 msgctxt "tooltip"
 msgid "Add attachment"
-msgstr ""
+msgstr "Vedhæft en fil"
 
 #: data/resources/ui/channel_messages.blp:265
 msgctxt "accessibility"
 msgid "Message input"
-msgstr ""
+msgstr "Besked-input"
 
 #: data/resources/ui/channel_messages.blp:271
+#, fuzzy
 msgctxt "tooltip"
 msgid "Message input"
-msgstr ""
+msgstr "Besked-input"
 
 #: data/resources/ui/channel_messages.blp:283
 msgctxt "accessibility"
 msgid "Send"
-msgstr ""
+msgstr "Send"
 
 #: data/resources/ui/channel_messages.blp:287
 msgctxt "tooltip"
 msgid "Send"
-msgstr ""
+msgstr "Send"
 
 #: data/resources/ui/device_info_item.blp:18
 msgid "Unlink Device"
-msgstr ""
+msgstr "Fjern forbindelse til enhed"
 
 #: data/resources/ui/dialog_clear_messages.blp:5
 #: data/resources/ui/window.blp:203
 msgid "Clear messages"
-msgstr ""
+msgstr "Ryd beskeder"
 
 #: data/resources/ui/dialog_clear_messages.blp:6
+#, fuzzy
 msgid ""
 "This will clear all locally stored messages. This will also close the "
 "application."
 msgstr ""
+"Dette vil rydde alle lokalt gemte beskeder. Dette vil også lukke programmet."
 
 #: data/resources/ui/dialog_clear_messages.blp:11
 #: data/resources/ui/dialog_unlink.blp:11
 #: data/resources/ui/linked_devices_window.blp:78
 #: src/gui/linked_devices_window.rs:139 src/gui/window.rs:458
 msgid "Cancel"
-msgstr ""
+msgstr "Annuller"
 
 #: data/resources/ui/dialog_clear_messages.blp:12
 msgid "Clear"
-msgstr ""
+msgstr "Ryd"
 
 #: data/resources/ui/dialog_unlink.blp:5 data/resources/ui/window.blp:192
 #: src/gui/linked_devices_window.rs:138
 msgid "Unlink"
-msgstr ""
+msgstr "Fjern forbindelse"
 
 #: data/resources/ui/dialog_unlink.blp:6
 msgid ""
@@ -167,121 +174,128 @@ msgid ""
 "also close the application such that it can be relinked when opening it "
 "again."
 msgstr ""
+"Dette vil fjerne forbindelsen til denne enhed og vil fjerne all lokalt gemte "
+"data. Dette vil også lukke programmet, så der kan oprettes en ny forbindelse "
+"når programmet bliver åbnet igen."
 
 #: data/resources/ui/dialog_unlink.blp:12
 msgid "Unlink and delete all messages"
-msgstr ""
+msgstr "Fjern forbindelsen og slet alle beskeder"
 
 #: data/resources/ui/dialog_unlink.blp:13
 msgid "Unlink but keep messages"
-msgstr ""
+msgstr "Fjern forbindelsen men behold beskeder"
 
 #: data/resources/ui/error_dialog.blp:5
 msgid "Error"
-msgstr ""
+msgstr "Fejl"
 
 #: data/resources/ui/error_dialog.blp:26
+#, fuzzy
 msgid "Please consider reporting this error."
-msgstr ""
+msgstr "Rapporter gerne denne fejl."
 
 #: data/resources/ui/error_dialog.blp:43 data/resources/ui/setup_window.blp:488
 #: data/resources/ui/submit_captcha_dialog.blp:28
 msgid "Close"
-msgstr ""
+msgstr "Luk"
 
 #: data/resources/ui/error_dialog.blp:44
 msgid "Report"
-msgstr ""
+msgstr "Rapporter"
 
 #: data/resources/ui/linked_devices_window.blp:13
 #: data/resources/ui/window.blp:197
+#, fuzzy
 msgid "Linked Devices"
-msgstr ""
+msgstr "Forbundne enheder"
 
 #: data/resources/ui/linked_devices_window.blp:36
 msgid "Link New Device"
-msgstr ""
+msgstr "Forbind ny enhed"
 
 #: data/resources/ui/linked_devices_window.blp:59
 msgid "Add Linked Device"
-msgstr ""
+msgstr "Tilføj forbunden enhed"
 
 #: data/resources/ui/linked_devices_window.blp:60
 msgid "Please insert the URL of the device to link."
-msgstr ""
+msgstr "Indsæt URL'en af enheden for at oprette forbindelse."
 
 #: data/resources/ui/linked_devices_window.blp:70
 msgid "Device URL"
-msgstr ""
+msgstr "Enhedens URL"
 
 #: data/resources/ui/linked_devices_window.blp:79
 msgid "Add Device"
-msgstr ""
+msgstr "Tilføj Enhed"
 
 #: data/resources/ui/message_item.blp:13
 msgid "Reply"
-msgstr ""
+msgstr "Svar"
 
 #: data/resources/ui/message_item.blp:20
 msgid "Delete"
-msgstr ""
+msgstr "Slet"
 
 #: data/resources/ui/message_item.blp:28
 msgid "Copy"
-msgstr ""
+msgstr "Kopier"
 
 #: data/resources/ui/message_item.blp:37
 msgid "Save as…"
-msgstr ""
+msgstr "Gem som…"
 
 #: data/resources/ui/message_item.blp:45
 msgid "Open with…"
-msgstr ""
+msgstr "Åbn med…"
 
 #: data/resources/ui/message_item.blp:84
+#, fuzzy
 msgid "This message is currently being sent"
-msgstr ""
+msgstr "Denne besked er ved at blive sendt"
 
 #: data/resources/ui/message_item.blp:95
+#, fuzzy
 msgid "Sending this message failed"
-msgstr ""
+msgstr "Afsendelse af beskeden mislykkedes"
 
 #: data/resources/ui/new_channel_dialog.blp:13
 msgid "New Chat"
-msgstr ""
+msgstr "Ny chat"
 
 #: data/resources/ui/new_channel_dialog.blp:19 data/resources/ui/window.blp:81
 msgctxt "accessibility"
 msgid "Menu"
-msgstr ""
+msgstr "Menu"
 
 #: data/resources/ui/new_channel_dialog.blp:34
 msgid "Search Contacts"
-msgstr ""
+msgstr "Søg kontakter"
 
 #: data/resources/ui/new_channel_dialog.blp:70
 msgid "List Contacts By:"
-msgstr ""
+msgstr "Oplist kontakter efter:"
 
 #: data/resources/ui/new_channel_dialog.blp:73
 msgid "First Name"
-msgstr ""
+msgstr "Fornavn"
 
 #: data/resources/ui/new_channel_dialog.blp:79
 msgid "Surname"
-msgstr ""
+msgstr "Efternavn"
 
 #: data/resources/ui/preferences_window.blp:6
 msgid "General"
-msgstr ""
+msgstr "Generel"
 
 #: data/resources/ui/preferences_window.blp:10
 msgid "Automatically Download Attachments"
-msgstr ""
+msgstr "Download vedhæftede filer automatisk"
 
 #: data/resources/ui/preferences_window.blp:11
 msgid "Attachment types selected below will be automatically downloaded"
-msgstr ""
+msgstr "Nedenunder valgte typer af vedhæftede filer vil blive hentet"
 
 #: data/resources/ui/preferences_window.blp:14
 msgid "Images"
