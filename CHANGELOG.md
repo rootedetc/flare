@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Typing messages of one-to-one threads not showing up in the sidebar.
+
 ## [0.20.4] - 2026-04-22
 
 ### Fixed
