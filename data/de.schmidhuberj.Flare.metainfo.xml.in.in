@@ -17,7 +17,7 @@
   <update_contact>flatpak@schmidhuberj.de</update_contact>
 
   <url type="homepage">https://mobile.schmidhuberj.de/flare</url>
-  <url type="bugtracker">https://gitlab.com/schmiddi-on-mobile/flare/-/issues</url>
+  <url type="bugtracker">https://gitlab.com/schmiddi-on-mobile/flare/-/work_items</url>
   <url type="translate">https://hosted.weblate.org/engage/schmiddi-on-mobile/</url>
   <url type="contact">https://matrix.to/#/#flare-signal:matrix.org</url>
   <url type="vcs-browser">https://gitlab.com/schmiddi-on-mobile/flare</url>
