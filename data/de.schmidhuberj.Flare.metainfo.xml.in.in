@@ -37,6 +37,11 @@
   </description>
 
   <releases>
+    <release version="0.20.5" date="2026-05-16">
+      <description translate="no">
+        <p>Fixed</p> <ul> <li>Typing messages of one-to-one threads not showing up in the sidebar.</li> </ul>
+      </description>
+    </release>
     <release version="0.20.4" date="2026-04-22">
       <description translate="no">
         <p>Fixed</p> <ul> <li>Fixed expire timer being broken.</li> <li>Fixed some attachment images being rotated.</li> </ul>
