@@ -26,5 +26,6 @@ template $FlChannelItemCompact: Box {
     hexpand: true;
     ellipsize: end;
     use-markup: true;
+    label: bind template.channel as <$FlChannel>.title;
   }
 }

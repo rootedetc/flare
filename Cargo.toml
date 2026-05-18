@@ -25,14 +25,20 @@ tokio = { version = "1.51.0", features = ["rt", "macros", "rt-multi-thread", "ti
 regex = "1.12.3"
 lazy_static = "1.5.0"
 
-presage = { git = "https://github.com/whisperfish/presage", rev = "55ed137421cb2abb7c2119975379915426b1936b" }
-presage-store-sqlite = { git = "https://github.com/whisperfish/presage", rev = "55ed137421cb2abb7c2119975379915426b1936b" }
-libsignal-service = { git = "https://github.com/whisperfish/libsignal-service-rs", rev = "bd585acc9bd40a0f4000615f659d9ab319fde299", default-features = false, features = ["phonenumber"] }
+# ftypes = { package = "flare-types", path = "../flare-backend/flare-types" }
+# fmanager = { package = "flare-manager", path = "../flare-backend/flare-manager" }
+# fstore = { package = "flare-store", path = "../flare-backend/flare-store" }
+
+ftypes = { package = "flare-types", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "70097933a0c9c32aa49831c8fc734d68ce46aab2" }
+fmanager = { package = "flare-manager", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "70097933a0c9c32aa49831c8fc734d68ce46aab2" }
+fstore = { package = "flare-store", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "70097933a0c9c32aa49831c8fc734d68ce46aab2" }
 
 oo7 = { version = "0.6.0", default-features = false, features = ["native_crypto", "tokio"] }
 rand = "0.10.0"
 url = "2.5.8"
 once_cell = "1.21.4"
+async-stream = "0.3"
+uuid = "1.23"
 
 qrcode-generator = "5.0.0"
 

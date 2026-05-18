@@ -1,8 +1,8 @@
 use crate::prelude::*;
 
 use crate::backend::{Server, SetupResult};
+use ftypes::SignalServers;
 use glib::subclass::types::ObjectSubclassIsExt;
-use libsignal_service::configuration::SignalServers;
 
 use super::Window;
 
@@ -46,6 +46,8 @@ pub mod imp {
 
     use adw::Toast;
     use adw::subclass::dialog::AdwDialogImplExt;
+    use fmanager::LinkSetup;
+    use fmanager::RegisterSetup;
     use gdk_pixbuf::Pixbuf;
     use gio::{ListStore, MemoryInputStream};
     use glib::{Bytes, subclass::InitializingObject};
@@ -56,10 +58,11 @@ pub mod imp {
 
     use std::str::FromStr;
 
-    use libsignal_service::configuration::SignalServers;
-    use libsignal_service::prelude::phonenumber::PhoneNumber;
+    use fmanager::SetupDecision;
+    use ftypes::PhoneNumber;
+    use ftypes::SignalServers;
 
-    use crate::backend::{Server, SetupDecision, SetupResult};
+    use crate::backend::{Server, SetupResult};
     use crate::gui::Window;
 
     #[derive(CompositeTemplate, Default, glib::Properties)]
@@ -169,14 +172,15 @@ pub mod imp {
                     .settings()
                     .set_string("link-device-name", &device_name);
                 callback
-                    .send(SetupDecision::Link(
-                        self.dropdown_link_server
+                    .send(SetupDecision::Link(LinkSetup {
+                        servers: self
+                            .dropdown_link_server
                             .selected_item()
                             .and_dynamic_cast::<Server>()
                             .map(|s| s.server())
                             .unwrap_or(SignalServers::Production),
                         device_name,
-                    ))
+                    }))
                     .expect("Failed to send setup decision");
                 // XXX: Maybe display spinner afterwards?
             }
@@ -207,15 +211,16 @@ pub mod imp {
                 // Should always be given due to UI only being on that page after setup decision was asked for.
                 if let Some(callback) = self.decision_callback.take() {
                     callback
-                        .send(SetupDecision::Register(
-                            self.dropdown_primary_server
+                        .send(SetupDecision::Register(RegisterSetup {
+                            servers: self
+                                .dropdown_primary_server
                                 .selected_item()
                                 .and_dynamic_cast::<Server>()
                                 .map(|s| s.server())
                                 .unwrap_or(SignalServers::Production),
-                            phone,
+                            phone_number: phone,
                             captcha,
-                        ))
+                        }))
                         .expect("Failed to send setup decision");
                     // XXX: Maybe display spinner afterwards?
                 }

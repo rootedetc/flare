@@ -1,6 +1,6 @@
 use crate::prelude::*;
 
-use libsignal_service::configuration::SignalServers;
+use ftypes::SignalServers;
 
 gtk::glib::wrapper! {
     /// Which server to use when linking.
@@ -24,7 +24,7 @@ impl Server {
 mod imp {
     use crate::prelude::*;
 
-    use libsignal_service::configuration::SignalServers;
+    use ftypes::SignalServers;
 
     #[derive(glib::Properties)]
     #[properties(wrapper_type=super::Server)]

@@ -7,8 +7,7 @@ use glib::{Bytes, Object, Priority};
 use gtk::gdk_pixbuf::Pixbuf;
 use gtk::{MediaFile, MediaStream};
 
-use libsignal_service::proto::AttachmentPointer;
-use libsignal_service::sender::AttachmentSpec;
+use ftypes::AttachmentOrPointer;
 
 use std::path::PathBuf;
 
@@ -169,7 +168,7 @@ impl Attachment {
     /// Convert the attachment to an attachment that can be uploaded.
     ///
     /// This is currently only possible for pictures and files.
-    pub(super) async fn as_upload_attachment(&self) -> (AttachmentSpec, Vec<u8>) {
+    pub async fn as_upload_attachment(&self) -> AttachmentOrPointer {
         let file = self.property::<File>("file");
         let image = self.property::<Option<Texture>>("image");
         let bytes = file
@@ -202,49 +201,52 @@ impl Attachment {
             None => None,
         };
 
-        (
-            AttachmentSpec {
-                content_type: self.content_type().unwrap_or_else(|| {
+        AttachmentOrPointer::Attachment(ftypes::Attachment {
+            properties: ftypes::AttachmentProperties {
+                blur_hash: img_blur_hash,
+                caption: None,
+                width: img_width,
+                height: img_height,
+                size: Some(bytes.len() as u32),
+                content_type: Some(self.content_type().unwrap_or_else(|| {
                     gio::content_type_guess(file.basename(), Some(&*bytes))
                         .0
                         .as_str()
                         .to_owned()
-                }),
-                length: bytes.len(),
+                })),
                 file_name: self.name().or_else(|| {
                     file.basename()
                         .and_then(|f| f.file_name().map(|s| s.to_string_lossy().to_string()))
                 }),
-                preview: None,
-                voice_note: None,
-                borderless: None,
-                width: img_width,
-                height: img_height,
-                caption: None,
-                blur_hash: img_blur_hash,
+                thumbnail: None,
+                uploaded: None,
             },
-            bytes,
-        )
+            content: bytes,
+        })
     }
 
-    pub(super) async fn from_pointer(pointer: &AttachmentPointer, manager: &Manager) -> Self {
-        crate::trace!("Trying to build a Attachment from a pointer",);
+    pub(super) async fn from_ftypes(pointer: &AttachmentOrPointer, manager: &Manager) -> Self {
+        log::trace!("Trying to build a Attachment",);
+        let mut properties = pointer.properties().clone();
         log::trace!(
             "Attachment with content type: {}",
-            pointer.content_type.as_ref().unwrap_or(&"None".to_string())
+            properties
+                .content_type
+                .as_ref()
+                .unwrap_or(&"None".to_string())
         );
 
         // For some reason, some webp stickers are sent with content type Some("").
         // Also, some stickers mention the completely wrong file type (image/webp instead of image/png), but that should not matter as both are equally handled by gtk::Picture.
-        let mut pointer = pointer.clone();
-        if pointer.content_type == Some("".to_owned()) {
-            pointer.content_type = Some("image/webp".to_owned());
+        // TODO: Move to ftypes.
+        if properties.content_type == Some("".to_owned()) {
+            properties.content_type = Some("image/webp".to_owned());
         }
 
         let mut image = None;
-        let blur_hash = pointer.blur_hash.clone();
-        let name = pointer.file_name.clone().unwrap_or_else(|| {
-            match &pointer.content_type {
+        let blur_hash = properties.blur_hash.clone();
+        let name = properties.file_name.clone().unwrap_or_else(|| {
+            match &properties.content_type {
                 Some(t) if t.starts_with("image/") => format!("image.{}", &t[6..]),
                 Some(t) if t.starts_with("video/") => format!("video.{}", &t[6..]),
                 Some(t) if t.starts_with("audio/") => format!("audio.{}", &t[6..]),
@@ -252,11 +254,11 @@ impl Attachment {
                 _ => "file".to_string(),
             }
         });
-        let size = pointer.size.unwrap_or_default();
-        let width = pointer.width.unwrap_or_default();
-        let height = pointer.height.unwrap_or_default();
+        let size = properties.size.unwrap_or_default();
+        let width = properties.width.unwrap_or_default();
+        let height = properties.height.unwrap_or_default();
 
-        if let Some(blur_hash) = &pointer.blur_hash {
+        if let Some(blur_hash) = &properties.blur_hash {
             let actual_width = Utility::resize_width(width);
             let actual_height = Utility::resize_height(width, height);
 
@@ -281,9 +283,11 @@ impl Attachment {
             .property("blur-hash", blur_hash)
             .property("width", width)
             .property("height", height)
-            .property("content-type", pointer.content_type.as_ref())
+            .property("content-type", properties.content_type.as_ref())
             .build();
-        *s.imp().pointer.borrow_mut() = Some(pointer);
+        if let ftypes::AttachmentOrPointer::Pointer(p) = pointer {
+            *s.imp().pointer.borrow_mut() = Some(p.clone());
+        }
         s
     }
 
@@ -338,7 +342,7 @@ impl Attachment {
                 }
             }
 
-            match &pointer.content_type {
+            match &pointer.properties.content_type {
                 Some(t) if t.starts_with("image/") => {
                     log::trace!("Attachment is a image, converting to usable type");
                     image = file
@@ -417,7 +421,7 @@ mod imp {
     use glib::Bytes;
     use gtk::MediaStream;
 
-    use libsignal_service::proto::AttachmentPointer;
+    use ftypes::AttachmentPointer;
 
     #[derive(Default, glib::Properties)]
     #[properties(wrapper_type = super::Attachment)]
@@ -480,7 +484,15 @@ mod imp {
         }
 
         fn flags(&self) -> Flags {
-            Flags::from(self.pointer.borrow().as_ref().unwrap().flags())
+            Flags::from(
+                self.pointer
+                    .borrow()
+                    .as_ref()
+                    .unwrap()
+                    .secrets
+                    .flags
+                    .unwrap_or_default(),
+            )
         }
     }
 

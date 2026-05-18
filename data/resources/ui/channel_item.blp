@@ -68,7 +68,7 @@ template $FlChannelItem: Box {
         wrap-mode: word_char;
         natural-wrap-mode: none;
         label: bind $format_last_message(
-          template.channel as <$FlChannel>.last-message as <$FlTextMessage>,
+          template.channel as <$FlChannel>.last-message as <$FlMessage>,
           template.channel as <$FlChannel>.is-typing as <bool>,
           template.channel as <$FlChannel>.draft as <string>
           ) as <string>;

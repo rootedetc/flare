@@ -119,7 +119,7 @@ pub mod imp {
     use std::marker::PhantomData;
 
     use crate::{
-        backend::{Channel, timeline::timeline_item::TimelineItemExt},
+        backend::Channel,
         gui::{channel_item::ChannelItem, components::Selection},
     };
 

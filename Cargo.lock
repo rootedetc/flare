@@ -267,6 +267,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "async-stream"
+version = "0.3.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0b5a71a6f37880a80d1d7f19efd781e4b5de42c88f0722cc13bcb6cc2cfe8476"
+dependencies = [
+ "async-stream-impl",
+ "futures-core",
+ "pin-project-lite",
+]
+
+[[package]]
+name = "async-stream-impl"
+version = "0.3.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c7c24de15d275a1ecfd47a380fb4d5ec9bfe0933f309ed5e705b775596a3574d"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn",
+]
+
+[[package]]
 name = "async-trait"
 version = "0.1.89"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1108,9 +1130,13 @@ name = "flare"
 version = "0.20.6"
 dependencies = [
  "ashpd 0.12.3",
+ "async-stream",
  "blurhash",
  "chrono",
  "env_logger",
+ "flare-manager",
+ "flare-store",
+ "flare-types",
  "futures",
  "gettext-rs",
  "gio",
@@ -1118,14 +1144,11 @@ dependencies = [
  "image",
  "lazy_static",
  "libadwaita",
- "libsignal-service",
  "libspelling",
  "log",
  "once_cell",
  "oo7",
  "phonenumber",
- "presage",
- "presage-store-sqlite",
  "qrcode-generator",
  "rand 0.10.1",
  "regex",
@@ -1133,6 +1156,54 @@ dependencies = [
  "tokio",
  "tracing",
  "url",
+ "uuid",
+]
+
+[[package]]
+name = "flare-manager"
+version = "0.1.0"
+source = "git+https://gitlab.com/schmiddi-on-mobile/flare-backend.git?rev=70097933a0c9c32aa49831c8fc734d68ce46aab2#70097933a0c9c32aa49831c8fc734d68ce46aab2"
+dependencies = [
+ "chrono",
+ "flare-types",
+ "futures",
+ "libsignal-service",
+ "log",
+ "phonenumber",
+ "presage",
+ "presage-store-sqlite",
+ "tokio",
+ "url",
+]
+
+[[package]]
+name = "flare-store"
+version = "0.1.0"
+source = "git+https://gitlab.com/schmiddi-on-mobile/flare-backend.git?rev=70097933a0c9c32aa49831c8fc734d68ce46aab2#70097933a0c9c32aa49831c8fc734d68ce46aab2"
+dependencies = [
+ "async-stream",
+ "chrono",
+ "flare-manager",
+ "flare-types",
+ "futures",
+ "log",
+ "presage",
+ "presage-store-sqlite",
+]
+
+[[package]]
+name = "flare-types"
+version = "0.1.0"
+source = "git+https://gitlab.com/schmiddi-on-mobile/flare-backend.git?rev=70097933a0c9c32aa49831c8fc734d68ce46aab2#70097933a0c9c32aa49831c8fc734d68ce46aab2"
+dependencies = [
+ "chrono",
+ "futures",
+ "hex",
+ "libsignal-service",
+ "log",
+ "phonenumber",
+ "presage",
+ "uuid",
 ]
 
 [[package]]
@@ -3360,7 +3431,7 @@ dependencies = [
 [[package]]
 name = "presage"
 version = "0.8.0-dev"
-source = "git+https://github.com/whisperfish/presage?rev=55ed137421cb2abb7c2119975379915426b1936b#55ed137421cb2abb7c2119975379915426b1936b"
+source = "git+https://github.com/whisperfish/presage?rev=94208274ef7218dfe4af5603a0b9be6e275c0a1a#94208274ef7218dfe4af5603a0b9be6e275c0a1a"
 dependencies = [
  "base64",
  "bytes",
@@ -3381,7 +3452,7 @@ dependencies = [
 [[package]]
 name = "presage-store-sqlite"
 version = "0.8.0-dev"
-source = "git+https://github.com/whisperfish/presage?rev=55ed137421cb2abb7c2119975379915426b1936b#55ed137421cb2abb7c2119975379915426b1936b"
+source = "git+https://github.com/whisperfish/presage?rev=94208274ef7218dfe4af5603a0b9be6e275c0a1a#94208274ef7218dfe4af5603a0b9be6e275c0a1a"
 dependencies = [
  "async-trait",
  "bytes",

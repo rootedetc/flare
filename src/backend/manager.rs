@@ -1,29 +1,37 @@
 use crate::prelude::*;
 
+use std::cell::OnceCell;
+use std::hash::{DefaultHasher, Hash, Hasher};
+#[cfg(not(feature = "screenshot"))]
+use std::ops::RangeBounds;
 use std::{collections::HashMap, ops::Bound, path::Path};
 
-use gio::Application;
+#[cfg(not(feature = "screenshot"))]
+use chrono::{DateTime, Utc};
+use fmanager::SignalClient;
+use ftypes::AccountId;
+use ftypes::ContactId;
+use ftypes::DeviceId;
+use ftypes::DeviceInfo;
+use ftypes::MessageId;
+use ftypes::TextMessage;
+use ftypes::Thread;
+use ftypes::ThreadId;
+use ftypes::error::ErrorContext;
+use ftypes::{AttachmentPointer, ErrorKind};
+use futures::Stream;
 use gio::Settings;
-use libsignal_service::protocol::DeviceId;
-use libsignal_service::{
-    Profile,
-    content::ContentBody,
-    proto::{AttachmentPointer, DataMessage, GroupContextV2},
-    protocol::ServiceId,
-    sender::{AttachmentSpec, AttachmentUploadError},
-    websocket::account::DeviceInfo,
-};
+use gio::glib::{BoxedAnyObject, Bytes};
+use gio::{Application, Notification};
+use gtk::gdk::Texture;
+use gtk::gdk_pixbuf::Pixbuf;
 use oo7::Keyring;
-use presage::model::groups::Group;
-use presage::store::{ContentsStore, StateStore, Thread};
 use rand::distr::SampleString;
 use url::Url;
 
-use super::{Channel, Contact, Message, manager_thread::ManagerThread};
-use crate::backend::message::{DisplayMessage, DisplayMessageExt};
-use crate::{ApplicationError, gspawn, tspawn};
+use super::{Channel, Contact, Message};
+use crate::{ApplicationError, tspawn};
 
-const MESSAGE_BOUND: usize = 100;
 const MESSAGES_INITIAL_LOAD: usize = 1;
 const SCHEMA_ATTRIBUTE: &str = "xdg:schema";
 const ATTRIBUTE_PASSWORD: (&str, &str) = ("type", "password");
@@ -32,13 +40,97 @@ const SECRET_LENGTH: usize = 64;
 gtk::glib::wrapper! {
     /// The manager is the core of the logic of Flare.
     ///
-    /// It is mostly a wrapper around [ManagerThread] (which is itself a wrapper around [presage::Manager]).
+    /// It is mostly a wrapper around [fmanager::Manager].
     /// It also has other functions, like caching the channels which are in use or sending notifications.
     pub struct Manager(ObjectSubclass<imp::Manager>);
 }
 
-type StoreType = presage_store_sqlite::SqliteStore;
-type PresageError = presage::Error<presage_store_sqlite::SqliteStoreError>;
+type Store = fstore::DirectPresageWrapperStore;
+type ManagerHandle = fmanager::ManagerHandle<Store>;
+
+pub type SetupConfirmation = String;
+
+#[derive(Debug)]
+pub enum SetupResult {
+    /// Setup must make a decision. Either register as primary device or link device.
+    Pending(OnceCell<futures::channel::oneshot::Sender<fmanager::SetupDecision>>),
+
+    /// The manager is pending a SMS confirmation code.
+    Confirm(OnceCell<futures::channel::oneshot::Sender<SetupConfirmation>>),
+    /// Display QR code to link.
+    DisplayLinkQR(Url),
+    /// Everything is finished
+    Finished,
+}
+
+impl SignalClient<Store> for Manager {
+    async fn request_setup_decision(&self) -> fmanager::SetupDecision {
+        let (sender, receiver) = futures::channel::oneshot::channel();
+        let cell = OnceCell::new();
+        cell.set(sender).expect("Failed to set OnceCell");
+        self.emit_by_name::<()>(
+            "setup-result",
+            &[&BoxedAnyObject::new(SetupResult::Pending(cell))],
+        );
+        receiver.await.expect("Failed to receive setup decision")
+    }
+
+    async fn request_qrcode_scan(&self, url: Url) {
+        self.emit_by_name::<()>(
+            "setup-result",
+            &[&BoxedAnyObject::new(SetupResult::DisplayLinkQR(url))],
+        );
+    }
+
+    async fn request_confirmation_code(&self) -> String {
+        let (sender, receiver) = futures::channel::oneshot::channel();
+        let cell = OnceCell::new();
+        cell.set(sender).expect("Failed to set OnceCell");
+        self.emit_by_name::<()>(
+            "setup-result",
+            &[&BoxedAnyObject::new(SetupResult::Confirm(cell))],
+        );
+        receiver.await.expect("Failed to receive confirmation code")
+    }
+
+    async fn setup_complete(&self, handle: ManagerHandle) {
+        log::info!("Received setup-complete from the backend");
+        self.imp().internal.borrow_mut().replace(handle);
+        self.emit_by_name::<()>(
+            "setup-result",
+            &[&BoxedAnyObject::new(SetupResult::Finished)],
+        );
+        self.notify("is-primary");
+    }
+
+    async fn queue_empty(&self) {
+        log::info!("Received queue-empty from the backend");
+        self.imp().finished_setup.set(true);
+        if self.imp().channels.borrow().is_empty() {
+            self.init_channels().await;
+
+            // TODO: Send pending notifications.
+            self.notify("finished-setup");
+        }
+    }
+
+    async fn error(&self, error: ftypes::Error) {
+        for context in dbg!(&error).context() {
+            if let ErrorContext::Message(msg) = context {
+                self.on_message_error(msg).await;
+            }
+        }
+
+        self.emit_by_name::<()>(
+            "error",
+            &[&BoxedAnyObject::new(ApplicationError::from(error))],
+        );
+    }
+
+    fn on_message(&self, message: ftypes::ReceivedMessage) -> impl Future<Output = ()> {
+        self.on_message_maybe_pending(message, false)
+    }
+}
 
 /// Query the encryption password from the keyring, storing one if none exists.
 async fn encryption_password() -> Result<String, ApplicationError> {
@@ -82,7 +174,7 @@ async fn encryption_password() -> Result<String, ApplicationError> {
 }
 
 /// Creating the configuration store at the specified path.
-async fn config_store<P: AsRef<Path>>(p: &P) -> Result<StoreType, ApplicationError> {
+async fn config_store<P: AsRef<Path>>(p: &P) -> Result<Store, ApplicationError> {
     let path = p.as_ref();
     log::trace!("Initialize config store at {}", path.to_string_lossy());
 
@@ -109,14 +201,9 @@ async fn config_store<P: AsRef<Path>>(p: &P) -> Result<StoreType, ApplicationErr
         .expect("Failed tokio join")?;
     let path = path.to_str().expect("Invalid sqlite store path").to_owned() + "db.sqlite";
 
-    Ok(tspawn!(async move {
-        presage_store_sqlite::SqliteStore::open_with_passphrase(
-            &path,
-            Some(&passphrase),
-            presage::model::identity::OnNewIdentity::Trust,
-        )
-        .await
-    })
+    Ok(tspawn!(
+        async move { fstore::DirectPresageWrapperStore::new(&path, Some(&passphrase),).await }
+    )
     .await
     .expect("Failed tokio join")?)
 }
@@ -128,8 +215,208 @@ impl Manager {
         s
     }
 
+    /// Asynchronously initialize the manager. This will never return unless there is an error.
+    ///
+    /// This includes:
+    /// - Setting up the configuration store.
+    /// - Constructing the manager thread, reacting to any setup results or errors that happen.
+    /// - Loading the stored channels.
+    /// - Listening for messages or errors and propagating them to the correct channels.
+    #[cfg(not(feature = "screenshot"))]
+    pub async fn init<P: AsRef<Path>>(&self, p: &P) -> Result<(), ApplicationError> {
+        let p = p.as_ref().to_owned();
+        let s = self.clone();
+
+        // Activate the tokio runtime, and a local set.
+        let _guard = crate::TOKIO_RUNTIME.enter();
+        let local = tokio::task::LocalSet::new();
+        local
+            .run_until(async move {
+                log::trace!("Setting up the config store");
+                let config_store = config_store(&p)
+                    .await
+                    .expect("Failed to set up config store");
+
+                log::trace!("Setting up the manager");
+                let manager = fmanager::Manager::new(config_store, s);
+                manager.receive().await
+            })
+            .await?;
+
+        Ok(())
+    }
+
+    pub async fn shutdown(&self) {
+        self.internal().shutdown_receive().await
+    }
+
+    async fn on_message_maybe_pending(&self, message: ftypes::ReceivedMessage, pending: bool) {
+        log::trace!("Received message {:?}; pending: {}", message.id, pending);
+        if let Some(msg) = message.as_rich_message() {
+            log::trace!("Message is a rich message");
+            let message = Message::from_ftypes(msg, self)
+                .await
+                .expect("Failed to construct message");
+
+            self.imp().last_message_datetime.replace(message.datetime());
+            self.notify("last-message-datetime");
+
+            message.set_pending(pending);
+
+            let channel = message.channel();
+            channel
+                .new_message(message)
+                .await
+                .expect("Failed to add message to the channel");
+        } else if let Some(msg) = message.as_amendment_message() {
+            log::trace!("Message is an amendment message");
+            // TODO: Error?
+            let Ok(Some(channel)) = self.channel_from_id(msg.thread).await else {
+                log::warn!("Got an amendment message from an unknown thread; ignoring");
+                return;
+            };
+
+            for amended_message in msg.amends() {
+                // TODO: Sender?
+                let Some(amended) = channel
+                    .timeline()
+                    .get_by_timestamp(amended_message.timestamp)
+                else {
+                    log::trace!("Got an amendment for an unloaded message; ignoring");
+                    continue;
+                };
+
+                amended.add_amendment(&msg);
+            }
+        } else {
+            match &message.content {
+                ftypes::ReceivedMessageContent::Meta(ftypes::MetaMessageContent::Typing(
+                    typing,
+                )) => {
+                    let Ok(Some(channel)) = self.channel_from_id(message.thread).await else {
+                        log::warn!("Got a typing message from an unknown thread; ignoring");
+                        return;
+                    };
+
+                    let Ok(Some(sender)) = self.contact_from_id(message.sender()).await else {
+                        log::warn!("Got a typing message from an unknown contact; ignoring");
+                        return;
+                    };
+
+                    match typing.action {
+                        ftypes::TypingAction::Started => {
+                            channel.add_user_typing(crate::backend::channel::TypingNotification {
+                                sender,
+                                timestamp: typing.timestamp.timestamp_millis() as u64,
+                            });
+                        }
+                        ftypes::TypingAction::Stopped => {
+                            channel.remove_user_typing(sender);
+                        }
+                    }
+                }
+                ftypes::ReceivedMessageContent::Meta(ftypes::MetaMessageContent::GroupChange(
+                    change,
+                )) => {
+                    if let Err(e) = self.update_channel(ThreadId::Group(change.group)).await {
+                        log::error!(
+                            "Failed to update group after change due to an error; ignoring: {e}"
+                        );
+                    }
+                }
+                ftypes::ReceivedMessageContent::Meta(
+                    ftypes::MetaMessageContent::ContactChange(change),
+                ) => {
+                    if change.contact.in_group.is_none()
+                        && let Err(e) = self
+                            .update_channel(ThreadId::Contact(change.contact.account_id))
+                            .await
+                    {
+                        log::error!(
+                            "Failed to update contact after change due to an error; ignoring: {e}"
+                        );
+                    }
+
+                    if let Err(e) = self.update_contact(change.contact).await {
+                        log::error!(
+                            "Failed to update contact after change due to an error; ignoring: {e}"
+                        );
+                    }
+                }
+                _ => {
+                    log::warn!(
+                        "Ignoring a message that cannot be handled by the frontend for now: {message:#?}"
+                    );
+                }
+            }
+        }
+    }
+
+    async fn on_message_error(&self, message: &ftypes::ReceivedMessage) {
+        if let Some(message) = message.as_rich_message() {
+            let Ok(Some(channel)) = self.channel_from_id(message.thread).await else {
+                log::warn!("Could not find channel of erroring message; ignoring the error");
+                return;
+            };
+            let Some(message) = channel.timeline().get_by_timestamp(message.id.timestamp) else {
+                log::trace!("Cannot find message causing error in timeline; ignoring the error");
+                return;
+            };
+
+            message.set_pending(false);
+            message.set_error(true);
+        } else if let Some(message) = message.as_amendment_message() {
+            for amends in message.amends() {
+                let Ok(Some(channel)) = self.channel_from_id(message.thread).await else {
+                    log::warn!("Could not find channel of erroring message; ignoring the error");
+                    return;
+                };
+                let Some(timeline_message) = channel.timeline().get_by_timestamp(amends.timestamp)
+                else {
+                    log::trace!(
+                        "Cannot find message causing error in timeline; ignoring the error"
+                    );
+                    return;
+                };
+                timeline_message.remove_amendment(&message);
+            }
+        }
+        // Ignore errors on meta messages, at least for now.
+    }
+
     pub fn settings(&self) -> Settings {
         self.imp().settings.clone()
+    }
+
+    pub fn send_notification_for_channel(
+        &self,
+        id: Option<String>,
+        channel: Channel,
+        sender: Contact,
+        body: String,
+    ) {
+        if sender.is_self() || body.is_empty() {
+            // Skip notifications for messages sent from self or empty messages.
+            return;
+        }
+        let (notification_title, notification_body) = if channel.is_group() {
+            (channel.title(), format!("{}: {}", sender.title(), body))
+        } else {
+            (sender.title(), body)
+        };
+
+        let icon = Pixbuf::from_resource("/icon.svg").expect("Flare to have an application icon");
+
+        let notification = Notification::new(&notification_title);
+        notification.set_body(Some(&notification_body));
+        notification.set_icon(&icon);
+        notification.set_category(Some("im.received"));
+        notification.set_default_action_and_target_value(
+            "app.notification-clicked",
+            Some(&self.channel_to_notification_variant(&channel).to_variant()),
+        );
+
+        self.send_notification(id, &notification);
     }
 
     pub fn send_notification(&self, id: Option<String>, notification: &gio::Notification) {
@@ -172,8 +459,8 @@ impl Manager {
 
     pub async fn clear_registration(&self) -> Result<(), ApplicationError> {
         log::trace!("Clearing the manager");
-        let mut store = self.store();
-        tspawn!(async move { store.clear_registration().await })
+        let internal = self.internal();
+        tspawn!(async move { internal.clear_registration().await })
             .await
             .expect("Failed to spawn tokio")?;
         Ok(())
@@ -181,8 +468,8 @@ impl Manager {
 
     pub async fn clear_contents(&self) -> Result<(), ApplicationError> {
         log::trace!("Clearing the manager content");
-        let mut store = self.store();
-        tspawn!(async move { store.clear_contents().await })
+        let internal = self.internal();
+        tspawn!(async move { internal.clear_contents().await })
             .await
             .expect("Failed to spawn tokio")?;
         Ok(())
@@ -190,21 +477,17 @@ impl Manager {
 
     pub async fn clear_messages(&self) -> Result<(), ApplicationError> {
         log::trace!("Clearing messages from the manager");
-        let mut store = self.store();
-        tspawn!(async move { store.clear_messages().await })
+        let internal = self.internal();
+        tspawn!(async move { internal.clear_messages().await })
             .await
             .expect("Failed to spawn tokio")?;
         Ok(())
     }
 
-    pub async fn clear_channel_messages(&self, channel: &Channel) -> Result<(), ApplicationError> {
-        crate::trace!(
-            "Clearing channel messages the manager for: {}",
-            channel.title()
-        );
-        let thread = channel.thread();
-        let mut store = self.store();
-        tspawn!(async move { store.clear_thread(&thread).await })
+    pub async fn clear_channel_messages(&self, thread: ThreadId) -> Result<(), ApplicationError> {
+        log::trace!("Clearing channel messages the manager for thread {thread:?}",);
+        let internal = self.internal();
+        tspawn!(async move { internal.clear_thread_messages(thread).await })
             .await
             .expect("Failed to spawn tokio")?;
         Ok(())
@@ -216,584 +499,334 @@ impl Manager {
         captcha: S,
     ) -> Result<(), ApplicationError> {
         let token = token.as_ref().to_owned();
-        let mut captcha = captcha.as_ref().to_owned();
-        if captcha.starts_with("signalcaptcha://") {
-            log::trace!("Captcha is the full link. Remove unneeded thigs.");
-            // The warning is deactivated by default on newer Rust versions, and the applied fix does not even compile.
-            #[allow(clippy::assigning_clones)]
-            if let Some((_, c)) = captcha.split_once(".challenge.") {
-                captcha = c.to_owned();
-            } else {
-                log::warn!("Splitting the captcha was not successfull. Assuming it is fine");
-            }
-        }
-        crate::trace!(
-            "Submitting recaptcha challenge with token {} and captcha {}",
-            token,
-            captcha
-        );
+        let captcha = Url::try_from(captcha.as_ref()).map_err(|e| {
+            ErrorKind::Protocol
+                .caused_by(e)
+                .with_message("captcha has invalid format; expected a `signalcaptcha://` link")
+        })?;
         let internal = self.internal();
-        tspawn!(async move { internal.submit_recaptcha_challenge(token, captcha).await })
-            .await
-            .expect("Failed to spawn tokio")?;
+        tspawn!(async move {
+            internal
+                .submit_captcha(ftypes::CaptchaToken(token), captcha)
+                .await
+        })
+        .await
+        .expect("Failed to spawn tokio")?;
         Ok(())
     }
 
     #[cfg(not(feature = "screenshot"))]
-    pub async fn message(
+    async fn message_inner(
         &self,
-        thread: &Thread,
-        timestamp: u64,
-    ) -> Result<Option<Message>, ApplicationError> {
-        crate::trace!(
-            "Querying message by thread: {:?}, timestamp: {}",
-            thread,
-            timestamp
-        );
-        let content = {
-            let store = self.store();
-            let thread = thread.clone();
-            let content = tspawn!(async move { store.message(&thread, timestamp).await })
-                .await
-                .expect("Failed to spawn tokio")?;
-            if let Some(content) = content {
-                Ok::<_, ApplicationError>(Some(content))
-            } else {
-                Ok(None)
-            }
-        }?;
-        if let Some(content) = content {
-            let msg = Message::from_content(content, self).await;
-            log::trace!(
-                "Found message queried: {}",
-                msg.as_ref()
-                    .and_then(|t| t.dynamic_cast_ref::<DisplayMessage>())
-                    .and_then(|t| t.textual_description())
-                    .unwrap_or("No Text".to_string())
-            );
-            Ok(msg)
+        id: MessageId,
+    ) -> Result<Option<ftypes::RichMessage>, ftypes::Error> {
+        self.internal().message(id).await
+    }
+    pub async fn message(&self, id: MessageId) -> Result<Option<Message>, ApplicationError> {
+        crate::trace!("Querying message by id: {id:?}",);
+        if let Some(message) = self.message_inner(id).await? {
+            Ok(Some(Message::from_ftypes(message, self).await?))
         } else {
             Ok(None)
         }
     }
 
     #[cfg(not(feature = "screenshot"))]
-    pub async fn messages(
+    async fn messages_inner(
         &self,
-        thread: &Thread,
+        thread: ThreadId,
+        range: impl RangeBounds<DateTime<Utc>>,
+    ) -> Result<impl Stream<Item = Result<ftypes::RichMessage, ftypes::Error>>, ftypes::Error> {
+        Ok(async_stream::stream! {
+            let internal = self.internal();
+            for await m in internal.messages(thread, range).await? {
+                yield m;
+            }
+        })
+    }
+
+    pub async fn messages<'a>(
+        &'a self,
+        thread: &ThreadId,
         from: Option<u64>,
-    ) -> Result<impl Iterator<Item = Content>, ApplicationError> {
+    ) -> Result<impl Stream<Item = Result<Message, ftypes::Error>> + 'a, ApplicationError> {
+        use chrono::{TimeZone, Utc};
+        use futures::StreamExt;
+
         crate::trace!("Querying message by thread: {:?}, from {:?}", thread, from);
-        let internal = self.internal();
-        let thread = thread.clone();
-        Ok(tspawn!(async move {
-            internal
-                .messages(
+        let thread = *thread;
+        Ok(async_stream::stream! {
+            let result = self
+                .messages_inner(
                     thread,
                     (
                         Bound::Unbounded,
-                        from.map(Bound::Excluded).unwrap_or(Bound::Unbounded),
+                        from.map(|f| {
+                            Bound::Excluded(
+                                Utc.timestamp_millis_opt(f as i64)
+                                    .single()
+                                    .expect("Valid timestamp"),
+                            )
+                        })
+                        .unwrap_or(Bound::Unbounded),
                     ),
                 )
-                .await
+                .await?
+
+                .then(move |m| async move {
+                    Message::from_ftypes(m.expect("Failed to load message from the store"), self).await
+                });
+
+            for await m in result {
+                yield m;
+            }
         })
-        .await
-        .expect("Failed to spawn tokio")?
-        // .rev()
-        .filter_map(|o| o.ok()))
     }
 
-    /// Asynchronously initialize the manager. This will never return unless there is an error.
-    ///
-    /// This includes:
-    /// - Setting up the configuration store.
-    /// - Constructing the manager thread, reacting to any setup results or errors that happen.
-    /// - Loading the stored channels.
-    /// - Listening for messages or errors and propagating them to the correct channels.
-    #[cfg(not(feature = "screenshot"))]
-    pub async fn init<P: AsRef<Path>>(&self, p: &P) -> Result<(), ApplicationError> {
-        use futures::channel::{mpsc, oneshot};
-        use futures::{FutureExt, StreamExt, select};
-        use gdk::glib::BoxedAnyObject;
-
-        let config_store = config_store(p).await?;
-
-        log::trace!("Setting up the config store");
-        self.imp()
-            .config_store
-            .swap(&RefCell::new(Some(config_store.clone())));
-
-        log::trace!("Setting up the manager");
-        let (setup_results_tx, mut setup_results_rx) =
-            futures::channel::mpsc::channel(MESSAGE_BOUND);
-        let (error_tx, error_rx) = oneshot::channel();
-
-        let (send_content, mut receive_content) = mpsc::unbounded();
-        let (send_error, mut receive_error) = mpsc::channel(MESSAGE_BOUND);
-
-        gspawn!(clone!(
-            #[weak(rename_to = s)]
-            self,
-            async move {
-                log::trace!("Awaiting for setup results");
-                while let Some(result) = setup_results_rx.next().await {
-                    s.emit_by_name::<()>("setup-result", &[&BoxedAnyObject::new(result)]);
-                }
-            }
-        ));
-
-        let internal = ManagerThread::new(
-            config_store,
-            setup_results_tx,
-            error_tx,
-            send_content,
-            send_error,
-        )
-        .await;
-
-        log::trace!("Awaiting for error linking");
-        match error_rx.await {
-            Ok(err) => {
-                log::error!("Got error linking device: {}", err);
-                return Err(err.into());
-            }
-            Err(_e) => log::trace!("Manager setup successful"),
-        }
-
-        if internal.is_none()
-            && let Some(error_opt) = receive_error.next().await
-        {
-            log::error!("Got error after linking device: {}", error_opt);
-            return Err(error_opt);
-        }
-
-        self.imp().internal.swap(&RefCell::new(internal));
-
-        // Check again if is primary, after setup is successful.
-        self.notify("is-primary");
-
-        crate::info!("Own uuid: {:?}", self.uuid());
-        log::debug!("Start receiving messages");
-        'outer: loop {
-            use presage::model::messages::Received;
-            select! {
-                // Receive errors.
-                error_opt = receive_error.next().fuse() => {
-                    if error_opt.is_none() {
-                        break 'outer;
-                    }
-                    self.emit_by_name::<()>("error", &[&BoxedAnyObject::new(error_opt.unwrap())]);
-                }
-                // Receive messages.
-                msg_opt = receive_content.next().fuse() => {
-                    match msg_opt {
-                        None => { break 'outer },
-                        Some(Received::QueueEmpty) => {
-                            if !self.imp().finished_setup.get() {
-                                self.imp().finished_setup.set(true);
-                                self.init_channels().await;
-                                self.notify("finished-setup");
-
-                                if let Some(application) = self.application() {
-                                    let mut pending_notifications = self.imp().pending_notifications.borrow_mut();
-                                    for (id, notification) in &*pending_notifications {
-                                        application.send_notification(id.as_deref(), notification);
-                                    }
-                                    pending_notifications.clear();
-                                }
-                            }
-                        },
-                        Some(Received::Contacts) => {
-                            log::trace!("Received contacts");
-                            self.init_channels().await;
-                        }
-                        Some(Received::Content(msg)) => {
-                            let message = Message::from_content(*msg, self).await;
-                            if message.is_none() {
-                                log::trace!("Manager ignoring empty message");
-                                continue;
-                            }
-                            let message = message.unwrap();
-
-                            self.imp().last_message_datetime.replace(message.property("datetime"));
-                            self.notify("last-message-datetime");
-
-                            let channel = message.channel();
-                            let channel = {
-                                let channels = self.imp().channels.borrow();
-                                crate::debug!("Got from channel: {}", channel.property::<String>("title"));
-                                if let Some(stored_channel) = channels.get(&channel.thread()) {
-                                    log::debug!("Message from a already existing channel");
-                                    stored_channel.clone()
-                                } else {
-                                    drop(channels);
-                                    log::debug!("Got a message from a new channel");
-                                    self.emit_by_name::<()>("channel", &[&channel]);
-                                    let mut channels_mut = self.imp().channels.borrow_mut();
-                                    channels_mut.insert(channel.thread(), channel.clone());
-                                    channel
-                                }
-                            };
-                            if channel.new_message(message).await.is_err() {
-                                break 'outer;
-                            }
-                            log::debug!("Emitting message");
-                        }
-                    }
-                }
-                complete => break,
-            };
-        }
-        Ok(())
+    fn internal(&self) -> ManagerHandle {
+        self.internal_opt()
+            .expect("Internal ManagerHandle to be set")
     }
 
-    fn store(&self) -> StoreType {
-        self.imp()
-            .config_store
-            .borrow()
-            .as_ref()
-            .expect(" store to be set up")
-            .clone()
-    }
-
-    #[cfg(not(feature = "screenshot"))]
-    pub fn profile_name(&self) -> String {
-        self.internal()
-            .retrieve_profile()
-            .and_then(|p| p.name)
-            .as_ref()
-            .map(crate::utils::format_profile_name)
-            .unwrap_or_else(|| gettextrs::gettext("You"))
-    }
-
-    fn internal(&self) -> ManagerThread {
-        self.imp().internal()
+    fn internal_opt(&self) -> Option<ManagerHandle> {
+        self.imp().internal.borrow().as_ref().cloned()
     }
 
     pub fn available_channels(&self) -> Vec<Channel> {
         self.imp().channels.borrow().values().cloned().collect()
     }
 
-    pub(super) async fn channel_from_uuid_or_group(
-        &self,
-        uuid: ServiceId,
-        group: &Option<GroupContextV2>,
-    ) -> Channel {
-        let thread = if let Some(group) = group {
-            Thread::Group(
-                group
-                    .master_key()
-                    .try_into()
-                    .expect("Group master key to have the correct length"),
-            )
-        } else {
-            Thread::Contact(uuid)
-        };
-
-        // Try and use already cached channel
-        if let Some(cached) = self.imp().channels.borrow().get(&thread).cloned() {
-            return cached;
+    #[cfg(not(feature = "screenshot"))]
+    async fn thread_avatar(&self, thread: &Thread) -> Result<Option<Texture>, ftypes::Error> {
+        match self.internal().thread_avatar(thread).await {
+            Ok(Some(bytes)) => {
+                // TODO: Maybe don't ignore the error?
+                let texture = Texture::from_bytes(&Bytes::from_owned(bytes)).ok();
+                Ok(texture)
+            }
+            Ok(None) => Ok(None),
+            Err(e) => Err(e),
         }
-
-        let contact = Contact::from_service_address(&uuid, self).await;
-        let channel = Channel::from_contact_or_group(contact, group, self).await;
-        channel.initialize_avatar().await;
-
-        let mut known_channels = self.imp().channels.borrow_mut();
-        known_channels.entry(thread).or_insert_with(|| {
-            log::trace!("Got a contact from the storage");
-            self.emit_by_name::<()>("channel", &[&channel]);
-            channel.clone()
-        });
-
-        // No need to initialize avatar or last messages in here, will be done when initializing contacts.
-
-        channel
     }
 
-    pub fn channel_from_thread(&self, thread: Thread) -> Option<Channel> {
-        let known_channels = self.imp().channels.borrow_mut();
-        known_channels.get(&thread).cloned()
-    }
-
-    pub fn channel_from_group_id(&self, id: &[u8]) -> Option<Channel> {
-        self.imp()
-            .channels
-            .borrow()
-            .iter()
-            .filter_map(|(thread, value)| {
-                if let Thread::Group(key) = thread {
-                    Some((key, value))
-                } else {
-                    None
-                }
-            })
-            .find(|(master_key, _value)| {
-                GroupSecretParams::derive_from_master_key(GroupMasterKey::new(**master_key))
-                    .get_group_identifier()
-                    == id
-            })
-            .map(|(_master_key, value)| value)
-            .cloned()
+    // TODO: Deduplicate with thread avatar
+    #[cfg(not(feature = "screenshot"))]
+    async fn contact_avatar(
+        &self,
+        contact: &ftypes::Contact,
+    ) -> Result<Option<Texture>, ftypes::Error> {
+        match self.internal().contact_avatar(contact).await {
+            Ok(Some(bytes)) => {
+                // TODO: Maybe don't ignore the error?
+                let texture = Texture::from_bytes(&Bytes::from_owned(bytes)).ok();
+                Ok(texture)
+            }
+            Ok(None) => Ok(None),
+            Err(e) => Err(e),
+        }
     }
 
     #[cfg(not(feature = "screenshot"))]
-    pub async fn list_contacts(&self) -> Vec<Contact> {
-        let store = self.store();
-        tspawn!(async move { store.contacts().await })
-            .await
-            .expect("Failed to spawn tokio")
-            .map(|i| {
-                i.filter_map(|c| c.ok().map(|c| Contact::from_contact(c, self)))
-                    .collect()
-            })
-            .unwrap_or_default()
+    async fn channels(&self) -> Result<Vec<ftypes::Thread>, ftypes::Error> {
+        self.internal().threads().await
     }
 
-    pub fn self_contact(&self) -> Contact {
-        let presage_contact = presage::model::contacts::Contact {
-            uuid: self.uuid(),
-            // TODO: Get own phone number?
-            phone_number: None,
-            name: "".to_string(),
-            verified: Default::default(),
-            profile_key: vec![],
-            expire_timer: 0,
-            expire_timer_version: 0,
-            inbox_position: 0,
-            avatar: None,
-        };
-        Contact::from_contact(presage_contact, self)
-    }
-
-    #[cfg(not(feature = "screenshot"))]
     pub async fn init_channels(&self) -> bool {
         log::trace!("Trying to initialize channels");
-        let mut to_load = vec![];
+        // TODO: Error handling.
+        let threads = self.channels().await.expect("Failed to query threads");
 
-        // Construct all channels in parallel.
-        let channels_futures = self.list_contacts().await.into_iter().map(|c| async move {
-            let channel = Channel::from_contact_or_group(c.clone(), &None, self).await;
-            c.set_channel(Some(&channel));
-            channel
-        });
-        let loaded_channels = futures::future::join_all(channels_futures).await;
+        let channels: HashMap<_, _> = threads
+            .into_iter()
+            .map(|t| (t.id(), Channel::from_ftypes(t, self)))
+            .collect();
+        *self.imp().channels.borrow_mut() = channels.clone();
 
-        // Storing loaded cannels. Extra block around to drop `known_channels` before `await`.
-        {
-            let mut known_channels = self.imp().channels.borrow_mut();
-            to_load.extend(loaded_channels.clone());
-            for channel in loaded_channels {
-                known_channels.entry(channel.thread()).or_insert_with(|| {
-                    log::trace!("Got a contact from the storage");
-                    self.emit_by_name::<()>("channel", &[&channel]);
-                    channel
-                });
-            }
-        }
+        let mut fut = vec![];
 
-        // Note: Groups need channels to be finished initializing first due to loading participants; we cannot combine them.
-
-        let store = self.store();
-        // TODO: Error handling?
-        if let Ok(groups) = tspawn!(async move { store.groups().await })
-            .await
-            .expect("Failed to spawn tokio")
-        {
-            // Construct all groups in parallel.
-            let groups = groups
-                .into_iter()
-                .map_while(|v| v.ok())
-                .map(|(key, group)| async move {
-                    let revision = group.revision;
-                    Channel::from_group(
-                        group,
-                        &GroupContextV2 {
-                            master_key: Some(key.into()),
-                            revision: Some(revision),
-                            group_change: None,
-                        },
-                        self,
-                    )
-                    .await
-                });
-            let loaded_channels = futures::future::join_all(groups).await;
-
-            // Store loaded channels. Extra block around to drop `known_channels` before `await`.
-            {
-                let mut known_channels = self.imp().channels.borrow_mut();
-                to_load.extend(loaded_channels.clone());
-                for channel in loaded_channels {
-                    known_channels.entry(channel.thread()).or_insert_with(|| {
-                        self.emit_by_name::<()>("channel", &[&channel]);
-                        channel
-                    });
+        for (_, c) in channels {
+            self.emit_by_name::<()>("channel", &[&c]);
+            let s = self.clone();
+            fut.push(async move {
+                c.load_last(MESSAGES_INITIAL_LOAD).await;
+                log::info!("Query avatar for {:?}", c.thread());
+                // TODO: Don't ignore errors?
+                if let Ok(Some(avatar)) = s.thread_avatar(&c.inner()).await {
+                    c.set_avatar(avatar);
                 }
-            }
+            });
         }
 
-        // For each channel, load initial messages and initialize avatars, all in parallel.
-        let futures = to_load.iter().map(|c| {
-            futures::future::join(c.load_last(MESSAGES_INITIAL_LOAD), c.initialize_avatar())
-        });
-        futures::future::join_all(futures).await;
+        futures::future::join_all(fut).await;
 
-        !to_load.is_empty()
+        true
+    }
+
+    pub async fn update_channel(&self, id: ThreadId) -> Result<(), ftypes::Error> {
+        log::info!("Channel with id {:?} changed; reloading", id);
+        let Some(channel) = self.channel_from_id(id).await? else {
+            log::warn!("Cannot find the channel to update in flare; ignoring");
+            return Ok(());
+        };
+        let Some(fchannel) = self.internal().thread(id).await? else {
+            log::warn!("Cannot find the channel to update in flare-backend; ignoring");
+            return Ok(());
+        };
+
+        dbg!(channel.inner());
+        channel.set_ftypes(fchannel);
+        dbg!(channel.inner());
+
+        // TODO: Don't ignore errors?
+        if let Ok(Some(avatar)) = self.thread_avatar(&channel.inner()).await {
+            channel.set_avatar(avatar);
+        }
+        Ok(())
+    }
+
+    pub async fn update_contact(&self, id: ContactId) -> Result<(), ftypes::Error> {
+        log::info!("Contact with id {:?} changed; reloading", id);
+        let Some(contact) = self.contact_from_id(id).await? else {
+            log::warn!("Cannot find the contact to update in flare; ignoring");
+            return Ok(());
+        };
+        let Some(fcontact) = self.internal().contact(id).await? else {
+            log::warn!("Cannot find the contact to update in flare-backend; ignoring");
+            return Ok(());
+        };
+
+        contact.set_ftypes(fcontact);
+
+        // TODO: Don't ignore errors?
+        if let Ok(Some(avatar)) = self.contact_avatar(&contact.inner()).await {
+            contact.set_avatar(avatar);
+        }
+        Ok(())
+    }
+
+    pub(super) async fn channel_from_id(
+        &self,
+        id: ThreadId,
+    ) -> Result<Option<Channel>, ftypes::Error> {
+        let channel = {
+            let channels = self.imp().channels.borrow();
+            channels.get(&id).cloned()
+        };
+        match channel {
+            Some(c) => Ok(Some(c)),
+            None => {
+                let channel = self
+                    .internal()
+                    .thread(id)
+                    .await?
+                    .map(|t| Channel::from_ftypes(t, self));
+                if let Some(channel) = &channel {
+                    // Don't load last messages; if the channel was not available from initial loading, no previous messages exist yet.
+                    log::info!("Query avatar for {:?}", channel.thread());
+                    // TODO: Don't ignore errors?
+                    if let Ok(Some(avatar)) = self.thread_avatar(&channel.inner()).await {
+                        channel.set_avatar(avatar);
+                    }
+                    self.imp()
+                        .channels
+                        .borrow_mut()
+                        .insert(channel.thread(), channel.clone());
+                }
+                Ok(channel)
+            }
+        }
+    }
+
+    #[cfg(not(feature = "screenshot"))]
+    pub(super) async fn contact_from_id_inner(
+        &self,
+        id: ContactId,
+    ) -> Result<Option<ftypes::Contact>, ftypes::Error> {
+        self.internal().contact(id).await
+    }
+
+    pub(super) async fn contact_from_id(
+        &self,
+        id: ContactId,
+    ) -> Result<Option<Contact>, ftypes::Error> {
+        let contact = {
+            let contacts = self.imp().contacts.borrow();
+            contacts.get(&id).cloned()
+        };
+        match contact {
+            Some(c) => Ok(Some(c)),
+            None => {
+                let contact = self
+                    .contact_from_id_inner(id)
+                    .await?
+                    .map(|t| Contact::from_ftypes(t, self));
+                if let Some(contact) = &contact {
+                    log::info!("Query avatar for {:?}", contact.account_id());
+                    // TODO: Don't ignore errors?
+                    if let Ok(Some(avatar)) = self.contact_avatar(&contact.inner()).await {
+                        contact.set_avatar(avatar);
+                    }
+                    self.imp()
+                        .contacts
+                        .borrow_mut()
+                        .insert(contact.inner().id, contact.clone());
+                }
+                Ok(contact)
+            }
+        }
     }
 }
 
 impl Manager {
-    pub(super) async fn get_group_v2(
-        &self,
-        master_key: [u8; 32],
-    ) -> Result<Option<Group>, <StoreType as presage::store::Store>::Error> {
-        log::trace!("`Manager::get_group_v2`start");
-        let internal = self.internal();
-        let r = tspawn!(async move { internal.get_group_v2(master_key).await })
-            .await
-            .expect("Failed to spawn tokio");
-        log::trace!("`Manager::get_group_v2`finished");
-        r
-    }
-
-    #[cfg(not(feature = "screenshot"))]
-    pub(super) async fn retrieve_profile_by_uuid(
-        &self,
-        uuid: Uuid,
-        profile_key: ProfileKey,
-    ) -> Result<Profile, PresageError> {
-        log::trace!("`Manager::retrieve_profile_by_uuid` start");
-        let internal = self.internal();
-        let r = tspawn!(async move { internal.retrieve_profile_by_uuid(uuid, profile_key).await })
-            .await
-            .expect("Failed to spawn tokio");
-        log::trace!("`Manager::retrieve_profile_by_uuid` finished");
-        r
-    }
-
-    #[cfg(not(feature = "screenshot"))]
-    pub(super) async fn retrieve_profile_avatar_by_uuid(
-        &self,
-        uuid: Uuid,
-        profile_key: ProfileKey,
-    ) -> Result<Option<Vec<u8>>, PresageError> {
-        log::trace!("`Manager::retrieve_profile_avatar_by_uuid` start");
-        let internal = self.internal();
-        let r = tspawn!(async move {
-            internal
-                .retrieve_profile_avatar_by_uuid(uuid, profile_key)
-                .await
-        })
-        .await
-        .expect("Failed to spawn tokio");
-        log::trace!("`Manager::retrieve_profile_avatar_by_uuid` finished");
-        r
-    }
-
-    #[cfg(not(feature = "screenshot"))]
-    pub(super) async fn retrieve_group_avatar(
-        &self,
-        context: GroupContextV2,
-    ) -> Result<Option<Vec<u8>>, PresageError> {
-        log::trace!("`Manager::retrieve_group_avatar` start");
-        let internal = self.internal();
-        let r = tspawn!(async move { internal.retrieve_group_avatar(context).await })
-            .await
-            .expect("Failed to spawn tokio");
-        log::trace!("`Manager::retrieve_group_avatar` finished");
-        r
-    }
-
-    pub(super) async fn send_message(
-        &self,
-        recipient_addr: impl Into<ServiceId> + std::clone::Clone + Send + 'static,
-        message: impl Into<ContentBody>,
-        timestamp: u64,
-    ) -> Result<(), ApplicationError> {
+    pub async fn send_message(&self, thread: ThreadId, message: TextMessage) {
         log::trace!("`Manager::send_message` start");
-        let body = message.into();
         let internal = self.internal();
-        let r = tspawn!(async move {
-            internal
-                .send_message(recipient_addr.clone(), body.clone(), timestamp)
-                .await
-        })
-        .await
-        .expect("Failed to spawn tokio");
-        log::trace!("`Manager::send_message`finished");
-        Ok(r?)
+        let r = tspawn!(async move { internal.send_text_message(thread, message,).await })
+            .await
+            .expect("Failed to spawn tokio");
+        log::trace!("`Manager::send_message` finished");
+        self.on_message_maybe_pending(r, true).await;
+    }
+
+    pub async fn send_reaction(&self, thread: ThreadId, message: MessageId, reaction: String) {
+        log::trace!("`Manager::send_reaction` start");
+        let internal = self.internal();
+        let r = tspawn!(async move { internal.send_reaction(thread, message, reaction).await })
+            .await
+            .expect("Failed to spawn tokio");
+        log::trace!("`Manager::send_reaction` finished");
+        self.on_message_maybe_pending(r, true).await;
+    }
+
+    pub async fn send_delete_for_everyone(&self, thread: ThreadId, message: MessageId) {
+        log::trace!("`Manager::send_delete_for_everyone` start");
+        let internal = self.internal();
+        let r = tspawn!(async move { internal.send_delete_for_everyone(thread, message).await })
+            .await
+            .expect("Failed to spawn tokio");
+        log::trace!("`Manager::send_delete_for_everyone` finished");
+        self.on_message_maybe_pending(r, true).await;
     }
 
     pub(super) async fn send_session_reset(
         &self,
-        recipient_addr: impl Into<ServiceId> + Send + 'static,
-        timestamp: u64,
+        _recipient_addr: AccountId,
+        _timestamp: u64,
     ) -> Result<(), ApplicationError> {
         log::trace!("`Manager::send_session_reset` start");
-        let internal = self.internal();
-        let r =
-            tspawn!(async move { internal.send_session_reset(recipient_addr, timestamp).await })
-                .await
-                .expect("Failed to spawn tokio");
+        // TODO
         log::trace!("`Manager::send_session_reset` finished");
-        Ok(r?)
-    }
-
-    pub(super) async fn send_message_to_group(
-        &self,
-        group_key: Vec<u8>,
-        message: DataMessage,
-        timestamp: u64,
-    ) -> Result<(), ApplicationError> {
-        log::trace!("`Manager::send_message_to_group` start");
-        let internal = self.internal();
-        let r = tspawn!(async move {
-            internal
-                .send_message_to_group(group_key, message.clone(), timestamp)
-                .await
-        })
-        .await
-        .expect("Failed to spawn tokio");
-        log::trace!("`Manager::send_message_to_group` finish");
-        Ok(r?)
-    }
-
-    #[cfg(not(feature = "screenshot"))]
-    pub(super) async fn get_contact_by_id(
-        &self,
-        id: ServiceId,
-    ) -> Result<Option<presage::model::contacts::Contact>, ApplicationError> {
-        log::trace!("`Manager::get_contact_by_id` start");
-        let store = self.store();
-        let r = tspawn!(async move { store.contact_by_id(&id).await })
-            .await
-            .expect("Failed to spawn tokio");
-        log::trace!("`Manager::get_contact_by_id` finished");
-        Ok(r?)
-    }
-
-    #[cfg(not(feature = "screenshot"))]
-    pub(super) async fn get_profile_key_by_id(
-        &self,
-        id: ServiceId,
-    ) -> Result<Option<libsignal_service::prelude::ProfileKey>, ApplicationError> {
-        log::trace!("`Manager::get_profile_key_by_id` start");
-        let store = self.store();
-        let r = tspawn!(async move { store.profile_key(&id).await })
-            .await
-            .expect("Failed to spawn tokio");
-        log::trace!("`Manager::get_profile_key_by_id` finished");
-        Ok(r?)
+        Ok(())
     }
 
     pub(super) async fn get_attachment(
         &self,
         attachment_pointer: &AttachmentPointer,
-    ) -> Result<Vec<u8>, PresageError> {
+    ) -> Result<Vec<u8>, ftypes::Error> {
         log::trace!("`Manager::get_attachment` start");
         let internal = self.internal();
         let attachment_pointer = attachment_pointer.clone();
-        let r = tspawn!(async move { internal.get_attachment(&attachment_pointer).await })
+        let r = tspawn!(async move { internal.attachment(attachment_pointer).await })
             .await
             .expect("Failed to spawn tokio");
         log::trace!("`Manager::get_attachment` finished");
@@ -801,35 +834,20 @@ impl Manager {
     }
 
     #[cfg(not(feature = "screenshot"))]
-    pub(super) fn uuid(&self) -> Uuid {
-        self.internal().uuid()
-    }
-
-    #[cfg(not(feature = "screenshot"))]
-    pub async fn upload_attachments(
-        &self,
-        attachments: Vec<(AttachmentSpec, Vec<u8>)>,
-    ) -> Result<Vec<Result<AttachmentPointer, AttachmentUploadError>>, PresageError> {
-        log::trace!("`Manager::upload_attachment` start");
-        let internal = self.internal();
-        let r = tspawn!(async move { internal.upload_attachments(attachments).await })
-            .await
-            .expect("Failed to spawn tokio");
-        log::trace!("`Manager::upload_attachment` finished");
-        r
+    pub(super) fn account_id(&self) -> AccountId {
+        self.internal().own_account_id()
     }
 
     pub async fn request_contacts_sync(&self) -> Result<(), ApplicationError> {
-        log::trace!("`Manager::request_contacts_sync` start");
+        log::trace!("Requesting contacts sync",);
         let internal = self.internal();
-        let r = tspawn!(async move { internal.request_contacts().await })
+        tspawn!(async move { internal.request_contacts_sync().await })
             .await
             .expect("Failed to spawn tokio");
-        log::trace!("`Manager::request_contacts_sync` finished");
-        Ok(r?)
+        Ok(())
     }
 
-    pub async fn link_secondary(&self, url: Url) -> Result<(), PresageError> {
+    pub async fn link_secondary(&self, url: Url) -> Result<(), ftypes::Error> {
         log::trace!("`Manager::link_secondary` start");
         let internal = self.internal();
         let r = tspawn!(async move { internal.link_secondary(url).await })
@@ -839,7 +857,7 @@ impl Manager {
         r
     }
 
-    pub async fn unlink_secondary(&self, id: DeviceId) -> Result<(), PresageError> {
+    pub async fn unlink_secondary(&self, id: DeviceId) -> Result<(), ftypes::Error> {
         log::trace!("`Manager::unlink_secondary` start");
         let internal = self.internal();
         let r = tspawn!(async move { internal.unlink_secondary(id).await })
@@ -850,10 +868,10 @@ impl Manager {
     }
 
     #[cfg(not(feature = "screenshot"))]
-    pub async fn devices(&self) -> Result<Vec<DeviceInfo>, PresageError> {
+    pub async fn devices(&self) -> Result<Vec<DeviceInfo>, ftypes::Error> {
         log::trace!("`Manager::devices` start");
         let internal = self.internal();
-        let r = tspawn!(async move { internal.devices().await })
+        let r = tspawn!(async move { internal.linked_devices().await })
             .await
             .expect("Failed to spawn tokio");
         log::trace!("`Manager::devices` finished");
@@ -862,38 +880,44 @@ impl Manager {
 
     #[cfg(not(feature = "screenshot"))]
     pub fn is_primary(&self) -> bool {
+        self.internal_opt().is_some_and(|h| h.is_primary_device())
+    }
+
+    pub fn channel_to_notification_variant(&self, channel: &Channel) -> u64 {
+        let thread = channel.thread();
+        let mut hasher = DefaultHasher::new();
+        thread.hash(&mut hasher);
+        hasher.finish()
+    }
+
+    pub fn notification_variant_to_channel(&self, variant: u64) -> Option<Channel> {
         self.imp()
-            .internal
+            .channels
             .borrow()
-            .as_ref()
-            .and_then(|r| r.registration_type())
-            == Some(presage::manager::RegistrationType::Primary)
+            .iter()
+            .filter(|(_thread, channel)| self.channel_to_notification_variant(channel) == variant)
+            .map(|(_, channel)| channel.clone())
+            .next()
     }
 }
 
 mod imp {
-    use crate::prelude::*;
+    use crate::{backend::Contact, prelude::*};
     use std::collections::HashMap;
 
+    use ftypes::{ContactId, ThreadId};
     use gio::{Application, Notification, Settings, glib::DateTime};
     use glib::{BoxedAnyObject, ParamSpec, ParamSpecBoolean, Value};
 
     use crate::{
-        backend::{Channel, Message, manager_thread::ManagerThread},
+        backend::{Channel, Message},
         config::BASE_ID,
     };
-    use presage::store::Thread;
 
     pub struct Manager {
-        pub(super) internal: RefCell<Option<ManagerThread>>,
-        pub(super) config_store: RefCell<Option<super::StoreType>>,
-        #[cfg(feature = "screenshot")]
-        pub(in super::super) channels: RefCell<HashMap<Thread, Channel>>,
-        #[cfg(not(feature = "screenshot"))]
-        pub(super) channels: RefCell<HashMap<Thread, Channel>>,
-        #[cfg(feature = "screenshot")]
-        pub(in super::super) finished_setup: Cell<bool>,
-        #[cfg(not(feature = "screenshot"))]
+        pub(super) internal: RefCell<Option<super::ManagerHandle>>,
+        pub(super) channels: RefCell<HashMap<ThreadId, Channel>>,
+        pub(super) contacts: RefCell<HashMap<ContactId, Contact>>,
         pub(super) finished_setup: Cell<bool>,
         pub(super) pending_notifications: RefCell<Vec<(Option<String>, Notification)>>,
         pub(super) last_message_datetime: RefCell<Option<DateTime>>,
@@ -905,24 +929,14 @@ mod imp {
         fn default() -> Self {
             Self {
                 internal: Default::default(),
-                config_store: Default::default(),
                 channels: Default::default(),
+                contacts: Default::default(),
                 finished_setup: Default::default(),
                 pending_notifications: Default::default(),
                 last_message_datetime: Default::default(),
                 settings: Settings::new(BASE_ID),
                 application: Default::default(),
             }
-        }
-    }
-
-    impl Manager {
-        pub(super) fn internal(&self) -> ManagerThread {
-            self.internal
-                .borrow()
-                .as_ref()
-                .expect("Manager internal not yet set")
-                .clone()
         }
     }
 
@@ -980,51 +994,5 @@ mod imp {
             });
             SIGNALS.as_ref()
         }
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use libsignal_service::prelude::Uuid;
-    use libsignal_service::protocol::ServiceId;
-
-    /// Regression test for the channel-cache miss in
-    /// [`Manager::channel_from_uuid_or_group`].
-    ///
-    /// The function previously always built and returned a fresh
-    /// `Channel` GObject, even when one for the same thread already
-    /// lived in the cache. Property notifications (e.g. `is-typing`
-    /// for incoming `TypingMessage`s) were therefore emitted on an
-    /// orphan instance the UI was not bound to, and indicators
-    /// silently never reflected the change. This test asserts the
-    /// invariant that a cached thread short-circuits to the cached
-    /// `Channel` instance.
-    #[test]
-    fn cached_thread_returns_cached_channel() {
-        gtk::init().expect("gtk to initialize");
-        let manager: Manager = glib::Object::new();
-        let cached: Channel = glib::Object::new();
-        let uuid = Uuid::from_u128(0x1);
-        let thread = Thread::Contact(ServiceId::Aci(uuid.into()));
-
-        manager
-            .imp()
-            .channels
-            .borrow_mut()
-            .insert(thread, cached.clone());
-
-        let runtime = tokio::runtime::Builder::new_current_thread()
-            .enable_all()
-            .build()
-            .expect("tokio current-thread runtime to build");
-        let result = runtime
-            .block_on(manager.channel_from_uuid_or_group(ServiceId::Aci(uuid.into()), &None));
-
-        assert!(
-            cached.eq(&result),
-            "channel_from_uuid_or_group must return the cached `Channel` instance \
-             so notify-signals reach widgets bound to it"
-        );
     }
 }

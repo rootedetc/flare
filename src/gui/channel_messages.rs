@@ -118,6 +118,7 @@ pub mod imp {
 
     use crate::prelude::*;
 
+    use ftypes::{Quote, TextMessage};
     use glib::subclass::InitializingObject;
     use gtk::CompositeTemplate;
     use gtk::{FileDialog, PositionType, SignalListItemFactory};
@@ -127,8 +128,8 @@ pub mod imp {
     use crate::gui::components::ItemRow;
     use crate::gui::components::time_divider::TimeDivider;
     use crate::{
-        backend::{Channel, Manager, message::TextMessage},
-        gui::{error_dialog::ErrorDialog, message_item::MessageItem, text_entry::TextEntry},
+        backend::{Channel, Manager, message::Message},
+        gui::{message_item::MessageItem, text_entry::TextEntry},
     };
 
     #[derive(CompositeTemplate, Default, glib::Properties)]
@@ -155,7 +156,7 @@ pub mod imp {
         #[property(get, set = Self::set_active_channel)]
         active_channel: RefCell<Option<Channel>>,
         #[property(get, set, nullable)]
-        reply_message: RefCell<Option<TextMessage>>,
+        reply_message: RefCell<Option<Message>>,
 
         #[property(get, set, default = true)]
         sticky: Cell<bool>,
@@ -233,9 +234,13 @@ pub mod imp {
                     #[weak]
                     obj,
                     async move {
-                        obj.set_loading(true);
-                        channel.load_last(super::MESSAGES_REQUEST_LOAD).await;
-                        obj.set_loading(false);
+                        if !obj.loading() {
+                            obj.set_loading(true);
+                            channel.load_last(super::MESSAGES_REQUEST_LOAD).await;
+                            obj.set_loading(false);
+                            glib::timeout_future(std::time::Duration::from_millis(100)).await;
+                            obj.load_if_screen_not_filled();
+                        }
                     }
                 ));
             } else {
@@ -248,7 +253,7 @@ pub mod imp {
         #[template_callback]
         fn remove_reply(&self) {
             log::trace!("Unsetting reply message");
-            self.obj().set_reply_message(None::<TextMessage>);
+            self.obj().set_reply_message(None::<Message>);
         }
 
         #[template_callback]
@@ -342,74 +347,70 @@ pub mod imp {
         #[template_callback]
         fn send_message(&self) {
             log::trace!("Got callback to send message");
+            let obj = self.obj();
+            let manager = obj.manager();
+
             // Don't send if not allowed to. This can happen if the entry was activated and not the button.
             if !self.button_send.is_sensitive() {
                 return;
             }
             let text = self.text_entry.text();
             self.text_entry.clear();
+
+            let Some(channel) = obj.active_channel() else {
+                log::warn!(
+                    "Got callback to send message while no channel was active; this should not happen"
+                );
+                return;
+            };
+            let thread = channel.thread();
+
+            let quote = obj.reply_message().map(|m| Quote {
+                quoted_message: m.id(),
+                body: None,
+                attachments: vec![],
+                body_ranges: vec![],
+                kind: ftypes::QuoteKind::Normal,
+            });
+            obj.set_reply_message(None::<Message>);
+
             let attachments = {
                 let mut att = self.attachments.borrow_mut();
                 let a = att.clone();
                 att.clear();
                 a
             };
-            self.obj().notify("has-attachments");
-
-            if text.is_empty() && attachments.is_empty() {
-                log::warn!("Got requested to send empty message, skipping");
-            }
-
             while let Some(child) = self.box_attachments.first_child() {
                 self.box_attachments.remove(&child);
             }
+            self.obj().notify("has-attachments");
 
-            let obj = self.obj();
-            if let Some(channel) = self.active_channel.borrow().as_ref() {
-                log::trace!("Constructing message");
-                let manager = self.obj().manager();
-
-                let msg = TextMessage::from_text_channel_sender(
-                    text,
-                    channel.clone(),
-                    manager.self_contact(),
-                    &manager,
-                );
-
-                if let Some(quote) = obj.reply_message() {
-                    log::trace!("Adding quote to message");
-                    msg.set_quote(&quote);
-                    obj.set_reply_message(None::<TextMessage>);
+            gspawn!(clone!(
+                #[strong]
+                manager,
+                #[strong]
+                attachments,
+                async move {
+                    let attachments = futures::future::join_all(
+                        attachments.iter().map(|a| a.as_upload_attachment()),
+                    )
+                    .await;
+                    manager
+                        .send_message(
+                            thread,
+                            TextMessage {
+                                body: Some(text),
+                                attachments,
+                                quote,
+                                body_ranges: vec![],
+                                previews: vec![],
+                                contacts: vec![],
+                                is_view_once: false,
+                            },
+                        )
+                        .await
                 }
-
-                let obj = self.obj();
-                gspawn!(clone!(
-                    #[strong]
-                    msg,
-                    #[strong]
-                    channel,
-                    #[strong]
-                    attachments,
-                    #[strong]
-                    obj,
-                    async move {
-                        log::trace!("Adding attachments to message: {}", attachments.len());
-                        for att in attachments {
-                            msg.add_attachment(att);
-                        }
-                        log::trace!("Sending message");
-                        if let Err(e) = channel.send_message(msg.upcast()).await {
-                            let root = obj
-                                .root()
-                                .expect("`ChannelMessages` to have a root")
-                                .dynamic_cast::<crate::gui::Window>()
-                                .expect("Root of `ChannelMessages` to be a `Window`.");
-                            let dialog = ErrorDialog::new(&e, &root);
-                            dialog.present(Some(&root));
-                        }
-                    }
-                ));
-            }
+            ));
         }
 
         #[template_callback]
@@ -419,10 +420,7 @@ pub mod imp {
                 .expect("`ListBoxRow` to have a child")
                 .dynamic_cast::<MessageItem>()
             {
-                crate::trace!(
-                    "Activated message: {}",
-                    msg.message().body().unwrap_or_default()
-                );
+                log::trace!("Activated message: {:?}", msg.message().id());
                 msg.open_popup();
             }
         }
@@ -445,9 +443,9 @@ pub mod imp {
                             obj,
                             #[upgrade_or_default]
                             move |args| {
-                                let msg = args[1].get::<Option<TextMessage>>().expect(
-                                    "Type of signal `reply` of `ItemRow` to be `TextMessage`.",
-                                );
+                                let msg = args[1]
+                                    .get::<Option<Message>>()
+                                    .expect("Type of signal `reply` of `ItemRow` to be `Message`.");
                                 obj.set_reply_message(msg);
                                 obj.imp().text_entry.grab_focus();
                                 None
@@ -505,7 +503,7 @@ pub mod imp {
                     #[weak(rename_to = s)]
                     self,
                     move |_, _| {
-                        s.obj().set_reply_message(None::<TextMessage>);
+                        s.obj().set_reply_message(None::<Message>);
                         if let Some(channel) = s.active_channel.borrow().as_ref() {
                             let draft = channel.property("draft");
                             s.text_entry.set_text(draft);

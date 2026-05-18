@@ -36,27 +36,8 @@ pub mod imp {
         #[template_child]
         label_name: TemplateChild<gtk::Label>,
 
-        #[property(get, set = Self::set_channel)]
+        #[property(get, set)]
         channel: RefCell<Option<Channel>>,
-    }
-
-    impl ChannelItemCompact {
-        fn set_channel(&self, chan: Option<Channel>) {
-            let (part1, part2) = chan.as_ref().map(|c| c.name_parts()).unwrap_or_default();
-            let (part1, part2) = (
-                part1.map(|p| glib::markup_escape_text(&p)),
-                glib::markup_escape_text(&part2),
-            );
-
-            let format = if let Some(part1) = part1 {
-                format!("{part1} <b>{part2}</b>")
-            } else {
-                format!("<b>{part2}</b>")
-            };
-            self.label_name.set_markup(&format);
-
-            self.channel.replace(chan);
-        }
     }
 
     #[glib::object_subclass]
