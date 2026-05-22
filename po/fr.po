@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-03 17:08+0200\n"
-"PO-Revision-Date: 2025-09-17 17:01+0000\n"
-"Last-Translator: rene-coty <irenee.thirion@e.email>\n"
+"PO-Revision-Date: 2026-05-23 10:11+0000\n"
+"Last-Translator: Raphael GREGORI <raphael.gregori@posteo.com>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/flare/fr/>\n"
 "Language: fr\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.14-dev\n"
+"X-Generator: Weblate 2026.6.dev0\n"
 
 #. translators: One per line: How you want to be credited as a, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
 #: data/resources/ui/about.blp:13 src/gui/window.rs:410
@@ -60,30 +60,26 @@ msgid "Search"
 msgstr "Recherche"
 
 #: data/resources/ui/channel_list.blp:50
-#, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Add Conversation"
 msgid "No Conversations"
-msgstr "Ajouter une conversation"
+msgstr "Aucune conversation"
 
 #: data/resources/ui/channel_list.blp:51
-#, fuzzy
-#| msgid "Reacting to a message"
 msgid "Waiting for messages"
-msgstr "Réaction à un message"
+msgstr "En attente de messages"
 
 #: data/resources/ui/channel_list.blp:87
 msgid ""
 "Conversations you start or receive after linking this device will appear here"
 msgstr ""
+"Les conversations commencées après avoir connecté l’appareil apparaitront ici"
 
 #: data/resources/ui/channel_messages.blp:29
 msgid "No Channel Selected"
-msgstr "Aucune conversation sélectionnée"
+msgstr "Aucune chaîne sélectionnée"
 
 #: data/resources/ui/channel_messages.blp:30
 msgid "Select a channel"
-msgstr "Sélectionnez une conversation"
+msgstr "Sélectionnez une chaîne"
 
 #: data/resources/ui/channel_messages.blp:192
 msgctxt "accessibility"
@@ -249,7 +245,7 @@ msgstr "Ouvrir avec…"
 
 #: data/resources/ui/message_item.blp:84
 msgid "This message is currently being sent"
-msgstr ""
+msgstr "Ce message est en cours d'envoi"
 
 #: data/resources/ui/message_item.blp:95
 #, fuzzy
@@ -1010,7 +1006,7 @@ msgstr "Relié(s) : {}"
 
 #: src/gui/device_info_item.rs:48
 msgid "Last Seen: {}"
-msgstr ""
+msgstr "Dernière connexion: {}"
 
 #: src/gui/linked_devices_window.rs:131
 msgid "Unlink Device?"
