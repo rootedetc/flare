@@ -18,11 +18,11 @@
 }
 
 .message-item {
-  margin: 2px 0;
+  margin: 1px 0;
 }
 
 .message-item.has-timestamp {
-  margin-bottom: 5pt;
+  margin-bottom: 10pt;
 }
 
 .message-item.from-self .message-bubble {
@@ -57,6 +57,20 @@
 
 .message-item.from-self .quote {
   border-left-color: @accent_fg_color;
+}
+
+.message-item:not(.has-timestamp) .message-bubble {
+  border-radius: 4px 16px 16px 4px ;
+}
+.message-item.has-timestamp .message-bubble {
+  border-radius: 4px 16px 16px 16px ;
+}
+
+.message-item:not(.has-timestamp).from-self .message-bubble {
+  border-radius: 16px 4px 4px 16px ;
+}
+.message-item.has-timestamp.from-self .message-bubble {
+  border-radius: 16px 4px 16px 16px ;
 }
 
 
@@ -100,7 +114,7 @@ group {
 }
 
 .message-list:last-child {
-  padding-bottom: 16px;
+  padding-bottom: 5px;
 }
 
 /* Utility */
