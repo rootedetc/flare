@@ -46,6 +46,7 @@ impl Window {
                     .expect("Variant of notification is of unexpected type");
                 let thread = Channel::from_notification_variant(variant);
                 window.activate_channel(thread);
+                window.present();
             }
         ));
         app.add_action(&action_notification_clicked);
