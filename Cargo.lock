@@ -1105,7 +1105,7 @@ checksum = "1d674e81391d1e1ab681a28d99df07927c6d4aa5b027d7da16ba32d1d21ecd99"
 
 [[package]]
 name = "flare"
-version = "0.20.5"
+version = "0.20.6"
 dependencies = [
  "ashpd 0.12.3",
  "blurhash",

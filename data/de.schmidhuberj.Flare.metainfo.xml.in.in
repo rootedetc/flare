@@ -37,6 +37,11 @@
   </description>
 
   <releases>
+    <release version="0.20.6" date="2026-06-09">
+      <description translate="no">
+        <p>Fixed</p> <ul> <li>Fixed clicking on notifications on KDE Plasma not opening the window.</li> </ul> <p>Changed</p> <ul> <li>Improved UI of messages.</li> <li>Reworded the note in the setup dialog that primary device mode currently does not work.</li> </ul>
+      </description>
+    </release>
     <release version="0.20.5" date="2026-05-16">
       <description translate="no">
         <p>Fixed</p> <ul> <li>Typing messages of one-to-one threads not showing up in the sidebar.</li> </ul>

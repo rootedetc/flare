@@ -1,7 +1,7 @@
 project(
   'flare',
   'rust',
-  version: '0.20.5',
+  version: '0.20.6',
   meson_version: '>= 0.59',
   license: 'AGPL-3.0-only',
 )
