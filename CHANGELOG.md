@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Fixed clicking on notifications on KDE Plasma not opening the window.
+
+### Changed
+
+- Improved UI of messages.
+- Reworded the note in the setup dialog that primary device mode currently does not work.
+
 ## [0.20.5] - 2026-05-16
 
 ### Fixed
