@@ -5,8 +5,8 @@
 
 version="$1"
 if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-  echo "Version ${version} is not a valid release version - exiting..."
-  exit 1
+  echo "Version ${version} seems to be a beta or pre-release version, and will not be pushed to AUR - exiting..."
+  exit 0
 fi
 
 previous_version=$(grep pkgver= ./PKGBUILD | sed 's/pkgver=//')
