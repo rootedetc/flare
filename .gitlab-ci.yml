@@ -179,6 +179,4 @@ release-aur:
     - git config --global user.name "${AUR_USER_NAME}"
     - git config --global user.email "${AUR_USER_EMAIL}"
   script:
-    - git clone ssh://aur@aur.archlinux.org/flare.git
-    - cd flare
     - bash "${CI_PROJECT_DIR}/build-aux/update-aur-package.sh" "${CI_COMMIT_TAG}"

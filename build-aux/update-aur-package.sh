@@ -9,6 +9,12 @@ if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
   exit 0
 fi
 
+if ! git clone ssh://aur@aur.archlinux.org/flare.git; then
+  echo "Failed to clone AUR package repository - exiting..."
+  exit 1
+fi
+cd flare || exit 1
+
 previous_version=$(grep pkgver= ./PKGBUILD | sed 's/pkgver=//')
 if [[ "${version}" == "${previous_version}" ]]; then
   echo "Version ${version} has not changed - exiting..."
