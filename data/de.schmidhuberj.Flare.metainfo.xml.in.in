@@ -9,7 +9,9 @@
   <!-- Translators: Flare summary in metainfo. -->
   <summary>Chat with your friends on Signal</summary>
   <launchable type="desktop-id">@app-id@.desktop</launchable>
-  <content_rating type="oars-1.1"/>
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-chat">intense</content_attribute>
+  </content_rating>
   <developer id="de.schmidhuberj">
     <name translate="no">Julian Schmidhuber</name>
   </developer>
