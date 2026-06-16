@@ -3,8 +3,7 @@ use crate::prelude::*;
 use gio::{SimpleAction, SimpleActionGroup};
 use regex::Regex;
 
-use crate::backend::message::{MessageExt, TextMessage};
-use crate::backend::timeline::timeline_item::TimelineItemExt;
+use crate::backend::message::Message;
 use crate::gui::attachment::Attachment;
 use crate::gui::components::*;
 
@@ -17,11 +16,9 @@ glib::wrapper! {
 }
 
 impl MessageItem {
-    pub fn new(message: &TextMessage) -> Self {
+    pub fn from_ftypes(obj: &Message) -> Self {
         log::trace!("Initializing `MessageItem`");
-        let s = Object::builder::<Self>()
-            .property("message", message)
-            .build();
+        let s = Object::builder::<Self>().property("message", obj).build();
 
         s.init_label_selectable();
         s.setup_showheader();
@@ -104,7 +101,7 @@ impl MessageItem {
         actions.add_action(&action_open);
 
         self.bind_property("message", &action_delete, "enabled")
-            .transform_to(|_, msg: Option<TextMessage>| msg.map(|m| m.sender().is_self()))
+            .transform_to(|_, msg: Option<Message>| msg.map(|m| m.sender().is_self()))
             .sync_create()
             .build();
 
@@ -160,13 +157,13 @@ impl MessageItem {
     }
 
     fn setup_quote(&self) {
-        if self.message().quote().is_some() {
-            self.imp().message_bubble.add_css_class("has-quote");
-        }
+        // if self.message().quote().is_some() {
+        //     self.imp().message_bubble.add_css_class("has-quote");
+        // }
     }
 
     fn setup_text(&self) {
-        if self.message().body().is_some() {
+        if self.message().body().is_some_and(|b| !b.is_empty()) {
             self.imp().message_bubble.add_css_class("has-text");
             self.imp().timestamp_img.set_visible(false);
         } else {
@@ -191,7 +188,7 @@ impl MessageItem {
     }
 
     fn setup_from_group(&self) {
-        if self.message().channel().group().is_none() {
+        if self.message().channel().is_contact() {
             self.message().set_show_header(false);
             self.imp().avatar.set_visible(false);
         }
@@ -201,7 +198,9 @@ impl MessageItem {
         lazy_static::lazy_static! {
             static ref RE: Regex = Regex::new(r"^[[\p{Emoji}--\p{Ascii}]\u{fe0f}\u{200d} ]+$").unwrap();
         }
-        if self.message().body().is_some() && RE.is_match(self.message().body().unwrap().as_str()) {
+        if let Some(body) = self.message().body()
+            && RE.is_match(body.as_str())
+        {
             self.imp().message_bubble.add_css_class("emoji");
         }
     }
@@ -319,7 +318,7 @@ impl MessageItem {
 pub mod imp {
     use std::marker::PhantomData;
 
-    use crate::{backend::message::DisplayMessageExt, prelude::*};
+    use crate::{backend::Message, prelude::*};
 
     use lazy_static::lazy_static;
     use regex::Regex;
@@ -327,13 +326,9 @@ pub mod imp {
     use glib::subclass::{InitializingObject, Signal};
     use gtk::{CompositeTemplate, EmojiChooser};
 
-    use crate::{
-        backend::message::TextMessage,
-        gui::{
-            attachment::{Attachment, backend_to_gui},
-            components::*,
-            error_dialog::ErrorDialog,
-        },
+    use crate::gui::{
+        attachment::{Attachment, backend_to_gui},
+        components::*,
     };
     use adw::subclass::prelude::BinImpl;
 
@@ -368,8 +363,8 @@ pub mod imp {
         #[template_child]
         pub(super) timestamp: TemplateChild<MessageIndicators>,
 
-        #[property(get, set = Self::set_message, type = TextMessage)]
-        message: RefCell<Option<TextMessage>>,
+        #[property(get, set = Self::set_message, type = Message)]
+        message: RefCell<Option<Message>>,
         #[property(get, set, nullable)]
         pressed_attachment: RefCell<Option<Attachment>>,
         #[property(get, set, default = true)]
@@ -381,8 +376,6 @@ pub mod imp {
 
         #[property(get = Self::shows_media_loading)]
         shows_media_loading: PhantomData<bool>,
-        #[property(get = Self::has_reaction)]
-        has_reaction: PhantomData<bool>,
     }
 
     #[glib::object_subclass]
@@ -407,14 +400,6 @@ pub mod imp {
 
     #[gtk::template_callbacks]
     impl MessageItem {
-        fn has_reaction(&self) -> bool {
-            self.message
-                .borrow()
-                .as_ref()
-                .map(|m| !m.reactions().is_empty())
-                .unwrap_or_default()
-        }
-
         fn shows_media_loading(&self) -> bool {
             self.message
                 .borrow()
@@ -424,20 +409,9 @@ pub mod imp {
                 .any(|a| !a.loaded())
         }
 
-        fn set_message(&self, msg: Option<TextMessage>) {
+        fn set_message(&self, msg: Option<Message>) {
             let obj = self.obj();
             if let Some(msg) = &msg {
-                msg.connect_notify_local(
-                    Some("reactions"),
-                    clone!(
-                        #[weak]
-                        obj,
-                        move |_, _| {
-                            log::trace!("MessageItem got reaction, updating `has-reaction`");
-                            obj.notify("has-reaction");
-                        }
-                    ),
-                );
                 let attachments = msg.attachments();
                 let mut container = &self.box_attachments;
 
@@ -488,7 +462,6 @@ pub mod imp {
                     }
                 }
             }
-            obj.notify("has-reaction");
 
             self.message.replace(msg);
         }
@@ -535,10 +508,10 @@ pub mod imp {
         pub(super) fn handle_reply(&self) {
             let obj = self.obj();
             let msg = obj.message();
-            crate::trace!(
-                "Replying to a message: {}",
-                msg.textual_description().unwrap_or("No Text".to_string())
-            );
+            // crate::trace!(
+            //     "Replying to a message: {}",
+            //     msg.textual_description().unwrap_or("No Text".to_string())
+            // );
             obj.emit_by_name::<()>("reply", &[&msg]);
         }
 
@@ -546,8 +519,13 @@ pub mod imp {
         pub(super) fn handle_delete(&self) {
             let obj = self.obj();
             let msg = obj.message();
+            let manager = obj.manager();
 
-            gspawn!(async move { msg.delete().await });
+            gspawn!(async move {
+                manager
+                    .send_delete_for_everyone(msg.channel().thread(), msg.id())
+                    .await;
+            });
         }
 
         // Signal uses the old unicode for the heart emoji, which is recognized as a black heart by gtk. This function converts it to the standard red heart
@@ -563,6 +541,7 @@ pub mod imp {
         #[template_callback]
         pub(super) fn handle_react(&self, emoji: String) {
             let obj = self.obj();
+            let manager = obj.manager();
             let msg = obj.message();
 
             crate::trace!(
@@ -576,19 +555,12 @@ pub mod imp {
                 #[strong]
                 msg,
                 #[strong]
-                obj,
+                manager,
                 async move {
                     log::trace!("Sending message");
-                    if let Err(e) = msg.send_reaction(emoji).await {
-                        let root = obj
-                            .root()
-                            .expect("`MessageItem` to have a root")
-                            .dynamic_cast::<crate::gui::Window>()
-                            .expect("Root of `ChannelMessages` to be a `Window`.");
-                        let dialog = ErrorDialog::new(&e, &root);
-                        dialog.present(Some(&root));
-                    }
-                    obj.notify("has-reaction");
+                    manager
+                        .send_reaction(msg.channel().thread(), msg.id(), emoji)
+                        .await;
                 }
             ));
             obj.imp().msg_menu.popdown();
@@ -600,10 +572,6 @@ pub mod imp {
             let display = gdk::Display::default().expect("there should be a display");
             let clipboard = display.clipboard();
             let msg = obj.message();
-            crate::trace!(
-                "Copying message to clipboard: {}",
-                msg.textual_description().unwrap_or("No Text".to_string())
-            );
             if let Some(text) = msg.body() {
                 clipboard.set_text(&text)
             }
@@ -635,7 +603,7 @@ pub mod imp {
             static SIGNALS: Lazy<Vec<Signal>> = Lazy::new(|| -> Vec<Signal> {
                 vec![
                     Signal::builder("reply")
-                        .param_types([TextMessage::static_type()])
+                        .param_types([Message::static_type()])
                         .build(),
                 ]
             });

@@ -16,7 +16,6 @@ mod utils;
 mod prelude {
     pub use adw::{prelude::*, subclass::prelude::*};
     pub use glib::subclass::*;
-    pub use libsignal_service::prelude::*;
 
     pub use gtk::{gdk, gdk_pixbuf, gio, glib, pango};
 

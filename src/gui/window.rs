@@ -1,5 +1,4 @@
 use gio::SimpleAction;
-use presage::store::Thread;
 
 use crate::{backend::Channel, prelude::*};
 
@@ -32,20 +31,20 @@ impl Window {
             .property("application", app)
             .build();
 
-        let action_notification_clicked = SimpleAction::new(
-            "notification-clicked",
-            Some(&<(u8, Vec<u8>)>::static_variant_type()),
-        );
+        let action_notification_clicked =
+            SimpleAction::new("notification-clicked", Some(&u64::static_variant_type()));
         action_notification_clicked.connect_activate(clone!(
             #[weak]
             window,
             move |_, variant| {
-                let variant: (u8, Vec<u8>) = variant
+                let variant: u64 = variant
                     .expect("Notification-clicked action to have attached data")
                     .get()
                     .expect("Variant of notification is of unexpected type");
-                let thread = Channel::from_notification_variant(variant);
-                window.activate_channel(thread);
+                let manager = window.manager();
+                if let Some(thread) = manager.notification_variant_to_channel(variant) {
+                    window.activate_channel(thread);
+                }
                 window.present();
             }
         ));
@@ -94,11 +93,8 @@ impl Window {
         }
     }
 
-    fn activate_channel(&self, thread: Thread) {
-        let channel = self
-            .property::<Manager>("manager")
-            .channel_from_thread(thread);
-        self.imp().channel_list.set_active_channel(channel);
+    fn activate_channel(&self, channel: Channel) {
+        self.imp().channel_list.set_active_channel(Some(channel));
     }
 
     pub(crate) fn settings(&self) -> gio::Settings {
@@ -656,7 +652,6 @@ pub mod imp {
             crate::gui::channel_messages::ChannelMessages::ensure_type();
             crate::gui::setup_window::SetupWindow::ensure_type();
             crate::gui::error_dialog::ErrorDialog::ensure_type();
-            crate::backend::timeline::TimelineItem::ensure_type();
             crate::gui::new_channel_dialog::NewChannelDialog::ensure_type();
 
             Self::bind_template(klass);
@@ -771,6 +766,7 @@ pub mod imp {
                             obj,
                             #[upgrade_or_default]
                             move |_, _| {
+                                obj.imp().channel_list.scroll_up();
                                 obj.imp().stack.set_visible_child_name("main");
                             }
                         ),
@@ -810,6 +806,14 @@ pub mod imp {
             if let Err(err) = self.obj().save_window_size() {
                 log::warn!("Failed to save window state, {}", &err);
             }
+
+            gspawn!(clone!(
+                #[strong(rename_to = manager)]
+                self.obj().manager(),
+                async move {
+                    manager.shutdown().await;
+                }
+            ));
 
             self.parent_close_request()
         }

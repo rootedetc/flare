@@ -155,7 +155,7 @@ template $FlChannelMessages: Box {
                 ]
 
                 halign: start;
-                label: bind template.reply-message as <$FlTextMessage>.sender as <$FlContact>.title;
+                label: bind template.reply-message as <$FlMessage>.sender as <$FlContact>.title;
                 wrap: true;
                 wrap-mode: word_char;
                 lines: 1;
@@ -173,7 +173,7 @@ template $FlChannelMessages: Box {
                 ]
 
                 halign: fill;
-                label: bind $attachment_placeholder(template.reply-message as <$FlTextMessage>.body) as <string>;
+                label: bind $attachment_placeholder(template.reply-message as <$FlMessage>.body) as <string>;
                 wrap: true;
                 wrap-mode: word_char;
                 lines: 2;

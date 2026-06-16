@@ -2,8 +2,8 @@ use crate::prelude::*;
 
 use std::str::FromStr;
 
+use ftypes::PhoneNumber;
 use glib::{DateTime, Object};
-use libsignal_service::prelude::phonenumber::PhoneNumber;
 
 pub struct Utility {}
 

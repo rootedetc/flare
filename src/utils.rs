@@ -1,7 +1,5 @@
 use crate::prelude::*;
 
-use libsignal_service::profile_name::ProfileName;
-
 #[macro_export]
 macro_rules! gspawn {
     ($future:expr) => {
@@ -20,14 +18,6 @@ macro_rules! tspawn {
 pub fn is_flatpak() -> bool {
     let file = gio::File::for_path("/.flatpak-info");
     file.query_exists(gio::Cancellable::NONE)
-}
-
-pub fn format_profile_name(p: &ProfileName<String>) -> String {
-    if let Some(family_name) = &p.family_name {
-        format!("{} {}", p.given_name, family_name)
-    } else {
-        p.given_name.clone()
-    }
 }
 
 pub fn chrono_to_glib_datetime(chrono: chrono::DateTime<chrono::Utc>) -> Option<glib::DateTime> {

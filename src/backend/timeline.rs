@@ -1,13 +1,9 @@
-pub mod timeline_item;
+use chrono::{DateTime, Utc};
 
-use crate::prelude::*;
-
-pub use timeline_item::*;
-
-const TRIM_SIZE: usize = 1;
+use crate::{backend::Message, prelude::*};
 
 glib::wrapper! {
-    /// The timeline stores ordered [TimelineItem]s (i.e. [Message](crate::backend::Message)s)
+    /// The timeline stores ordered [Message](crate::backend::Message)s.
     pub struct Timeline(ObjectSubclass<imp::Timeline>)
         @implements gio::ListModel, gtk::SectionModel;
 }
@@ -24,15 +20,13 @@ impl Timeline {
     }
 
     /// Remove old messages to free memory.
-    pub fn trim_old(&self) {
+    pub fn trim_older_than(&self, date: DateTime<Utc>) {
         let mut current_items = self.imp().list.borrow_mut();
-        if current_items.len() > TRIM_SIZE {
-            let to_trim = current_items.len() - TRIM_SIZE;
-            let new = current_items.split_off(to_trim);
-            drop(current_items);
-            self.imp().list.replace(new);
-            self.items_changed(0, to_trim as u32, 0);
-        }
+        let prev_size = current_items.len();
+        current_items.retain_mut(|m| m.id().timestamp >= date);
+        let after_size = current_items.len();
+        drop(current_items);
+        self.items_changed(0, prev_size as u32, after_size as u32);
     }
 
     /// Completely clear the list.
@@ -44,7 +38,8 @@ impl Timeline {
         self.items_changed(0, len as u32, 0);
     }
 
-    pub fn get_by_timestamp(&self, timestamp: u64) -> Option<TimelineItem> {
+    pub fn get_by_timestamp(&self, timestamp: DateTime<Utc>) -> Option<Message> {
+        let timestamp = timestamp.timestamp_millis() as u64;
         let current_items = self.imp().list.borrow();
         let index = current_items.binary_search_by_key(&timestamp, |i| i.timestamp());
         match index {
@@ -53,12 +48,12 @@ impl Timeline {
         }
     }
 
-    pub fn iter_forwards(&self) -> impl Iterator<Item = TimelineItem> + 'static {
+    pub fn iter_forwards(&self) -> impl Iterator<Item = Message> + 'static {
         let current_items = self.imp().list.borrow();
         current_items.clone().into_iter()
     }
 
-    pub fn iter_backwards(&self) -> impl Iterator<Item = TimelineItem> + 'static {
+    pub fn iter_backwards(&self) -> impl Iterator<Item = Message> + 'static {
         let current_items = self.imp().list.borrow();
         current_items.clone().into_iter().rev()
     }
@@ -130,7 +125,7 @@ impl Timeline {
     ///
     /// If there already exists a item with the same timestamp like in the list, the old item will
     /// be overwritten with the new one.
-    pub fn prepend(&self, items: Vec<TimelineItem>) {
+    pub fn prepend(&self, items: Vec<Message>) {
         if items.is_empty() {
             return;
         }
@@ -193,7 +188,7 @@ impl Timeline {
     }
 
     /// Insert a timeline item that is probably at the back of the list.
-    pub fn append(&self, item: TimelineItem) {
+    pub fn append(&self, item: Message) {
         let mut current_items = self.imp().list.borrow_mut();
         let number_of_items = current_items.len() as u32;
 
@@ -233,11 +228,11 @@ mod imp {
     use crate::prelude::*;
     use std::collections::VecDeque;
 
-    use super::{TimelineItem, TimelineItemExt};
+    use super::Message;
 
     #[derive(Debug, Default)]
     pub struct Timeline {
-        pub list: RefCell<VecDeque<TimelineItem>>,
+        pub list: RefCell<VecDeque<Message>>,
     }
 
     #[glib::object_subclass]
@@ -251,7 +246,7 @@ mod imp {
 
     impl ListModelImpl for Timeline {
         fn item_type(&self) -> glib::Type {
-            TimelineItem::static_type()
+            Message::static_type()
         }
 
         fn n_items(&self) -> u32 {

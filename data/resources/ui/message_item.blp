@@ -56,8 +56,6 @@ template $FlMessageItem: $ContextMenuBin {
     "message-item",
   ]
 
-  visible: bind $not(template.message as <$FlTextMessage>.is-deleted) as <bool>;
-
   Grid {
     column-spacing: 12;
     row-spacing: 12;
@@ -67,8 +65,8 @@ template $FlMessageItem: $ContextMenuBin {
         "avatar-other",
       ]
 
-      text: bind template.message as <$FlTextMessage>.sender as <$FlContact>.title;
-      custom-image: bind template.message as <$FlTextMessage>.sender as <$FlContact>.avatar;
+      text: bind template.message as <$FlMessage>.sender as <$FlContact>.title;
+      custom-image: bind template.message as <$FlMessage>.sender as <$FlContact>.avatar;
       show-initials: true;
       valign: start;
       size: 32;
@@ -80,7 +78,7 @@ template $FlMessageItem: $ContextMenuBin {
     }
 
     Adw.Spinner {
-      visible: bind template.message as <$FlTextMessage>.pending;
+      visible: bind template.message as <$FlMessage>.pending;
       tooltip-text: _("This message is currently being sent");
       valign: center;
 
@@ -93,7 +91,7 @@ template $FlMessageItem: $ContextMenuBin {
     Gtk.Image {
       icon-name: "dialog-error-symbolic";
       tooltip-text: _("Sending this message failed");
-      visible: bind template.message as <$FlTextMessage>.error;
+      visible: bind template.message as <$FlMessage>.error;
       valign: center;
 
       layout {
@@ -126,7 +124,7 @@ template $FlMessageItem: $ContextMenuBin {
               "heading",
             ]
 
-            label: bind template.message as <$FlTextMessage>.sender as <$FlContact>.title;
+            label: bind template.message as <$FlMessage>.sender as <$FlContact>.title;
             hexpand: true;
             halign: start;
             ellipsize: end;
@@ -149,14 +147,14 @@ template $FlMessageItem: $ContextMenuBin {
               "quote",
             ]
 
-            visible: bind $is_some(template.message as <$FlTextMessage>.quote) as <bool>;
+            visible: bind $is_some(template.message as <$FlMessage>.quote) as <bool>;
 
             Label {
               styles [
                 "heading",
               ]
 
-              label: bind template.message as <$FlTextMessage>.quote as <$FlTextMessage>.sender as <$FlContact>.title;
+              label: bind template.message as <$FlMessage>.quote as <$FlMessage>.sender as <$FlContact>.title;
               hexpand: true;
               halign: start;
 
@@ -179,9 +177,9 @@ template $FlMessageItem: $ContextMenuBin {
               halign: start;
               use-markup: true;
               label: bind $attachment_placeholder(
-                $markup_urls(template.message as <$FlTextMessage>.quote as <$FlTextMessage>.body) as <string>
+                $markup_urls(template.message as <$FlMessage>.quote as <$FlMessage>.body) as <string>
               ) as <string>;
-              attributes: bind template.message as <$FlTextMessage>.quote as <$FlTextMessage>.message-attributes;
+              attributes: bind template.message as <$FlMessage>.quote as <$FlMessage>.message-attributes;
 
               layout {
                 row: 1;
@@ -242,17 +240,49 @@ template $FlMessageItem: $ContextMenuBin {
             $FlMessageIndicators timestamp_img {
               valign: end;
               halign: end;
-              timestamp: bind $format_time_human(template.message as <$FlTextMessage>.datetime) as <string>;
+              timestamp: bind $format_time_human(template.message as <$FlMessage>.datetime) as <string>;
             }
           }
 
+          Label {
+            ellipsize: end;
+            lines: 2;
+            wrap: true;
+            xalign: 0;
+            wrap-mode: word_char;
+            justify: left;
+            vexpand: false;
+            valign: start;
+            hexpand: true;
+            halign: start;
+            label: _("Sent a message type that is currently not supported by Flare");
+            attributes: "family italic";
+            visible: bind template.message as <$FlMessage>.is-unsupported;
+          }
+
+          Label {
+            ellipsize: end;
+            lines: 2;
+            wrap: true;
+            xalign: 0;
+            wrap-mode: word_char;
+            justify: left;
+            vexpand: false;
+            valign: start;
+            hexpand: true;
+            halign: start;
+            label: _("Message was deleted");
+            attributes: "family italic";
+            visible: bind template.message as <$FlMessage>.is-deleted;
+          }
+
           $FlMessageLabel label_message {
-            label: bind $markup_urls(template.message as <$FlTextMessage>.body) as <string>;
-            attributes: bind template.message as <$FlTextMessage>.message-attributes;
+            label: bind $markup_urls(template.message as <$FlMessage>.body) as <string>;
+            attributes: bind template.message as <$FlMessage>.message-attributes;
+            visible: bind $not(template.message as <$FlMessage>.is-deleted) as <bool>;
 
             indicators: $FlMessageIndicators timestamp {
-              timestamp: bind $format_time_human(template.message as <$FlTextMessage>.datetime) as <string>;
-              visible: bind $not_empty(template.message as <$FlTextMessage>.body) as <bool>;
+              timestamp: bind $format_time_human(template.message as <$FlMessage>.datetime) as <string>;
             };
           }
 
@@ -275,8 +305,8 @@ template $FlMessageItem: $ContextMenuBin {
             "reaction",
           ]
 
-          label: bind $fix_emoji(template.message as <$FlTextMessage>.reactions) as <string>;
-          visible: bind template.has-reaction;
+          label: bind $fix_emoji(template.message as <$FlMessage>.reactions) as <string>;
+          visible: bind template.message as <$FlMessage>.has-reactions;
           wrap-mode: word;
           justify: left;
           vexpand: false;

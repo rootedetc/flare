@@ -1,5 +1,4 @@
 mod attachment;
-mod call_message_item;
 mod channel_info_dialog;
 mod channel_item;
 mod channel_item_compact;

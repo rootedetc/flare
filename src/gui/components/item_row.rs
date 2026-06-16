@@ -2,13 +2,7 @@ use glib::SignalHandlerId;
 
 use crate::prelude::*;
 
-use crate::{
-    backend::{
-        message::{CallMessage, TextMessage},
-        timeline::TimelineItem,
-    },
-    gui::{call_message_item::CallMessageItem, message_item::MessageItem},
-};
+use crate::{backend::message::Message, gui::message_item::MessageItem};
 
 glib::wrapper! {
     /// A row in the channel messages holding e.g. a [MessageItem].
@@ -24,34 +18,26 @@ impl Default for ItemRow {
 }
 
 impl ItemRow {
-    fn timeline_item_to_widget(&self, item: &TimelineItem) -> Option<gtk::Widget> {
-        if let Some(message) = item.dynamic_cast_ref::<TextMessage>() {
-            let widget = MessageItem::new(message);
-            let handler = widget.connect_local(
-                "reply",
-                false,
-                clone!(
-                    #[weak(rename_to = s)]
-                    self,
-                    #[upgrade_or_default]
-                    move |args| {
-                        let msg = args[1]
-                            .get::<TextMessage>()
-                            .expect("Type of signal `reply` of `MessageItem` to be `TextMessage`.");
-                        s.emit_by_name::<()>("reply", &[&msg]);
-                        None
-                    }
-                ),
-            );
-            self.set_handler(handler);
-            Some(widget.dynamic_cast().unwrap())
-        } else if let Some(message) = item.dynamic_cast_ref::<CallMessage>() {
-            let widget = CallMessageItem::new(message);
-            Some(widget.dynamic_cast().unwrap())
-        } else {
-            log::warn!("`ItemRow` was asked to display an unknown `TimelineItem`");
-            None
-        }
+    fn message_item_to_widget(&self, message: &Message) -> Option<gtk::Widget> {
+        let widget = MessageItem::from_ftypes(message);
+        let handler = widget.connect_local(
+            "reply",
+            false,
+            clone!(
+                #[weak(rename_to = s)]
+                self,
+                #[upgrade_or_default]
+                move |args| {
+                    let msg = args[1]
+                        .get::<Message>()
+                        .expect("Type of signal `reply` of `MessageItem` to be `Message`.");
+                    s.emit_by_name::<()>("reply", &[&msg]);
+                    None
+                }
+            ),
+        );
+        self.set_handler(handler);
+        Some(widget.dynamic_cast().unwrap())
     }
 
     /// Set the pending handler of the ItemRow.
@@ -62,15 +48,13 @@ impl ItemRow {
 }
 
 mod imp {
-    use crate::{backend::message::TextMessage, prelude::*};
+    use crate::{backend::message::Message, prelude::*};
 
     use glib::{
         SignalHandlerId,
         subclass::{InitializingObject, Signal},
     };
     use gtk::CompositeTemplate;
-
-    use crate::backend::timeline::TimelineItem;
 
     use std::cell::RefCell;
 
@@ -99,7 +83,7 @@ mod imp {
         fn properties() -> &'static [glib::ParamSpec] {
             static PROPERTIES: Lazy<Vec<glib::ParamSpec>> = Lazy::new(|| {
                 vec![
-                    glib::ParamSpecObject::builder::<TimelineItem>("item")
+                    glib::ParamSpecObject::builder::<Message>("item")
                         .write_only()
                         .build(),
                 ]
@@ -113,8 +97,8 @@ mod imp {
             match pspec.name() {
                 "item" => {
                     let v = value
-                        .get::<Option<TimelineItem>>()
-                        .expect("ItemRow to only get TimelineItem");
+                        .get::<Option<Message>>()
+                        .expect("ItemRow to only get Message");
 
                     if let Some(handler) = self.handler.take() {
                         if let Some(child) = obj.child() {
@@ -126,7 +110,7 @@ mod imp {
                         }
                     }
 
-                    let w = v.and_then(|v| obj.timeline_item_to_widget(&v));
+                    let w = v.and_then(|v| obj.message_item_to_widget(&v));
                     obj.set_child(w.as_ref());
                 }
                 _ => unimplemented!(),
@@ -141,7 +125,7 @@ mod imp {
             static SIGNALS: Lazy<Vec<Signal>> = Lazy::new(|| -> Vec<Signal> {
                 vec![
                     Signal::builder("reply")
-                        .param_types([TextMessage::static_type()])
+                        .param_types([Message::static_type()])
                         .build(),
                 ]
             });

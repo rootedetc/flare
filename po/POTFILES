@@ -1,7 +1,6 @@
 # fd -t f -e blp . data/
 # fd -t f -e rs . src/
 
-data/resources/ui/about.blp
 data/resources/ui/attachment.blp
 data/resources/ui/call_message_item.blp
 data/resources/ui/channel_info_dialog.blp
@@ -40,20 +39,12 @@ src/backend/contact.rs
 src/backend/device_info.rs
 src/backend/dummy.rs
 src/backend/manager.rs
-src/backend/manager_thread.rs
-src/backend/message/call_message.rs
-src/backend/message/deletion_message.rs
-src/backend/message/display_message.rs
-src/backend/message/mod.rs
-src/backend/message/reaction_message.rs
-src/backend/message/text_message.rs
+src/backend/message.rs
 src/backend/mod.rs
 src/backend/server.rs
-src/backend/timeline/mod.rs
-src/backend/timeline/timeline_item.rs
+src/backend/timeline.rs
 src/error.rs
 src/gui/attachment.rs
-src/gui/call_message_item.rs
 src/gui/channel_info_dialog.rs
 src/gui/channel_item.rs
 src/gui/channel_item_compact.rs

@@ -23,7 +23,7 @@ mod imp {
 
     use gtk::CompositeTemplate;
 
-    use crate::backend::timeline::TimelineItem;
+    use crate::backend::message::Message;
 
     #[derive(Debug, Default, CompositeTemplate, glib::Properties)]
     #[properties(wrapper_type = super::TimeDivider)]
@@ -33,11 +33,11 @@ mod imp {
         label_date: TemplateChild<gtk::Label>,
 
         #[property(set = Self::set_item)]
-        item: PhantomData<TimelineItem>,
+        item: PhantomData<Message>,
     }
 
     impl TimeDivider {
-        fn set_item(&self, item: Option<TimelineItem>) {
+        fn set_item(&self, item: Option<Message>) {
             let formatted = item
                 .and_then(|v| v.datetime())
                 .and_then(|d| Utility::format_date_human(&d));

@@ -27,8 +27,7 @@ pub mod imp {
     use glib::subclass::InitializingObject;
     use gtk::{CompositeTemplate, Label};
 
-    use crate::backend::message::{DisplayMessage, DisplayMessageExt, MessageExt};
-    use crate::backend::{Channel, Manager};
+    use crate::backend::{Channel, Manager, Message};
 
     #[derive(CompositeTemplate, Default, glib::Properties)]
     #[properties(wrapper_type = super::ChannelItem)]
@@ -49,7 +48,7 @@ pub mod imp {
         #[template_callback]
         fn format_last_message(
             &self,
-            message: Option<DisplayMessage>,
+            message: Option<Message>,
             is_typing: bool,
             draft: String,
         ) -> String {
@@ -67,7 +66,7 @@ pub mod imp {
                 self.label_last_message.add_css_class("dim-label");
                 self.label_last_message.remove_css_class("accent");
 
-                let is_group = self.obj().channel().group().is_some();
+                let is_group = self.obj().channel().is_group();
                 if is_group {
                     format!(
                         "<span font-weight='500'>{}:</span> {}",
