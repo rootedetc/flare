@@ -807,13 +807,15 @@ pub mod imp {
                 log::warn!("Failed to save window state, {}", &err);
             }
 
-            gspawn!(clone!(
-                #[strong(rename_to = manager)]
-                self.obj().manager(),
-                async move {
-                    manager.shutdown().await;
-                }
-            ));
+            if !self.obj().hides_on_close() {
+                gspawn!(clone!(
+                    #[strong(rename_to = manager)]
+                    self.obj().manager(),
+                    async move {
+                        manager.shutdown().await;
+                    }
+                ));
+            }
 
             self.parent_close_request()
         }
