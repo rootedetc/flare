@@ -125,6 +125,7 @@ pub mod imp {
             let channel = obj.channel();
             crate::trace!("Resetting session of channel {}", channel.title());
             gspawn!(async move { channel.send_session_reset().await });
+            obj.close();
         }
 
         #[template_callback]

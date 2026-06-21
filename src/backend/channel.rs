@@ -138,14 +138,10 @@ impl Channel {
 
     pub async fn send_session_reset(&self) -> Result<(), ApplicationError> {
         log::trace!("Sending session reset");
-        let ts = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .expect("Time went backwards")
-            .as_millis() as u64;
         let Some(account_id) = self.account_id() else {
             return Ok(());
         };
-        self.manager().send_session_reset(account_id, ts).await
+        self.manager().send_session_reset(account_id).await
     }
 
     /// Register a new message with the channel.

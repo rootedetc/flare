@@ -810,11 +810,13 @@ impl Manager {
 
     pub(super) async fn send_session_reset(
         &self,
-        _recipient_addr: AccountId,
-        _timestamp: u64,
+        recipient_addr: AccountId,
     ) -> Result<(), ApplicationError> {
         log::trace!("`Manager::send_session_reset` start");
-        // TODO
+        let internal = self.internal();
+        tspawn!(async move { internal.send_session_reset(recipient_addr).await })
+            .await
+            .expect("Failed to spawn tokio");
         log::trace!("`Manager::send_session_reset` finished");
         Ok(())
     }

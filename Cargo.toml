@@ -29,9 +29,9 @@ lazy_static = "1.5.0"
 # fmanager = { package = "flare-manager", path = "../flare-backend/flare-manager" }
 # fstore = { package = "flare-store", path = "../flare-backend/flare-store" }
 
-ftypes = { package = "flare-types", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "70097933a0c9c32aa49831c8fc734d68ce46aab2" }
-fmanager = { package = "flare-manager", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "70097933a0c9c32aa49831c8fc734d68ce46aab2" }
-fstore = { package = "flare-store", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "70097933a0c9c32aa49831c8fc734d68ce46aab2" }
+ftypes = { package = "flare-types", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "b1095cd0cdebe02a96dac086077f2fd9bb5a54b2" }
+fmanager = { package = "flare-manager", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "b1095cd0cdebe02a96dac086077f2fd9bb5a54b2" }
+fstore = { package = "flare-store", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "b1095cd0cdebe02a96dac086077f2fd9bb5a54b2" }
 
 oo7 = { version = "0.6.0", default-features = false, features = ["native_crypto", "tokio"] }
 rand = "0.10.0"
