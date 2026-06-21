@@ -115,16 +115,18 @@ impl SignalClient<Store> for Manager {
     }
 
     async fn error(&self, error: ftypes::Error) {
-        for context in dbg!(&error).context() {
+        for context in error.context() {
             if let ErrorContext::Message(msg) = context {
                 self.on_message_error(msg).await;
             }
         }
 
-        self.emit_by_name::<()>(
-            "error",
-            &[&BoxedAnyObject::new(ApplicationError::from(error))],
-        );
+        if error.kind() != ErrorKind::NoInternet {
+            self.emit_by_name::<()>(
+                "error",
+                &[&BoxedAnyObject::new(ApplicationError::from(error))],
+            );
+        }
     }
 
     fn on_message(&self, message: ftypes::ReceivedMessage) -> impl Future<Output = ()> {
