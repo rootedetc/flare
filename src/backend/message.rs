@@ -311,10 +311,14 @@ impl Message {
             self.set_show_header(
                 (self.sender().account_id() != msg.sender().account_id()
                     || self.timestamp() >= msg.timestamp() + MESSAGE_SENT_SHOW_NAME_DURATION)
-                    && self.sender().account_id() != self.manager().account_id(),
+                    && self.sender().account_id() != self.manager().account_id()
+                    && !self.channel().is_contact(),
             );
         } else {
-            self.set_show_header(true);
+            self.set_show_header(
+                self.sender().account_id() != self.manager().account_id()
+                    && !self.channel().is_contact(),
+            );
         }
     }
 
