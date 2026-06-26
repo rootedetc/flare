@@ -256,9 +256,12 @@ impl Manager {
         log::trace!("Received message {:?}; pending: {}", message.id, pending);
         if let Some(msg) = message.as_rich_message() {
             log::trace!("Message is a rich message");
-            let message = Message::from_ftypes(msg, self)
+            let Some(message) = Message::from_ftypes(msg, self)
                 .await
-                .expect("Failed to construct message");
+                .expect("Failed to construct message")
+            else {
+                return;
+            };
 
             self.imp().last_message_datetime.replace(message.datetime());
             self.notify("last-message-datetime");
@@ -524,10 +527,11 @@ impl Manager {
     ) -> Result<Option<ftypes::RichMessage>, ftypes::Error> {
         self.internal().message(id).await
     }
+
     pub async fn message(&self, id: MessageId) -> Result<Option<Message>, ApplicationError> {
         crate::trace!("Querying message by id: {id:?}",);
         if let Some(message) = self.message_inner(id).await? {
-            Ok(Some(Message::from_ftypes(message, self).await?))
+            Ok(Message::from_ftypes(message, self).await?)
         } else {
             Ok(None)
         }
@@ -580,7 +584,10 @@ impl Manager {
                 });
 
             for await m in result {
-                yield m;
+                let m = m.transpose();
+                if let Some(m) = m {
+                    yield m;
+                }
             }
         })
     }
