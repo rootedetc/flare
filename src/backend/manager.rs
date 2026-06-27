@@ -227,23 +227,37 @@ impl Manager {
     #[cfg(not(feature = "screenshot"))]
     pub async fn init<P: AsRef<Path>>(&self, p: &P) -> Result<(), ApplicationError> {
         let p = p.as_ref().to_owned();
-        let s = self.clone();
+        let (client_sender, client_receiver) = fmanager::client_channel::channel(self.clone());
 
-        // Activate the tokio runtime, and a local set.
+        gspawn!(async {
+            crate::TOKIO_RUNTIME.spawn_blocking(|| {
+                crate::TOKIO_RUNTIME.block_on(async {
+                    let local = tokio::task::LocalSet::new();
+                    local
+                        .run_until(async move {
+                            log::trace!("Setting up the config store");
+                            let config_store = config_store(&p)
+                                .await
+                                .expect("Failed to set up config store");
+
+                            log::trace!("Setting up the manager");
+                            let manager = fmanager::Manager::new(config_store, client_sender);
+                            manager.receive().await
+                        })
+                        .await
+                        .expect("Failed to spawn tokio local set");
+                });
+            });
+
+            client_receiver.receive().await;
+        });
+
+        // Activate the tokio runtime.
+        // This allows calling store-functions within the main thread.
+        // This is extremely ugly, but sending things (especially the messages stream) between the threads is extremely annoying.
+        // TODO: Can possibly still have a proper solution?
         let _guard = crate::TOKIO_RUNTIME.enter();
-        let local = tokio::task::LocalSet::new();
-        local
-            .run_until(async move {
-                log::trace!("Setting up the config store");
-                let config_store = config_store(&p)
-                    .await
-                    .expect("Failed to set up config store");
-
-                log::trace!("Setting up the manager");
-                let manager = fmanager::Manager::new(config_store, s);
-                manager.receive().await
-            })
-            .await?;
+        std::future::pending::<()>().await;
 
         Ok(())
     }
