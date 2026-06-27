@@ -105,8 +105,8 @@ impl SignalClient<Store> for Manager {
 
     async fn queue_empty(&self) {
         log::info!("Received queue-empty from the backend");
-        self.imp().finished_setup.set(true);
-        if self.imp().channels.borrow().is_empty() {
+        let was_set_up = self.imp().finished_setup.replace(true);
+        if !was_set_up {
             self.init_channels().await;
 
             // TODO: Send pending notifications.
