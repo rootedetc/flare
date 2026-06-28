@@ -696,9 +696,7 @@ impl Manager {
             return Ok(());
         };
 
-        dbg!(channel.inner());
         channel.set_ftypes(fchannel);
-        dbg!(channel.inner());
 
         // TODO: Don't ignore errors?
         if let Ok(Some(avatar)) = self.thread_avatar(&channel.inner()).await {
