@@ -339,7 +339,7 @@ pub mod imp {
         #[template_child]
         pub(super) avatar: TemplateChild<adw::Avatar>,
         #[template_child]
-        pub(super) header: TemplateChild<gtk::Label>,
+        pub(super) header: TemplateChild<gtk::Box>,
         #[template_child]
         pub(super) reactions: TemplateChild<gtk::Label>,
         #[template_child]

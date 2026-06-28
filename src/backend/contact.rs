@@ -69,6 +69,7 @@ mod imp {
     pub struct Contact {
         #[property(name = "title", type = String, get = |s: &Self| s.inner.borrow().as_ref().expect("Contact inner to be set").title().unwrap_or_else(|| gettextrs::gettext("Unknown Contact")))]
         #[property(name = "label", type = String, get = |s: &Self| s.inner.borrow().as_ref().expect("Contact inner to be set").group_member_data.as_ref().map(|m| m.label.to_string()).unwrap_or_default())]
+        #[property(name = "has-label", type = bool, get = |s: &Self| !s.inner.borrow().as_ref().expect("Contact inner to be set").group_member_data.as_ref().map(|m| m.label.to_string()).unwrap_or_default().is_empty())]
         pub(super) inner: RefCell<Option<ftypes::Contact>>,
 
         #[property(get, set)]

@@ -288,3 +288,11 @@ unread-indicator {
    background: alpha(@accent_bg_color, 0.7);
   }
 }
+
+.group-label {
+  background-color: mix(@window_fg_color, transparent, 0.9);
+  border-radius: 6pt;
+  padding-left: 3px;
+  padding-right: 3px;
+  font-size: small;
+}
