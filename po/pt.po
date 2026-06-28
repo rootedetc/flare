@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-03 17:08+0200\n"
-"PO-Revision-Date: 2024-10-05 15:15+0000\n"
+"PO-Revision-Date: 2026-06-29 08:01+0000\n"
 "Last-Translator: ssantos <ssantos@web.de>\n"
 "Language-Team: Portuguese <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/flare/pt/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.8-dev\n"
+"X-Generator: Weblate 2026.7.dev0\n"
 
 #. translators: One per line: How you want to be credited as a, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
 #: data/resources/ui/about.blp:13 src/gui/window.rs:410
@@ -210,9 +210,8 @@ msgid "Linked Devices"
 msgstr "Dispositivos Vinculados"
 
 #: data/resources/ui/linked_devices_window.blp:36
-#, fuzzy
 msgid "Link New Device"
-msgstr "Vincular Dispositivo"
+msgstr "Vincular um novo dispositivo"
 
 #: data/resources/ui/linked_devices_window.blp:59
 msgid "Add Linked Device"
@@ -625,7 +624,6 @@ msgid "Known Bugs"
 msgstr "Problemas conhecidos"
 
 #: data/resources/ui/setup_window.blp:519
-#, fuzzy
 msgid ""
 "Due to an upstream bug, most synced contacts display as \"Unknown Contact\" "
 "or only with the phone number. After receiving messages from those contacts "
@@ -636,15 +634,16 @@ msgid ""
 "many. For a full list of bugs, visit the <a href=\"https://gitlab.com/"
 "schmiddi-on-mobile/flare/-/issues/?label_name%5B%5D=bug\">issue tracker</a>."
 msgstr ""
-"Assegure-se de não enviar nenhuma mensagem enquanto as mensagens ainda "
-"estiverem sendo recebidas pelo Flare, isto garante que toda a informação "
-"necessária seja recebida. Nós estamos tentando consertar este problema. Além "
-"disso, enviar mensagens para contatos dos quais ainda não tenha recebido "
-"mensagens pode levar a uma limitação de velocidade de fluxo. Assegure-se de "
-"receber uma mensagem de um contato antes de enviar várias mensagens a ele. "
-"Para uma lista completa de problemas, visite o <a href=\"https://gitlab.com/"
-"schmiddi-on-mobile/flare/-/issues/?label_name%5B%5D=bug\">rastreador de "
-"problemas</a>."
+"Devido a um bug no código-fonte, a maioria dos contactos sincronizados "
+"aparece como \"Contacto Desconhecido\" ou apenas com o número de telefone. "
+"Após receber mensagens desses contactos e reiniciar, o nome deles deve "
+"aparecer. No entanto, os nomes de exibição podem ser perdidos com o tempo se "
+"não trocar mensagens regularmente. Além disso, enviar mensagens para "
+"contactos dos quais ainda não recebeu mensagens pode levar à limitação de "
+"taxa. Certifique-se de receber uma mensagem de um contacto antes de enviar "
+"muitas mensagens. Para obter uma lista completa de bugs, visite o <a "
+"href=\"https://gitlab.com/schmiddi-on-mobile/flare/-/issues/"
+"?label_name%5B%5D=bug\">rastreador de problemas</a>."
 
 #: data/resources/ui/setup_window.blp:530
 msgid "Contact"
@@ -894,9 +893,8 @@ msgid "Something glib-related failed."
 msgstr "Algo relacionado à glib falhou."
 
 #: src/error.rs:141
-#, fuzzy
 msgid "The communication with libsecret failed."
-msgstr "A comunicação com a Libsecret falhou."
+msgstr "A comunicação com o libsecret falhou."
 
 #: src/error.rs:147
 msgid ""
@@ -957,9 +955,10 @@ msgid "The database path at {} is no folder."
 msgstr "O caminho da base de dados em {} não é uma pasta."
 
 #: src/error.rs:209
-#, fuzzy
 msgid "The database path at {path} is cannot be created due to error {error}."
-msgstr "O caminho da base de dados em {} não é uma pasta."
+msgstr ""
+"O caminho da base de dados em {path} não pode ser criado devido ao erro "
+"{error}."
 
 #: src/error.rs:216
 msgid "Please restart the application with logging and report this issue."
@@ -974,45 +973,44 @@ msgstr "Nunca"
 #: src/gui/channel_info_dialog.rs:171
 msgid "{} week"
 msgid_plural "{} weeks"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} semana"
+msgstr[1] "{} semanas"
 
 #: src/gui/channel_info_dialog.rs:181
 msgid "{} day"
 msgid_plural "{} days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} dia"
+msgstr[1] "{} dias"
 
 #: src/gui/channel_info_dialog.rs:191
 msgid "{} hour"
 msgid_plural "{} hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} hora"
+msgstr[1] "{} horas"
 
 #: src/gui/channel_info_dialog.rs:201
 msgid "{} minute"
 msgid_plural "{} minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} minuto"
+msgstr[1] "{} minutos"
 
 #: src/gui/channel_info_dialog.rs:211
 msgid "{} second"
 msgid_plural "{} seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} segundo"
+msgstr[1] "{} segundos"
 
 #: src/gui/channel_item.rs:63
 msgid "Draft"
 msgstr "Rascunho"
 
 #: src/gui/device_info_item.rs:47
-#, fuzzy
 msgid "Linked: {}"
-msgstr "Vinculado:"
+msgstr "Vinculados: {}"
 
 #: src/gui/device_info_item.rs:48
 msgid "Last Seen: {}"
-msgstr ""
+msgstr "Visto por último: {}"
 
 #: src/gui/linked_devices_window.rs:131
 msgid "Unlink Device?"
