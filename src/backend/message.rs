@@ -27,15 +27,17 @@ impl Message {
     pub(super) async fn from_ftypes(
         inner: ftypes::RichMessage,
         manager: &Manager,
-    ) -> Result<Self, ftypes::Error> {
-        let channel = manager
-            .channel_from_id(inner.thread)
-            .await?
-            .expect("Message to have a channel");
-        let contact = manager
-            .contact_from_id(inner.sender())
-            .await?
-            .expect("Message to have a contact");
+    ) -> Result<Option<Self>, ftypes::Error> {
+        let Some(channel) = manager.channel_from_id(inner.thread).await? else {
+            log::warn!("Cannot find a channel referenced by a message:");
+            log::warn!("{:#?}", inner);
+            return Ok(None);
+        };
+        let Some(contact) = manager.contact_from_id(inner.sender()).await? else {
+            log::warn!("Cannot find the sender referenced by a message:");
+            log::warn!("{:#?}", inner);
+            return Ok(None);
+        };
 
         let quote = match &inner.content.inner {
             ftypes::MainMessageContent::Text(text_message) => text_message.quote.as_ref(),
@@ -60,7 +62,7 @@ impl Message {
             .build();
         s.imp().inner.borrow_mut().replace(inner);
         s.init_data().await;
-        Ok(s)
+        Ok(Some(s))
     }
 
     pub(super) fn add_amendment(&self, amendment: &AmendmentMessage) {
