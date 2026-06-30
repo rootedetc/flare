@@ -119,16 +119,33 @@ template $FlMessageItem: $ContextMenuBin {
             "message-bubble",
           ]
 
-          Label header {
-            styles [
-              "heading",
-            ]
-
-            label: bind template.message as <$FlMessage>.sender as <$FlContact>.title;
-            hexpand: true;
+          Box header {
             halign: start;
-            ellipsize: end;
-            margin-end: 15;
+
+            Label {
+              styles [
+                "heading",
+              ]
+
+              label: bind template.message as <$FlMessage>.sender as <$FlContact>.title;
+              hexpand: true;
+              halign: start;
+              ellipsize: end;
+              margin-end: 6;
+            }
+
+            Label {
+              styles [
+                "group-label",
+              ]
+
+              visible: bind template.message as <$FlMessage>.sender as <$FlContact>.has-label;
+              label: bind template.message as <$FlMessage>.sender as <$FlContact>.label;
+              hexpand: true;
+              halign: start;
+              ellipsize: end;
+              margin-end: 6;
+            }
 
             layout {
               row: 0;
@@ -149,14 +166,33 @@ template $FlMessageItem: $ContextMenuBin {
 
             visible: bind $is_some(template.message as <$FlMessage>.quote) as <bool>;
 
-            Label {
-              styles [
-                "heading",
-              ]
-
-              label: bind template.message as <$FlMessage>.quote as <$FlMessage>.sender as <$FlContact>.title;
-              hexpand: true;
+            Box {
               halign: start;
+
+              Label {
+                styles [
+                  "heading",
+                ]
+
+                label: bind template.message as <$FlMessage>.quote as <$FlMessage>.sender as <$FlContact>.title;
+                ellipsize: end;
+                hexpand: true;
+                halign: start;
+                margin-end: 6;
+              }
+
+              Label {
+                styles [
+                  "group-label",
+                ]
+
+                visible: bind template.message as <$FlMessage>.sender as <$FlContact>.has-label;
+                label: bind template.message as <$FlMessage>.quote as <$FlMessage>.sender as <$FlContact>.label;
+                ellipsize: end;
+                hexpand: true;
+                halign: start;
+                margin-end: 6;
+              }
 
               layout {
                 row: 0;
@@ -241,6 +277,7 @@ template $FlMessageItem: $ContextMenuBin {
               valign: end;
               halign: end;
               timestamp: bind $format_time_human(template.message as <$FlMessage>.datetime) as <string>;
+              edited: bind template.message as <$FlMessage>.is-edited;
             }
           }
 
@@ -281,6 +318,7 @@ template $FlMessageItem: $ContextMenuBin {
 
             indicators: $FlMessageIndicators timestamp {
               timestamp: bind $format_time_human(template.message as <$FlMessage>.datetime) as <string>;
+              edited: bind template.message as <$FlMessage>.is-edited;
             };
           }
 

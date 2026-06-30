@@ -116,13 +116,11 @@ impl Message {
     }
 
     fn notify_changed(&self) {
-        self.notify_is_deleted();
+        for prop in self.list_properties() {
+            self.notify(prop.name());
+        }
+        // Message may have been deleted, in which case the last message of the channel may have changed.
         self.channel().notify_last_message();
-        self.notify_textual_description();
-        self.notify_body();
-        self.notify_reactions();
-        self.notify_has_reactions();
-        self.notify_is_unsupported();
     }
 
     // A unique ID of the message, built from the timestamp and sender.
@@ -152,10 +150,7 @@ impl Message {
     }
 
     fn text_message(&self) -> Option<ftypes::TextMessage> {
-        let ftypes::MainMessageContent::Text(message) = self.inner().content.inner else {
-            return None;
-        };
-        Some(message)
+        self.inner().active_text_message().cloned()
     }
 
     pub(super) async fn init_data(&self) {
@@ -367,6 +362,7 @@ mod imp {
         #[property(name = "has-reactions", get = Self::has_reactions, type = bool)]
         #[property(name = "is-unsupported", get = Self::is_unsupported, type = bool)]
         #[property(name = "is-deleted", get = Self::is_deleted, type = bool)]
+        #[property(name = "is-edited", get = Self::is_edited, type = bool)]
         pub(super) inner: RefCell<Option<ftypes::RichMessage>>,
 
         #[property(get, set, construct_only, type = Manager)]
@@ -418,6 +414,10 @@ mod imp {
 
         fn is_deleted(&self) -> bool {
             self.obj().inner().content.deletion.is_some()
+        }
+
+        fn is_edited(&self) -> bool {
+            !self.obj().inner().content.edits.is_empty()
         }
 
         fn textual_description(&self) -> Option<String> {

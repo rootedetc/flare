@@ -31,8 +31,14 @@ mod prelude {
 
 pub use error::{ApplicationError, ConfigurationError};
 
-pub static TOKIO_RUNTIME: Lazy<tokio::runtime::Runtime> =
-    Lazy::new(|| tokio::runtime::Runtime::new().unwrap());
+pub static TOKIO_RUNTIME: Lazy<tokio::runtime::Runtime> = Lazy::new(|| {
+    tokio::runtime::Builder::new_multi_thread()
+        .enable_all()
+        .thread_name("flare-tokio")
+        .thread_stack_size(8 * 1024 * 1024)
+        .build()
+        .unwrap()
+});
 
 fn init_resources() {
     let gbytes = gtk::glib::Bytes::from_static(RESOURCES_BYTES);

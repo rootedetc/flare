@@ -153,6 +153,15 @@ impl MessageItem {
                 move |_, _| s.set_show_timestamp()
             ),
         );
+        // Edited messages always show the timestamp.
+        self.message().connect_notify_local(
+            Some("is-edited"),
+            clone!(
+                #[weak(rename_to = s)]
+                self,
+                move |_, _| s.set_show_timestamp()
+            ),
+        );
         self.set_show_timestamp();
     }
 
@@ -233,7 +242,10 @@ impl MessageItem {
 
     /// Set whether this item should show its timestamp.
     pub fn set_show_timestamp(&self) {
-        let visible = self.message().show_timestamp() || self.property("force-show-timestamp");
+        // Edited messages always show the timestamp.
+        let visible = self.message().show_timestamp()
+            || self.property("force-show-timestamp")
+            || self.message().is_edited();
         self.imp().timestamp.set_visible(visible);
         self.imp().timestamp_img.set_visible(visible);
         if visible {
@@ -339,7 +351,7 @@ pub mod imp {
         #[template_child]
         pub(super) avatar: TemplateChild<adw::Avatar>,
         #[template_child]
-        pub(super) header: TemplateChild<gtk::Label>,
+        pub(super) header: TemplateChild<gtk::Box>,
         #[template_child]
         pub(super) reactions: TemplateChild<gtk::Label>,
         #[template_child]
