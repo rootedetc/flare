@@ -8,6 +8,16 @@ template $FlMessageIndicators {
   halign: end;
   valign: end;
 
+  Label edited {
+    styles [
+      "dim-label",
+      "caption",
+    ]
+
+    visible: bind template.edited;
+    label: _("Edited");
+  }
+
   Label message_info_label {
     styles [
       "dim-label",

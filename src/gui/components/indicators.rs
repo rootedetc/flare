@@ -26,6 +26,8 @@ mod imp {
     pub struct MessageIndicators {
         #[property(get, set)]
         pub(super) timestamp: RefCell<String>,
+        #[property(get, set)]
+        pub(super) edited: Cell<bool>,
         //TODO: Implement sending state
         //#[template_child]
         //pub(super) sending_state_icon: TemplateChild<gtk::Image>,

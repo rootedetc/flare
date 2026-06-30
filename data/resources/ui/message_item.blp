@@ -277,6 +277,7 @@ template $FlMessageItem: $ContextMenuBin {
               valign: end;
               halign: end;
               timestamp: bind $format_time_human(template.message as <$FlMessage>.datetime) as <string>;
+              edited: bind template.message as <$FlMessage>.is-edited;
             }
           }
 
@@ -317,6 +318,7 @@ template $FlMessageItem: $ContextMenuBin {
 
             indicators: $FlMessageIndicators timestamp {
               timestamp: bind $format_time_human(template.message as <$FlMessage>.datetime) as <string>;
+              edited: bind template.message as <$FlMessage>.is-edited;
             };
           }
 
