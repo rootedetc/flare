@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-03 17:08+0200\n"
+"POT-Creation-Date: 2026-06-30 19:05+0200\n"
 "PO-Revision-Date: 2025-11-27 05:00+0000\n"
 "Last-Translator: Coding Otaku <contact@codingotaku.com>\n"
 "Language-Team: Malayalam <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -19,13 +19,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.15-dev\n"
 
-#. translators: One per line: How you want to be credited as a, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
-#: data/resources/ui/about.blp:13 src/gui/window.rs:410
-msgid "translator-credits"
-msgstr "പരിഭാഷകർക്കുള്ള കടപ്പാട്"
-
 #: data/resources/ui/channel_info_dialog.blp:54
-#: data/resources/ui/setup_window.blp:377
+#: data/resources/ui/setup_window.blp:391
 msgid "Phone Number"
 msgstr "ഫോൺ നമ്പർ"
 
@@ -54,22 +49,18 @@ msgstr "ഓഫ്‌ലൈൻ"
 msgid "Search"
 msgstr "തിരയുക"
 
-#: data/resources/ui/channel_list.blp:26 data/resources/ui/window.blp:93
+#: data/resources/ui/channel_list.blp:26 data/resources/ui/window.blp:98
 msgctxt "accessibility"
 msgid "Search"
 msgstr "തിരയുക"
 
 #: data/resources/ui/channel_list.blp:50
 #, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Add Conversation"
 msgid "No Conversations"
 msgstr "സംഭാഷണം ചേർക്കുക"
 
 #: data/resources/ui/channel_list.blp:51
 #, fuzzy
-#| msgctxt "shortcut window"
-#| msgid "Load more messages"
 msgid "Waiting for messages"
 msgstr "കൂടുതൽ സന്ദേശങ്ങൾ ലോഡുചെയ്യുക"
 
@@ -126,22 +117,26 @@ msgctxt "tooltip"
 msgid "Message input"
 msgstr "സന്ദേശം എഴുതുക"
 
-#: data/resources/ui/channel_messages.blp:283
+#: data/resources/ui/channel_messages.blp:286
 msgctxt "accessibility"
 msgid "Send"
 msgstr "അയയ്ക്കുക"
 
-#: data/resources/ui/channel_messages.blp:287
+#: data/resources/ui/channel_messages.blp:290
 msgctxt "tooltip"
 msgid "Send"
 msgstr "അയയ്ക്കുക"
 
-#: data/resources/ui/device_info_item.blp:18
+#: data/resources/ui/components/indicators.blp:18
+msgid "Edited"
+msgstr ""
+
+#: data/resources/ui/device_info_item.blp:21
 msgid "Unlink Device"
 msgstr "ഉപകരണം അൺലിങ്ക് ചെയ്യുക"
 
 #: data/resources/ui/dialog_clear_messages.blp:5
-#: data/resources/ui/window.blp:203
+#: data/resources/ui/window.blp:208
 msgid "Clear messages"
 msgstr "സന്ദേശങ്ങൾ മായ്ക്കുക"
 
@@ -152,9 +147,9 @@ msgid ""
 msgstr "ഇത് പ്രാദേശികമായി സംഭരിച്ച എല്ലാ സന്ദേശങ്ങളും മായ്ക്കും. ഇത് ആപ്ലിക്കേഷനും അടയ്ക്കും."
 
 #: data/resources/ui/dialog_clear_messages.blp:11
-#: data/resources/ui/dialog_unlink.blp:11
+#: data/resources/ui/dialog_unlink.blp:13
 #: data/resources/ui/linked_devices_window.blp:78
-#: src/gui/linked_devices_window.rs:139 src/gui/window.rs:458
+#: src/gui/linked_devices_window.rs:139 src/gui/window.rs:455
 msgid "Cancel"
 msgstr "റദ്ദാക്കുക"
 
@@ -162,12 +157,12 @@ msgstr "റദ്ദാക്കുക"
 msgid "Clear"
 msgstr "മായ്ക്കുക"
 
-#: data/resources/ui/dialog_unlink.blp:5 data/resources/ui/window.blp:192
-#: src/gui/linked_devices_window.rs:138
+#: data/resources/ui/dialog_unlink.blp:5 data/resources/ui/window.blp:197
+#: data/resources/ui/window.blp:242 src/gui/linked_devices_window.rs:138
 msgid "Unlink"
 msgstr "അൺലിങ്ക് ചെയ്യുക"
 
-#: data/resources/ui/dialog_unlink.blp:6
+#: data/resources/ui/dialog_unlink.blp:7
 msgid ""
 "This will unlink this device and remove all locally saved data. This will "
 "also close the application such that it can be relinked when opening it "
@@ -176,11 +171,11 @@ msgstr ""
 "ഇത് ഈ ഉപകരണം അൺലിങ്ക് ചെയ്യുകയും പ്രാദേശികമായി സംരക്ഷിച്ച എല്ലാ ഡാറ്റയും നീക്കം ചെയ്യുകയും "
 "ചെയ്യും. വീണ്ടും തുറക്കുമ്പോൾ വീണ്ടും ലിങ്കുചെയ്യാൻ കഴിയുന്ന തരത്തിൽ ഇത് ആപ്ലിക്കേഷൻ അടയ്ക്കും."
 
-#: data/resources/ui/dialog_unlink.blp:12
+#: data/resources/ui/dialog_unlink.blp:14
 msgid "Unlink and delete all messages"
 msgstr "അൺലിങ്കുന്നതിനുശേഷം എല്ലാ സന്ദേശങ്ങളും ഇല്ലാതാക്കുക"
 
-#: data/resources/ui/dialog_unlink.blp:13
+#: data/resources/ui/dialog_unlink.blp:15
 msgid "Unlink but keep messages"
 msgstr "സന്ദേശങ്ങൾ മായ്ക്കാതെ അൺലിങ്ക് ചെയ്യുക"
 
@@ -192,8 +187,8 @@ msgstr "പിശക്"
 msgid "Please consider reporting this error."
 msgstr "ഈ പിശക് റിപ്പോർട്ടുചെയ്യുന്നത് പരിഗണിക്കുക."
 
-#: data/resources/ui/error_dialog.blp:43 data/resources/ui/setup_window.blp:488
-#: data/resources/ui/submit_captcha_dialog.blp:28
+#: data/resources/ui/error_dialog.blp:43 data/resources/ui/setup_window.blp:504
+#: data/resources/ui/submit_captcha_dialog.blp:30
 msgid "Close"
 msgstr "അടയ്ക്കുക"
 
@@ -202,7 +197,7 @@ msgid "Report"
 msgstr "റിപ്പോർട്ടുചെയ്യുക"
 
 #: data/resources/ui/linked_devices_window.blp:13
-#: data/resources/ui/window.blp:197
+#: data/resources/ui/window.blp:202
 msgid "Linked Devices"
 msgstr "ലിങ്കുചെയ്ത ഉപകരണങ്ങൾ"
 
@@ -246,21 +241,30 @@ msgstr "ഇതായി സംരക്ഷിക്കുക …"
 msgid "Open with…"
 msgstr "ഇതുപയോഗിച്ച് തുറക്കുക…"
 
-#: data/resources/ui/message_item.blp:84
+#: data/resources/ui/message_item.blp:82
 msgid "This message is currently being sent"
 msgstr ""
 
-#: data/resources/ui/message_item.blp:95
+#: data/resources/ui/message_item.blp:93
 #, fuzzy
-#| msgid "Sending a message failed."
 msgid "Sending this message failed"
 msgstr "ഒരു സന്ദേശം അയയ്ക്കുന്നത് പരാജയപ്പെട്ടു."
+
+#: data/resources/ui/message_item.blp:295
+msgid "Sent a message type that is currently not supported by Flare"
+msgstr ""
+
+#: data/resources/ui/message_item.blp:310
+#, fuzzy
+msgid "Message was deleted"
+msgstr "സന്ദേശങ്ങൾ സെലക്ട് ചെയ്യാം"
 
 #: data/resources/ui/new_channel_dialog.blp:13
 msgid "New Chat"
 msgstr "പുതിയ ചാറ്റ്"
 
-#: data/resources/ui/new_channel_dialog.blp:19 data/resources/ui/window.blp:81
+#: data/resources/ui/new_channel_dialog.blp:19 data/resources/ui/window.blp:32
+#: data/resources/ui/window.blp:86
 msgctxt "accessibility"
 msgid "Menu"
 msgstr "മെനു"
@@ -337,7 +341,7 @@ msgstr "അപ്ലിക്കേഷൻ അടഞ്ഞിരിക്കു�
 msgid "Mobile Compatibility"
 msgstr "മൊബൈലുമായുള്ള അനുയോജ്യത"
 
-#: data/resources/ui/preferences_window.blp:53
+#: data/resources/ui/preferences_window.blp:54
 msgid ""
 "These options may want to be changed for a better experience on touch- and "
 "mobile devices. The default values of those preferences are chosen to be "
@@ -346,19 +350,19 @@ msgstr ""
 "ടച്ച്, മൊബൈൽ ഉപകരണങ്ങളിൽ മികച്ച അനുഭവത്തിനായി ഈ ഓപ്ഷനുകൾ മാറ്റാം. ഡിഫോൾട്ട് ഓപ്ഷനുകൾ "
 "ഡെസ്ക്ടോപ്പ് ഉപകരണങ്ങളിൽ ഉപയോഗപ്രദമാകാൻ വേണ്ടി തിരഞ്ഞെടുത്തതാണ്."
 
-#: data/resources/ui/preferences_window.blp:56
+#: data/resources/ui/preferences_window.blp:58
 msgid "Selectable Message Text"
 msgstr "തിരഞ്ഞെടുക്കാവുന്ന സന്ദേശം"
 
-#: data/resources/ui/preferences_window.blp:57
+#: data/resources/ui/preferences_window.blp:59
 msgid "Selectable text can interfere with swipe-gestures on touch-screens"
 msgstr "തിരഞ്ഞെടുക്കാവുന്ന സന്ദേശം ടച്ച് സ്ക്രീനുകളിലെ സ്വൈപ്പ്-ആംഗ്യങ്ങളെ തടസ്സപ്പെടുത്തിയേക്കാം"
 
-#: data/resources/ui/preferences_window.blp:61
+#: data/resources/ui/preferences_window.blp:63
 msgid "Press “Enter” to Send Message"
 msgstr "സന്ദേശം അയയ്ക്കാൻ “എന്റർ” അമർത്തുക"
 
-#: data/resources/ui/preferences_window.blp:62
+#: data/resources/ui/preferences_window.blp:65
 msgid ""
 "It may not be possible to send messages with newlines on touch keyboards not "
 "allowing “Control + Enter”"
@@ -381,7 +385,7 @@ msgstr "ഫ്ലേർ സജ്ജമാക്കുക"
 msgid "Flare"
 msgstr "ഫ്ലേർ"
 
-#: data/resources/ui/setup_window.blp:53
+#: data/resources/ui/setup_window.blp:54
 msgid ""
 "Flare is an unofficial Signal client. Note that Flare is not stable and "
 "there are bugs to be expected. If you are experiencing any bugs, consult the "
@@ -403,30 +407,30 @@ msgstr ""
 "href=\"https://gitlab.com/schmiddi-on-mobile/flare/-/blob/master/"
 "README.md#security\">README</a> കാണുക."
 
-#: data/resources/ui/setup_window.blp:63 data/resources/ui/setup_window.blp:70
+#: data/resources/ui/setup_window.blp:65 data/resources/ui/setup_window.blp:72
 msgid "Setup Primary Device or Link Device?"
 msgstr "സജ്ജീകരിക്കേണ്ടത് പ്രാഥമിക ഉപകരണമോ അതോ ലിങ്ക് ഉപകരണമോ?"
 
-#: data/resources/ui/setup_window.blp:85 data/resources/ui/setup_window.blp:324
-#: data/resources/ui/setup_window.blp:331
+#: data/resources/ui/setup_window.blp:87 data/resources/ui/setup_window.blp:336
+#: data/resources/ui/setup_window.blp:343
 msgid "Primary Device"
 msgstr "പ്രാഥമിക ഉപകരണം"
 
-#: data/resources/ui/setup_window.blp:97 data/resources/ui/setup_window.blp:158
-#: data/resources/ui/setup_window.blp:165
-#: data/resources/ui/setup_window.blp:182
+#: data/resources/ui/setup_window.blp:99 data/resources/ui/setup_window.blp:166
+#: data/resources/ui/setup_window.blp:173
+#: data/resources/ui/setup_window.blp:190
 msgid "Link Device"
 msgstr "ലിങ്ക് ഉപകരണം"
 
-#: data/resources/ui/setup_window.blp:112
+#: data/resources/ui/setup_window.blp:114
 msgid "You can use Flare either as a primary or secondary device."
 msgstr "നിങ്ങള്ക്ക് ഫ്ലേർ ഒരു പ്രാഥമിക ഉപകരണമായും അല്ലെങ്കിൽ ലിങ്ക് ഉപകരണമായും ഉപയോഗിക്കാം."
 
-#: data/resources/ui/setup_window.blp:122
+#: data/resources/ui/setup_window.blp:124
 msgid "Linked Device (Recommended)"
 msgstr "ലിങ്ക് ഉപകരണം (ശുപാർശ ചെയ്യുന്നത്)"
 
-#: data/resources/ui/setup_window.blp:127
+#: data/resources/ui/setup_window.blp:130
 msgid ""
 "Flare can be an application linked to your primary device, similar to the "
 "official Signal Desktop. This mode has been more extensively tested and "
@@ -435,21 +439,13 @@ msgstr ""
 "ഔദ്യോഗിക സിഗ്നൽ ഡെസ്ക്ടോപ്പിന് സമാനമായി നിങ്ങളുടെ പ്രാഥമിക ഉപകരണവുമായി ലിങ്കുചെയ്യാൻപറ്റിയ "
 "ഒരു ആപ്ലിക്കേഷനാണ് ഫ്ലേർ. ഈ മോഡ് വളരെ വിപുലമായി പരീക്ഷിച്ചതും അത്യാവശ്യം പ്രവർത്തിക്കുന്നതുമാണ്."
 
-#: data/resources/ui/setup_window.blp:137
+#: data/resources/ui/setup_window.blp:141
 #, fuzzy
-#| msgid "Primary Device (Disabled)"
 msgid "Primary Device (Currently Broken)"
 msgstr "പ്രാഥമിക ഉപകരണം (പ്രവർത്തനരഹിതം)"
 
-#: data/resources/ui/setup_window.blp:142
+#: data/resources/ui/setup_window.blp:147
 #, fuzzy
-#| msgid ""
-#| "Flare can act as a primary device, similar to the official Signal "
-#| "applications on Android or IOS. This mode is currently not supported by "
-#| "Flare, even though initial tests seem to indicate that it works. If you "
-#| "are willing to test it, you may enable the button below (and if you don't "
-#| "know how to do that, you should not think about testing primary-device "
-#| "support)."
 msgid ""
 "Flare can act as a primary device, similar to the official Signal "
 "applications on Android or IOS. This mode is currently experimental in "
@@ -465,15 +461,14 @@ msgstr ""
 "നിങ്ങൾക്ക് അറിയില്ലെങ്കിൽ, പ്രാഥമിക ഉപകരണ പിന്തുണ പരീക്ഷിക്കുന്നതിനെക്കുറിച്ച് നിങ്ങൾ "
 "ചിന്തിക്കരുത്)."
 
-#: data/resources/ui/setup_window.blp:148
+#: data/resources/ui/setup_window.blp:155
 msgid ""
-"Setting up Flare as a primary device is currently broken. Please downgrade "
-"Flare to version 0.18.1 temporarily to register, and afterwards update to "
-"the latest version to use Flare. See <a href=\"https://github.com/"
-"whisperfish/presage/issues/371\">this issue</a> for more information."
+"Setting up Flare as a primary device is currently broken. See <a "
+"href=\"https://github.com/whisperfish/presage/issues/371\">this issue</a> "
+"for more information."
 msgstr ""
 
-#: data/resources/ui/setup_window.blp:199
+#: data/resources/ui/setup_window.blp:208
 msgid ""
 "For linking as a secondary device, Flare will need a device name that will "
 "be shown in the official application."
@@ -481,21 +476,21 @@ msgstr ""
 "ഒരു ദ്വിതീയ ഉപകരണമായി ലിങ്കുചെയ്യുന്നതിന്, ഔദ്യോഗിക ആപ്ലിക്കേഷനിൽ കാണിക്കാനായി ഒരു "
 "ഉപകരണത്തിന്റെ പേര് ഫ്ലേറിന് ആവശ്യമാണ്."
 
-#: data/resources/ui/setup_window.blp:210
+#: data/resources/ui/setup_window.blp:220
 msgid "Device Name"
 msgstr "ഉപകരണത്തിന്റെ പേര്"
 
-#: data/resources/ui/setup_window.blp:214
-#: data/resources/ui/setup_window.blp:385
+#: data/resources/ui/setup_window.blp:224
+#: data/resources/ui/setup_window.blp:399
 msgid "Developer Options"
 msgstr "ഡെവലപ്പർ ഓപ്ഷനുകൾ"
 
-#: data/resources/ui/setup_window.blp:217
-#: data/resources/ui/setup_window.blp:388
+#: data/resources/ui/setup_window.blp:227
+#: data/resources/ui/setup_window.blp:402
 msgid "Signal Servers"
 msgstr "സിഗ്നൽ സെർവറുകൾ"
 
-#: data/resources/ui/setup_window.blp:223
+#: data/resources/ui/setup_window.blp:234
 msgid ""
 "The next page will show a QR code which has to be scanned from the primary "
 "device. Note that you only have a timeframe of about one minute to scan the "
@@ -506,35 +501,35 @@ msgstr ""
 "ചെയ്യുന്നതിന് നിങ്ങൾക്ക് ഏകദേശം ഒരു മിനിറ്റ് സമയപരിധി മാത്രമേ ഉള്ളൂവെന്ന് ശ്രദ്ധിക്കുക, അതിനാൽ "
 "ക്യുആർ കോഡ് സ്കാൻ ചെയ്യുന്നതിന് നിങ്ങളുടെ ഔദ്യോഗിക അപേക്ഷ ഇപ്പോൾത്തന്നെ തയ്യാറാക്കുക."
 
-#: data/resources/ui/setup_window.blp:232
 #: data/resources/ui/setup_window.blp:244
-#: data/resources/ui/setup_window.blp:298
+#: data/resources/ui/setup_window.blp:256
+#: data/resources/ui/setup_window.blp:310
 msgid "Link device"
 msgstr "ലിങ്ക് ഉപകരണം"
 
-#: data/resources/ui/setup_window.blp:249
+#: data/resources/ui/setup_window.blp:261
 msgid "Scan Code"
 msgstr "കോഡ് സ്കാൻ ചെയ്യുക"
 
-#: data/resources/ui/setup_window.blp:250
+#: data/resources/ui/setup_window.blp:262
 msgid "Scan this code with another Signal app logged into your account."
 msgstr ""
 "നിങ്ങളുടെ അക്കൗണ്ടിലേക്ക് ലോഗിൻ ചെയ്ത മറ്റൊരു സിഗ്നൽ അപ്ലിക്കേഷൻ ഉപയോഗിച്ച് ഈ കോഡ് സ്കാൻ "
 "ചെയ്യുക."
 
-#: data/resources/ui/setup_window.blp:277
+#: data/resources/ui/setup_window.blp:289
 msgid "Link without scanning"
 msgstr "സ്കാൻ ചെയ്യാതെ ലിങ്ക് ചെയ്യുക"
 
-#: data/resources/ui/setup_window.blp:287
+#: data/resources/ui/setup_window.blp:299
 msgid "Manual linking"
 msgstr "സ്വയേമേവ ലിങ്ക് ചെയ്യുക"
 
-#: data/resources/ui/setup_window.blp:303
+#: data/resources/ui/setup_window.blp:315
 msgid "Manual Linking"
 msgstr "സ്വമേധയാ ലിങ്ക് ചെയ്യുക"
 
-#: data/resources/ui/setup_window.blp:304
+#: data/resources/ui/setup_window.blp:316
 msgid ""
 "If your device can't scan the QR code, you can manually enter the link "
 "provided here"
@@ -542,15 +537,15 @@ msgstr ""
 "നിങ്ങളുടെ ഉപകരണത്തിന് QR കോഡ് സ്കാൻ ചെയ്യാൻ കഴിയുന്നില്ലെങ്കിൽ, ഇവിടെ നൽകിയിരിക്കുന്ന ലിങ്ക് "
 "നിങ്ങൾക്ക് സ്വമേധയാ നൽകാം"
 
-#: data/resources/ui/setup_window.blp:315
+#: data/resources/ui/setup_window.blp:327
 msgid "Copy to clipboard"
 msgstr "ക്ലിപ്പ് ബോർഡിലേക്ക് പകർത്തുക"
 
-#: data/resources/ui/setup_window.blp:348
+#: data/resources/ui/setup_window.blp:360
 msgid "Continue"
 msgstr "തുടരുക"
 
-#: data/resources/ui/setup_window.blp:365
+#: data/resources/ui/setup_window.blp:378
 msgid ""
 "For registering as a primary device, Flare will need your phone number and a "
 "completion of the captcha. Please give the phone number in international "
@@ -567,12 +562,12 @@ msgstr ""
 "ലിങ്ക് പകർത്തി താഴെയുള്ള ഫീൽഡിൽ ഒട്ടിക്കുക. ഈ ക്യാപ്‌ചയ്‌ക്ക് ഏകദേശം ഒരു മിനിറ്റ് മാത്രമേ "
 "സാധുതയുള്ളൂ എന്ന കാര്യം ശ്രദ്ധിക്കുക, അതിനാൽ വേഗത്തിൽ തുടരുക."
 
-#: data/resources/ui/setup_window.blp:381
-#: data/resources/ui/submit_captcha_dialog.blp:20
+#: data/resources/ui/setup_window.blp:395
+#: data/resources/ui/submit_captcha_dialog.blp:22
 msgid "Captcha"
 msgstr "ക്യാപ്ച്ച"
 
-#: data/resources/ui/setup_window.blp:394
+#: data/resources/ui/setup_window.blp:409
 msgid ""
 "After submitting this information, you will get a SMS from Signal with a "
 "verification code. Insert this verification code on the next page."
@@ -580,28 +575,24 @@ msgstr ""
 "ഈ വിവരങ്ങൾ സമർപ്പിച്ച ശേഷം, നിങ്ങൾക്ക് ഒരു സ്ഥിരീകരണ കോഡുള്ള ഒരു എസ്എംഎസ് സിഗ്നലിൽ നിന്ന് "
 "ലഭിക്കും. അടുത്ത പേജിൽ ഈ സ്ഥിരീകരണ കോഡ് ചേർക്കുക."
 
-#: data/resources/ui/setup_window.blp:404
-#: data/resources/ui/setup_window.blp:412
-#: data/resources/ui/setup_window.blp:429
-#: data/resources/ui/setup_window.blp:455
+#: data/resources/ui/setup_window.blp:420
+#: data/resources/ui/setup_window.blp:428
+#: data/resources/ui/setup_window.blp:445
+#: data/resources/ui/setup_window.blp:471
 msgid "Confirm"
 msgstr "സ്ഥിരീകരിക്കുക"
 
-#: data/resources/ui/setup_window.blp:445
+#: data/resources/ui/setup_window.blp:461
 msgid "Insert the verification code you received from Signal here."
 msgstr "സിഗ്നലിൽ നിന്ന് നിങ്ങൾക്ക് ലഭിച്ച സ്ഥിരീകരണ കോഡ് ഇവിടെ ചേർക്കുക."
 
-#: data/resources/ui/setup_window.blp:463
-#: data/resources/ui/setup_window.blp:471
+#: data/resources/ui/setup_window.blp:479
+#: data/resources/ui/setup_window.blp:487
 msgid "Finished"
 msgstr "പൂർത്തിയായി"
 
-#: data/resources/ui/setup_window.blp:504
+#: data/resources/ui/setup_window.blp:521
 #, fuzzy
-#| msgid ""
-#| "Flare is almost ready, it is waiting for contacts to finish syncing. This "
-#| "may take a few seconds, you can start to use Flare once the contacts are "
-#| "synced. A few final notes before you start using Flare:"
 msgid ""
 "Flare is almost ready, it will now attempt to sync your contacts. A few "
 "final notes before you start using Flare:"
@@ -610,11 +601,11 @@ msgstr ""
 "കുറച്ച് സമയം എടുത്തേക്കാം, കോൺടാക്റ്റുകൾ സമന്വയിപ്പിച്ചതിനു ശേക്ഷം നിങ്ങൾക്ക് ഫ്ലെയർ "
 "ഉപയോഗിക്കാം. നിങ്ങൾ ഫ്ലെയർ ഉപയോഗിക്കുന്നതിനുമുമ്പ് മുമ്പ് അറിയേണ്ട കാര്യങ്ങൾ:"
 
-#: data/resources/ui/setup_window.blp:514
+#: data/resources/ui/setup_window.blp:532
 msgid "Known Bugs"
 msgstr "അറിയാവുന്ന ബഗുകൾ"
 
-#: data/resources/ui/setup_window.blp:519
+#: data/resources/ui/setup_window.blp:538
 msgid ""
 "Due to an upstream bug, most synced contacts display as \"Unknown Contact\" "
 "or only with the phone number. After receiving messages from those contacts "
@@ -635,11 +626,11 @@ msgstr ""
 "href=\"https://gitlab.com/schmiddi-on-mobile/flare/-/issues/?"
 "label_name%5B%5D=bug\">ഇഷ്യൂ ട്രാക്കർ</a> സന്ദർശിക്കുക."
 
-#: data/resources/ui/setup_window.blp:530
+#: data/resources/ui/setup_window.blp:550
 msgid "Contact"
 msgstr "ബന്ധം"
 
-#: data/resources/ui/setup_window.blp:535
+#: data/resources/ui/setup_window.blp:556
 msgid ""
 "Want to leave some feedback about Flare, or just talk a little bit? Our <a "
 "href=\"https://matrix.to/#/#flare-signal:matrix.org\">Matrix room</a> is "
@@ -710,12 +701,11 @@ msgid "Load more messages"
 msgstr "കൂടുതൽ സന്ദേശങ്ങൾ ലോഡുചെയ്യുക"
 
 #: data/resources/ui/submit_captcha_dialog.blp:5
-#: data/resources/ui/window.blp:208
+#: data/resources/ui/window.blp:213
 msgid "Submit Captcha"
 msgstr "കാപ്ച സമർപ്പിക്കുക"
 
-#. Translators: Do not translate tags around "on this website".
-#: data/resources/ui/submit_captcha_dialog.blp:7
+#: data/resources/ui/submit_captcha_dialog.blp:8
 msgid ""
 "Submit a Captcha challenge. The token can be obtained from the error message "
 "that was displayed from Flare. The captcha must be filled out <a "
@@ -728,11 +718,11 @@ msgstr ""
 "generate.html\">ഈ വെബ്സൈറ്റിൽ</a> സമർപ്പിക്കുക, സിഗ്നൽ ഓപ്പൺ ചെയ്യേണ്ട ലിങ്കും അവിടെ "
 "സമർപ്പിക്കേണ്ടി വരും. ഒരു മിനിറ്റിന് മാത്രമേ കാപ്ച സാധുതയുള്ളൂ എന്നത് ശ്രദ്ധിക്കുക."
 
-#: data/resources/ui/submit_captcha_dialog.blp:16
+#: data/resources/ui/submit_captcha_dialog.blp:18
 msgid "Token"
 msgstr "ടോക്കൺ"
 
-#: data/resources/ui/submit_captcha_dialog.blp:29
+#: data/resources/ui/submit_captcha_dialog.blp:31
 msgid "Submit"
 msgstr "സമർപ്പിക്കുക"
 
@@ -750,244 +740,147 @@ msgctxt "tooltip"
 msgid "Insert emoji"
 msgstr "ഇമോജി ഉൾപ്പെടുത്തുക"
 
-#: data/resources/ui/window.blp:42
+#: data/resources/ui/window.blp:47
 #, fuzzy
-#| msgid "Voice Messages"
 msgid "Loading Messages"
 msgstr "ശബ്ദ സന്ദേശങ്ങൾ"
 
-#: data/resources/ui/window.blp:57
+#: data/resources/ui/window.blp:62
 msgid "Channel list"
 msgstr "ചാനൽ പട്ടിക"
 
-#: data/resources/ui/window.blp:70
+#: data/resources/ui/window.blp:75
 msgctxt "accessibility"
 msgid "Add Conversation"
 msgstr "സംഭാഷണം ചേർക്കുക"
 
-#: data/resources/ui/window.blp:111
+#: data/resources/ui/window.blp:116
 msgid "Chat"
 msgstr "സല്ലാപം"
 
-#: data/resources/ui/window.blp:187
+#: data/resources/ui/window.blp:192
 msgid "Settings"
 msgstr "ക്രമീകരണങ്ങൾ"
 
-#: data/resources/ui/window.blp:213
+#: data/resources/ui/window.blp:218
 msgid "Synchronize Contacts"
 msgstr "കോൺടാക്റ്റുകൾ സമന്വയിപ്പിക്കുക"
 
-#: data/resources/ui/window.blp:218
+#: data/resources/ui/window.blp:223
 msgid "Keybindings"
 msgstr "കീ കൈലിംഗുകൾ"
 
-#: data/resources/ui/window.blp:223
+#: data/resources/ui/window.blp:228 data/resources/ui/window.blp:247
 msgid "About"
 msgstr "ഫ്ലെയറിനെ കുറിച്ച്"
 
-#: data/resources/ui/window.blp:228
+#: data/resources/ui/window.blp:233 data/resources/ui/window.blp:252
 msgid "Quit"
 msgstr "ഉപേക്ഷിക്കുക"
 
-#: src/backend/channel.rs:589 src/backend/channel.rs:773
-msgid "Note to self"
-msgstr "സ്വന്തം കുറിപ്പുകൾ"
-
-#: src/backend/channel.rs:828
+#: src/backend/channel.rs:399
 msgid "is typing"
 msgstr "ടൈപ്പ് ചെയ്യുന്നു"
 
-#: src/backend/channel.rs:838
+#: src/backend/channel.rs:409
 #, fuzzy
-#| msgid "is typing"
 msgid "{} is typing"
 msgid_plural "{} are typing"
 msgstr[0] "ടൈപ്പ് ചെയ്യുന്നു"
 msgstr[1] "ടൈപ്പ് ചെയ്യുന്നു"
 
-#: src/backend/contact.rs:213 src/backend/contact.rs:291
-msgid "Unknown contact"
-msgstr "അജ്ഞാത കോൺടാക്റ്റ്"
-
-#: src/backend/manager.rs:466
-msgid "You"
-msgstr "നിങ്ങൾ"
-
-#: src/backend/message/call_message.rs:95
-msgid "Incoming call"
-msgstr "ഇങ്ങോട്ട് കോൾ വരുന്നു"
-
-#: src/backend/message/call_message.rs:96
-msgid "Outgoing call"
-msgstr "പുറത്തേയ്ക്ക് കോൾ പോകുന്നു"
-
-#: src/backend/message/call_message.rs:97
-msgid "Call started"
-msgstr "കോൾ ആരംഭിച്ചു"
-
-#: src/backend/message/call_message.rs:98
-msgid "Call ended"
-msgstr "കോൾ അവസാനിപ്പിച്ചു"
-
-#: src/backend/message/call_message.rs:99
-msgid "Call declined"
-msgstr "കോൾ നിരസിച്ചു"
-
-#: src/backend/message/call_message.rs:100
-msgid "Unanswered call"
-msgstr "മറുപടി ലഭിക്കാത്ത കോൾ"
-
-#: src/backend/message/reaction_message.rs:79
-msgid "{sender} reacted {emoji} to a message."
-msgstr "{sender} ഒരു സന്ദേശത്തിലേക്ക് {emoji} പ്രതികരിച്ചു."
-
-#: src/backend/message/reaction_message.rs:87
-msgid "Reacted {emoji} to a message."
+#: src/backend/message.rs:97
+#, fuzzy
+msgid "Reacted {} to a message"
 msgstr "ഒരു സന്ദേശത്തിലേക്ക് {emoji} പ്രതികരിച്ചു."
 
-#: src/backend/message/text_message.rs:428
+#: src/backend/message.rs:433
 msgid "Sent an image"
 msgid_plural "Sent {} images"
 msgstr[0] "ഒരു ചിത്രം അയച്ചു"
 msgstr[1] "{} ചിത്രങ്ങൾ അയച്ചു"
 
-#: src/backend/message/text_message.rs:430
+#: src/backend/message.rs:435
 msgid "Sent an video"
 msgid_plural "Sent {} videos"
 msgstr[0] "ഒരു വീഡിയോ അയച്ചു"
 msgstr[1] "{} വീഡിയോകൾ അയച്ചു"
 
-#: src/backend/message/text_message.rs:433
+#: src/backend/message.rs:438
 msgid "Sent a voice message"
 msgid_plural "Sent {} voice messages"
 msgstr[0] "ഒരു വോയ്സ് സന്ദേശം അയച്ചു"
 msgstr[1] "{} വോയ്സ് സന്ദേശങ്ങൾ അയച്ചു"
 
-#: src/backend/message/text_message.rs:438
+#: src/backend/message.rs:443
 msgid "Sent a file"
 msgid_plural "Sent {} files"
 msgstr[0] "ഒരു ഫയൽ അയച്ചു"
 msgstr[1] "{} ഫയലുകൾ അയച്ചു"
 
-#: src/error.rs:131
+#: src/error.rs:70
 msgid "I/O Error."
 msgstr "I / o പിശക്."
 
-#: src/error.rs:135
-msgid "There does not seem to be a connection to the internet available."
-msgstr "ഇന്റർനെറ്റിലേക്കുള്ള കണക്ഷൻ ലഭ്യമാണെന്ന് തോന്നുന്നില്ല."
-
-#: src/error.rs:138
+#: src/error.rs:72
 msgid "Something glib-related failed."
 msgstr "glib-ഉമായി ബന്ധപ്പെട്ട എന്തോ പരാജയപ്പെട്ടു."
 
-#: src/error.rs:141
+#: src/error.rs:75
 msgid "The communication with libsecret failed."
 msgstr "Libfesecret-ഉമായുള്ള ആശയവിനിമയം പരാജയപ്പെട്ടു."
 
-#: src/error.rs:147
-msgid ""
-"The backend database failed. Please restart the application or delete the "
-"database and relink the application."
-msgstr ""
-"ബാക്കെൻഡ് ഡാറ്റാബേസ് പരാജയപ്പെട്ടു. ദയവായി അപ്ലിക്കേഷൻ പുനരാരംഭിക്കുക അല്ലെങ്കിൽ ഡാറ്റാബേസ് "
-"ഇല്ലാതാക്കി അപ്ലിക്കേഷൻ വീണ്ടും ലിങ്ക് ചെയ്യുക."
-
-#: src/error.rs:154
-msgid ""
-"You do not seem to be authorized with Signal. Please delete the database and "
-"relink the application."
-msgstr ""
-"സിഗ്നൽ ഉപയോഗിക്കാൻ നിങ്ങൾക്ക് അംഗീകാരമുണ്ടെന്നു തോന്നുന്നില്ല. ഡാറ്റാബേസ് ഇല്ലാതാക്കി "
-"അപ്ലിക്കേഷൻ വീണ്ടും ലിങ്ക് ചെയ്യുക."
-
-#: src/error.rs:158
-msgid "Sending a message failed."
-msgstr "ഒരു സന്ദേശം അയയ്ക്കുന്നത് പരാജയപ്പെട്ടു."
-
-#: src/error.rs:161
-msgid "Receiving a message failed."
-msgstr "ഒരു സന്ദേശം ലഭിക്കുന്നത് പരാജയപ്പെട്ടു."
-
-#: src/error.rs:164
-#, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Add an attachment"
-msgid "Failed to upload an attachment"
-msgstr "ഒരു അറ്റാച്ചുമെന്റ് ചേർക്കുക"
-
-#: src/error.rs:170
-msgid ""
-"Something unexpected happened with the signal backend. Please retry later."
-msgstr ""
-"സിഗ്നൽ ബാക്കെൻ അപ്രതീക്ഷിതമായി എന്തോ സംഭവിച്ചു. ദയവായി അല്പസമയത്തിനു ശേക്ഷം വീണ്ടും "
-"ശ്രമിക്കുക."
-
-#: src/error.rs:176
+#: src/error.rs:80
 msgid "The application seems to be misconfigured."
 msgstr "അപ്ലിക്കേഷന്റെ ക്രമീകരണങ്ങൾ തെറ്റാണെന്ന് തോന്നുന്നു."
 
-#: src/error.rs:179
-msgid "A part of the application crashed."
-msgstr "ആപ്ലിക്കേഷന്റെ ഒരു ഭാഗം തകർന്നു."
+#: src/error.rs:83
+msgid "Backend error"
+msgstr ""
 
-#: src/error.rs:189
-msgid "Please check your internet connection."
-msgstr "നിങ്ങളുടെ ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക."
-
-#: src/error.rs:194
-msgid "Please delete the database and relink the device."
-msgstr "ഡാറ്റാബേസ് ഇല്ലാതാക്കി ഉപകരണം വീണ്ടും ലിങ്ക് ചെയ്യുക."
-
-#: src/error.rs:204
+#: src/error.rs:97
 msgid "The database path at {} is no folder."
 msgstr "{} എന്ന ഡാറ്റാബേസ് പാത ഒരു ഫോൾഡറല്ല."
 
-#: src/error.rs:209
+#: src/error.rs:102
 msgid "The database path at {path} is cannot be created due to error {error}."
 msgstr "{error} എന്ന പിയ്ഷക് കരണം {path} എന്ന ഡാറ്റാബേസ് പാത ഉണ്ടാക്കാൻ പറ്റുന്നില്ല."
 
-#: src/error.rs:216
-msgid "Please restart the application with logging and report this issue."
-msgstr ""
-"ദയവായി ലോഗിംഗ് പ്രവർത്തനക്ഷമമാക്കി അപ്ലിക്കേഷൻ പുനരാരംഭിച്ചതിനു ശേക്ഷം ഈ പ്രശ്നം "
-"റിപ്പോർട്ടുചെയ്യുക."
-
-#: src/gui/channel_info_dialog.rs:166
+#: src/gui/channel_info_dialog.rs:167
 msgid "Never"
 msgstr "ഒരിക്കലും"
 
-#: src/gui/channel_info_dialog.rs:171
+#: src/gui/channel_info_dialog.rs:172
 msgid "{} week"
 msgid_plural "{} weeks"
 msgstr[0] "{} ആഴ്ച"
 msgstr[1] "{} ആഴ്ചകൾ"
 
-#: src/gui/channel_info_dialog.rs:181
+#: src/gui/channel_info_dialog.rs:182
 msgid "{} day"
 msgid_plural "{} days"
 msgstr[0] "{} ദിവസം"
 msgstr[1] "{} ദിവസങ്ങൾ"
 
-#: src/gui/channel_info_dialog.rs:191
+#: src/gui/channel_info_dialog.rs:192
 msgid "{} hour"
 msgid_plural "{} hours"
 msgstr[0] "{} മണിക്കൂർ"
 msgstr[1] "{} മണിക്കൂറുകൾ"
 
-#: src/gui/channel_info_dialog.rs:201
+#: src/gui/channel_info_dialog.rs:202
 msgid "{} minute"
 msgid_plural "{} minutes"
 msgstr[0] "{} നിമിഷം"
 msgstr[1] "{} നിമിഷങ്ങൾ"
 
-#: src/gui/channel_info_dialog.rs:211
+#: src/gui/channel_info_dialog.rs:212
 msgid "{} second"
 msgid_plural "{} seconds"
 msgstr[0] "{} സെക്കൻഡ്"
 msgstr[1] "{} സെക്കൻഡുകൾ"
 
-#: src/gui/channel_item.rs:63
+#: src/gui/channel_item.rs:62
 msgid "Draft"
 msgstr "ഡ്രാഫ്റ്റ്"
 
@@ -1029,7 +922,7 @@ msgctxt "Signal Server"
 msgid "Staging"
 msgstr "സ്റ്റേജിംഗ്"
 
-#: src/gui/setup_window.rs:132
+#: src/gui/setup_window.rs:135
 msgid "Copied to clipboard"
 msgstr "ക്ലിപ്ബോർഡിലേക്ക് പകർത്തി"
 
@@ -1070,21 +963,25 @@ msgstr "%a., %e. %b"
 msgid "Attachment"
 msgstr "അറ്റാച്ച്മെൻ്റ്"
 
-#: src/gui/window.rs:451 src/gui/window.rs:460
+#. translators: One per line: How you want to be credited as a, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
+#: src/gui/window.rs:407
+msgid "translator-credits"
+msgstr "പരിഭാഷകർക്കുള്ള കടപ്പാട്"
+
+#: src/gui/window.rs:448 src/gui/window.rs:457
 msgid "Remove Messages"
 msgstr "സന്ദേശങ്ങൾ നീക്കം ചെയ്യുക"
 
-#: src/gui/window.rs:453
+#: src/gui/window.rs:450
 msgid "This will remove all locally stored messages from this channel"
 msgstr "ഇത് ഈ ചാനലിന് പുറത്ത് സംഭരിച്ചിരിക്കുന്ന എല്ലാ സന്ദേശങ്ങളും നീക്കം ചെയ്യും"
 
-#: src/gui/window.rs:786
+#: src/gui/window.rs:783
 msgid "Loading messages from: {date}"
 msgstr ""
 
-#: src/gui/window.rs:791
+#: src/gui/window.rs:788
 #, fuzzy
-#| msgid "Unlink but keep messages"
 msgid "Preparing to receive messages"
 msgstr "സന്ദേശങ്ങൾ മായ്ക്കാതെ അൺലിങ്ക് ചെയ്യുക"
 
@@ -1099,7 +996,7 @@ msgid "messaging;chat;signal;"
 msgstr "സന്ദേശങ്ങൾ;സംസാരങ്ങൾ;സിഗ്നൽ;"
 
 #. Translators: Description of Flare in metainfo.
-#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:28
+#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:30
 msgid ""
 "Flare is an unofficial app for Signal. It is still in development and "
 "doesn't include all the features that the official Signal apps do. More "
@@ -1110,7 +1007,7 @@ msgstr ""
 "ഉൾപ്പെടുന്നില്ല. കൂടുതൽ വിവരങ്ങൾ അതിൻ്റെ ഫീച്ചർ റോഡ്മാപ്പിൽ കാണാം."
 
 #. Translators: Description of Flare in metainfo: Security note
-#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:32
+#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:34
 msgid ""
 "Please note that using this application will probably worsen your security "
 "compared to using official Signal applications. Use with care when handling "
@@ -1121,7 +1018,7 @@ msgstr ""
 "കൂടുതൽ വഷളാക്കുമെന്ന് ദയവായി ശ്രദ്ധിക്കുക. സെൻസിറ്റീവ് ഡാറ്റ കൈകാര്യം ചെയ്യുമ്പോൾ ശ്രദ്ധയോടെ "
 "ഉപയോഗിക്കുക. സുരക്ഷയെ കുറിച്ചുള്ള കൂടുതൽ വിവരങ്ങൾക്ക് പ്രോജക്ടിന്റെ README നോക്കുക."
 
-#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:901
+#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:923
 msgid "Overview of the application"
 msgstr "ആപ്ലിക്കേഷൻ്റെ അവലോകനം"
 
@@ -1184,6 +1081,85 @@ msgstr "എൻ്റർ കീ അമർത്തുമ്പോൾ ഒരു �
 #: data/de.schmidhuberj.Flare.gschema.xml:63
 msgid "How to sort contacts, e.g with \"firstname\" or \"surname\""
 msgstr "കോൺടാക്റ്റുകൾ എങ്ങനെ അടുക്കാം, ഉദാ \"ആദ്യ നാമം\" അല്ലെങ്കിൽ \"കുടുംബപ്പേര്\""
+
+#~ msgid "Note to self"
+#~ msgstr "സ്വന്തം കുറിപ്പുകൾ"
+
+#~ msgid "Unknown contact"
+#~ msgstr "അജ്ഞാത കോൺടാക്റ്റ്"
+
+#~ msgid "You"
+#~ msgstr "നിങ്ങൾ"
+
+#~ msgid "Incoming call"
+#~ msgstr "ഇങ്ങോട്ട് കോൾ വരുന്നു"
+
+#~ msgid "Outgoing call"
+#~ msgstr "പുറത്തേയ്ക്ക് കോൾ പോകുന്നു"
+
+#~ msgid "Call started"
+#~ msgstr "കോൾ ആരംഭിച്ചു"
+
+#~ msgid "Call ended"
+#~ msgstr "കോൾ അവസാനിപ്പിച്ചു"
+
+#~ msgid "Call declined"
+#~ msgstr "കോൾ നിരസിച്ചു"
+
+#~ msgid "Unanswered call"
+#~ msgstr "മറുപടി ലഭിക്കാത്ത കോൾ"
+
+#~ msgid "{sender} reacted {emoji} to a message."
+#~ msgstr "{sender} ഒരു സന്ദേശത്തിലേക്ക് {emoji} പ്രതികരിച്ചു."
+
+#~ msgid "There does not seem to be a connection to the internet available."
+#~ msgstr "ഇന്റർനെറ്റിലേക്കുള്ള കണക്ഷൻ ലഭ്യമാണെന്ന് തോന്നുന്നില്ല."
+
+#~ msgid ""
+#~ "The backend database failed. Please restart the application or delete the "
+#~ "database and relink the application."
+#~ msgstr ""
+#~ "ബാക്കെൻഡ് ഡാറ്റാബേസ് പരാജയപ്പെട്ടു. ദയവായി അപ്ലിക്കേഷൻ പുനരാരംഭിക്കുക അല്ലെങ്കിൽ "
+#~ "ഡാറ്റാബേസ് ഇല്ലാതാക്കി അപ്ലിക്കേഷൻ വീണ്ടും ലിങ്ക് ചെയ്യുക."
+
+#~ msgid ""
+#~ "You do not seem to be authorized with Signal. Please delete the database "
+#~ "and relink the application."
+#~ msgstr ""
+#~ "സിഗ്നൽ ഉപയോഗിക്കാൻ നിങ്ങൾക്ക് അംഗീകാരമുണ്ടെന്നു തോന്നുന്നില്ല. ഡാറ്റാബേസ് ഇല്ലാതാക്കി "
+#~ "അപ്ലിക്കേഷൻ വീണ്ടും ലിങ്ക് ചെയ്യുക."
+
+#~ msgid "Sending a message failed."
+#~ msgstr "ഒരു സന്ദേശം അയയ്ക്കുന്നത് പരാജയപ്പെട്ടു."
+
+#~ msgid "Receiving a message failed."
+#~ msgstr "ഒരു സന്ദേശം ലഭിക്കുന്നത് പരാജയപ്പെട്ടു."
+
+#, fuzzy
+#~| msgctxt "accessibility"
+#~| msgid "Add an attachment"
+#~ msgid "Failed to upload an attachment"
+#~ msgstr "ഒരു അറ്റാച്ചുമെന്റ് ചേർക്കുക"
+
+#~ msgid ""
+#~ "Something unexpected happened with the signal backend. Please retry later."
+#~ msgstr ""
+#~ "സിഗ്നൽ ബാക്കെൻ അപ്രതീക്ഷിതമായി എന്തോ സംഭവിച്ചു. ദയവായി അല്പസമയത്തിനു ശേക്ഷം വീണ്ടും "
+#~ "ശ്രമിക്കുക."
+
+#~ msgid "A part of the application crashed."
+#~ msgstr "ആപ്ലിക്കേഷന്റെ ഒരു ഭാഗം തകർന്നു."
+
+#~ msgid "Please check your internet connection."
+#~ msgstr "നിങ്ങളുടെ ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക."
+
+#~ msgid "Please delete the database and relink the device."
+#~ msgstr "ഡാറ്റാബേസ് ഇല്ലാതാക്കി ഉപകരണം വീണ്ടും ലിങ്ക് ചെയ്യുക."
+
+#~ msgid "Please restart the application with logging and report this issue."
+#~ msgstr ""
+#~ "ദയവായി ലോഗിംഗ് പ്രവർത്തനക്ഷമമാക്കി അപ്ലിക്കേഷൻ പുനരാരംഭിച്ചതിനു ശേക്ഷം ഈ പ്രശ്നം "
+#~ "റിപ്പോർട്ടുചെയ്യുക."
 
 #~ msgctxt "accessibility"
 #~ msgid "Reset Session"

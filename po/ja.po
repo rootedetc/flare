@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-03 17:08+0200\n"
+"POT-Creation-Date: 2026-06-30 19:05+0200\n"
 "PO-Revision-Date: 2025-08-03 11:02+0000\n"
 "Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -19,15 +19,8 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 5.13-dev\n"
 
-#. translators: One per line: How you want to be credited as a, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
-#: data/resources/ui/about.blp:13 src/gui/window.rs:410
-msgid "translator-credits"
-msgstr ""
-"Niek Nooijens\n"
-"maboroshin"
-
 #: data/resources/ui/channel_info_dialog.blp:54
-#: data/resources/ui/setup_window.blp:377
+#: data/resources/ui/setup_window.blp:391
 msgid "Phone Number"
 msgstr "電話番号"
 
@@ -56,22 +49,18 @@ msgstr "オフライン"
 msgid "Search"
 msgstr "検索"
 
-#: data/resources/ui/channel_list.blp:26 data/resources/ui/window.blp:93
+#: data/resources/ui/channel_list.blp:26 data/resources/ui/window.blp:98
 msgctxt "accessibility"
 msgid "Search"
 msgstr "検索"
 
 #: data/resources/ui/channel_list.blp:50
 #, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Add Conversation"
 msgid "No Conversations"
 msgstr "会話を追加"
 
 #: data/resources/ui/channel_list.blp:51
 #, fuzzy
-#| msgctxt "shortcut window"
-#| msgid "Load more messages"
 msgid "Waiting for messages"
 msgstr "メッセージをさらに読み込む"
 
@@ -128,22 +117,26 @@ msgctxt "tooltip"
 msgid "Message input"
 msgstr "メッセージの入力"
 
-#: data/resources/ui/channel_messages.blp:283
+#: data/resources/ui/channel_messages.blp:286
 msgctxt "accessibility"
 msgid "Send"
 msgstr "送信"
 
-#: data/resources/ui/channel_messages.blp:287
+#: data/resources/ui/channel_messages.blp:290
 msgctxt "tooltip"
 msgid "Send"
 msgstr "送信"
 
-#: data/resources/ui/device_info_item.blp:18
+#: data/resources/ui/components/indicators.blp:18
+msgid "Edited"
+msgstr ""
+
+#: data/resources/ui/device_info_item.blp:21
 msgid "Unlink Device"
 msgstr "端末のリンク解除"
 
 #: data/resources/ui/dialog_clear_messages.blp:5
-#: data/resources/ui/window.blp:203
+#: data/resources/ui/window.blp:208
 msgid "Clear messages"
 msgstr "メッセージの消去"
 
@@ -155,9 +148,9 @@ msgstr ""
 "端末に保存されたすべてのメッセージを消去します。 またこのアプリを終了します。"
 
 #: data/resources/ui/dialog_clear_messages.blp:11
-#: data/resources/ui/dialog_unlink.blp:11
+#: data/resources/ui/dialog_unlink.blp:13
 #: data/resources/ui/linked_devices_window.blp:78
-#: src/gui/linked_devices_window.rs:139 src/gui/window.rs:458
+#: src/gui/linked_devices_window.rs:139 src/gui/window.rs:455
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -165,12 +158,12 @@ msgstr "キャンセル"
 msgid "Clear"
 msgstr "消去"
 
-#: data/resources/ui/dialog_unlink.blp:5 data/resources/ui/window.blp:192
-#: src/gui/linked_devices_window.rs:138
+#: data/resources/ui/dialog_unlink.blp:5 data/resources/ui/window.blp:197
+#: data/resources/ui/window.blp:242 src/gui/linked_devices_window.rs:138
 msgid "Unlink"
 msgstr "リンクを解除"
 
-#: data/resources/ui/dialog_unlink.blp:6
+#: data/resources/ui/dialog_unlink.blp:7
 msgid ""
 "This will unlink this device and remove all locally saved data. This will "
 "also close the application such that it can be relinked when opening it "
@@ -179,11 +172,11 @@ msgstr ""
 "この端末とのリンクが解除され、端末に保存したすべてのデータを削除します。 また"
 "このアプリは閉じられます。再び起動するとまたリンク可能になります。"
 
-#: data/resources/ui/dialog_unlink.blp:12
+#: data/resources/ui/dialog_unlink.blp:14
 msgid "Unlink and delete all messages"
 msgstr "リンクを解除しすべてのメッセージを削除する"
 
-#: data/resources/ui/dialog_unlink.blp:13
+#: data/resources/ui/dialog_unlink.blp:15
 msgid "Unlink but keep messages"
 msgstr "リンクを解除しメッセージは保持"
 
@@ -195,8 +188,8 @@ msgstr "エラー"
 msgid "Please consider reporting this error."
 msgstr "このエラーを報告することを検討してください。"
 
-#: data/resources/ui/error_dialog.blp:43 data/resources/ui/setup_window.blp:488
-#: data/resources/ui/submit_captcha_dialog.blp:28
+#: data/resources/ui/error_dialog.blp:43 data/resources/ui/setup_window.blp:504
+#: data/resources/ui/submit_captcha_dialog.blp:30
 msgid "Close"
 msgstr "閉じる"
 
@@ -205,7 +198,7 @@ msgid "Report"
 msgstr "報告"
 
 #: data/resources/ui/linked_devices_window.blp:13
-#: data/resources/ui/window.blp:197
+#: data/resources/ui/window.blp:202
 msgid "Linked Devices"
 msgstr "リンク済みの端末"
 
@@ -250,21 +243,30 @@ msgstr "名前を付けて保存…"
 msgid "Open with…"
 msgstr "アプリで開く…"
 
-#: data/resources/ui/message_item.blp:84
+#: data/resources/ui/message_item.blp:82
 msgid "This message is currently being sent"
 msgstr ""
 
-#: data/resources/ui/message_item.blp:95
+#: data/resources/ui/message_item.blp:93
 #, fuzzy
-#| msgid "Sending a message failed."
 msgid "Sending this message failed"
 msgstr "メッセージの送信に失敗しました。"
+
+#: data/resources/ui/message_item.blp:295
+msgid "Sent a message type that is currently not supported by Flare"
+msgstr ""
+
+#: data/resources/ui/message_item.blp:310
+#, fuzzy
+msgid "Message was deleted"
+msgstr "メッセージを選択可能に"
 
 #: data/resources/ui/new_channel_dialog.blp:13
 msgid "New Chat"
 msgstr "新規チャット"
 
-#: data/resources/ui/new_channel_dialog.blp:19 data/resources/ui/window.blp:81
+#: data/resources/ui/new_channel_dialog.blp:19 data/resources/ui/window.blp:32
+#: data/resources/ui/window.blp:86
 msgctxt "accessibility"
 msgid "Menu"
 msgstr "メニュー"
@@ -341,7 +343,7 @@ msgstr "アプリを閉じている間に通知を取得"
 msgid "Mobile Compatibility"
 msgstr "モバイル互換性"
 
-#: data/resources/ui/preferences_window.blp:53
+#: data/resources/ui/preferences_window.blp:54
 msgid ""
 "These options may want to be changed for a better experience on touch- and "
 "mobile devices. The default values of those preferences are chosen to be "
@@ -351,21 +353,21 @@ msgstr ""
 "ンを変更する必要があることがあります。 これらの設定の初期値は、デスクトップ端"
 "末で使いやすい設定です。"
 
-#: data/resources/ui/preferences_window.blp:56
+#: data/resources/ui/preferences_window.blp:58
 msgid "Selectable Message Text"
 msgstr "選択可能なメッセージテキスト"
 
-#: data/resources/ui/preferences_window.blp:57
+#: data/resources/ui/preferences_window.blp:59
 msgid "Selectable text can interfere with swipe-gestures on touch-screens"
 msgstr ""
 "選択可能なテキストはタッチスクリーンのスワイプジェスチャの邪魔になる場合があ"
 "る"
 
-#: data/resources/ui/preferences_window.blp:61
+#: data/resources/ui/preferences_window.blp:63
 msgid "Press “Enter” to Send Message"
 msgstr "「Enter」を押してメッセージを送信"
 
-#: data/resources/ui/preferences_window.blp:62
+#: data/resources/ui/preferences_window.blp:65
 msgid ""
 "It may not be possible to send messages with newlines on touch keyboards not "
 "allowing “Control + Enter”"
@@ -388,7 +390,7 @@ msgstr "Flare を設定"
 msgid "Flare"
 msgstr "Flare"
 
-#: data/resources/ui/setup_window.blp:53
+#: data/resources/ui/setup_window.blp:54
 msgid ""
 "Flare is an unofficial Signal client. Note that Flare is not stable and "
 "there are bugs to be expected. If you are experiencing any bugs, consult the "
@@ -409,30 +411,30 @@ msgstr ""
 "い。詳細は<a href=\"https://gitlab.com/schmiddi-on-mobile/flare/-/blob/"
 "master/README.md#security\">README</a> をご覧ください。"
 
-#: data/resources/ui/setup_window.blp:63 data/resources/ui/setup_window.blp:70
+#: data/resources/ui/setup_window.blp:65 data/resources/ui/setup_window.blp:72
 msgid "Setup Primary Device or Link Device?"
 msgstr "主端末か端末のリンクを設定しますか？"
 
-#: data/resources/ui/setup_window.blp:85 data/resources/ui/setup_window.blp:324
-#: data/resources/ui/setup_window.blp:331
+#: data/resources/ui/setup_window.blp:87 data/resources/ui/setup_window.blp:336
+#: data/resources/ui/setup_window.blp:343
 msgid "Primary Device"
 msgstr "主端末"
 
-#: data/resources/ui/setup_window.blp:97 data/resources/ui/setup_window.blp:158
-#: data/resources/ui/setup_window.blp:165
-#: data/resources/ui/setup_window.blp:182
+#: data/resources/ui/setup_window.blp:99 data/resources/ui/setup_window.blp:166
+#: data/resources/ui/setup_window.blp:173
+#: data/resources/ui/setup_window.blp:190
 msgid "Link Device"
 msgstr "端末のリンク"
 
-#: data/resources/ui/setup_window.blp:112
+#: data/resources/ui/setup_window.blp:114
 msgid "You can use Flare either as a primary or secondary device."
 msgstr "Flareは主端末、サブ端末どちらでも使用できます。"
 
-#: data/resources/ui/setup_window.blp:122
+#: data/resources/ui/setup_window.blp:124
 msgid "Linked Device (Recommended)"
 msgstr "リンク済み端末 (推奨)"
 
-#: data/resources/ui/setup_window.blp:127
+#: data/resources/ui/setup_window.blp:130
 msgid ""
 "Flare can be an application linked to your primary device, similar to the "
 "official Signal Desktop. This mode has been more extensively tested and "
@@ -441,21 +443,13 @@ msgstr ""
 "公式の Signal Desktop と同じく、Flare を主端末にリンクしたアプリにします。こ"
 "のモードは広範囲にテスト済みで、ほとんどの場合に動作します。"
 
-#: data/resources/ui/setup_window.blp:137
+#: data/resources/ui/setup_window.blp:141
 #, fuzzy
-#| msgid "Primary Device (Disabled)"
 msgid "Primary Device (Currently Broken)"
 msgstr "サブ端末 (無効)"
 
-#: data/resources/ui/setup_window.blp:142
+#: data/resources/ui/setup_window.blp:147
 #, fuzzy
-#| msgid ""
-#| "Flare can act as a primary device, similar to the official Signal "
-#| "applications on Android or IOS. This mode is currently not supported by "
-#| "Flare, even though initial tests seem to indicate that it works. If you "
-#| "are willing to test it, you may enable the button below (and if you don't "
-#| "know how to do that, you should not think about testing primary-device "
-#| "support)."
 msgid ""
 "Flare can act as a primary device, similar to the official Signal "
 "applications on Android or IOS. This mode is currently experimental in "
@@ -469,15 +463,14 @@ msgstr ""
 "できます（その方法がわからなければ、サブ端末のテストをしないほうがいいでしょ"
 "う）。"
 
-#: data/resources/ui/setup_window.blp:148
+#: data/resources/ui/setup_window.blp:155
 msgid ""
-"Setting up Flare as a primary device is currently broken. Please downgrade "
-"Flare to version 0.18.1 temporarily to register, and afterwards update to "
-"the latest version to use Flare. See <a href=\"https://github.com/"
-"whisperfish/presage/issues/371\">this issue</a> for more information."
+"Setting up Flare as a primary device is currently broken. See <a "
+"href=\"https://github.com/whisperfish/presage/issues/371\">this issue</a> "
+"for more information."
 msgstr ""
 
-#: data/resources/ui/setup_window.blp:199
+#: data/resources/ui/setup_window.blp:208
 msgid ""
 "For linking as a secondary device, Flare will need a device name that will "
 "be shown in the official application."
@@ -485,21 +478,21 @@ msgstr ""
 "サブ端末としてリンクするなら、公式アプリに表示される端末名がFlare には必要で"
 "す。"
 
-#: data/resources/ui/setup_window.blp:210
+#: data/resources/ui/setup_window.blp:220
 msgid "Device Name"
 msgstr "端末名"
 
-#: data/resources/ui/setup_window.blp:214
-#: data/resources/ui/setup_window.blp:385
+#: data/resources/ui/setup_window.blp:224
+#: data/resources/ui/setup_window.blp:399
 msgid "Developer Options"
 msgstr "開発者オプション"
 
-#: data/resources/ui/setup_window.blp:217
-#: data/resources/ui/setup_window.blp:388
+#: data/resources/ui/setup_window.blp:227
+#: data/resources/ui/setup_window.blp:402
 msgid "Signal Servers"
 msgstr "Signal サーバー"
 
-#: data/resources/ui/setup_window.blp:223
+#: data/resources/ui/setup_window.blp:234
 msgid ""
 "The next page will show a QR code which has to be scanned from the primary "
 "device. Note that you only have a timeframe of about one minute to scan the "
@@ -510,49 +503,49 @@ msgstr ""
 "ドを読み取る時間は1分程度なので、あらかじめ読み取るための公式アプリを用意して"
 "ください。"
 
-#: data/resources/ui/setup_window.blp:232
 #: data/resources/ui/setup_window.blp:244
-#: data/resources/ui/setup_window.blp:298
+#: data/resources/ui/setup_window.blp:256
+#: data/resources/ui/setup_window.blp:310
 #, fuzzy
 msgid "Link device"
 msgstr "端末をリンク"
 
-#: data/resources/ui/setup_window.blp:249
+#: data/resources/ui/setup_window.blp:261
 msgid "Scan Code"
 msgstr "スキャンコード"
 
-#: data/resources/ui/setup_window.blp:250
+#: data/resources/ui/setup_window.blp:262
 msgid "Scan this code with another Signal app logged into your account."
 msgstr ""
 "アカウントにログイン済みのほかの Signal アプリでこのコードをスキャンします。"
 
-#: data/resources/ui/setup_window.blp:277
+#: data/resources/ui/setup_window.blp:289
 msgid "Link without scanning"
 msgstr "スキャンせずにリンク"
 
-#: data/resources/ui/setup_window.blp:287
+#: data/resources/ui/setup_window.blp:299
 msgid "Manual linking"
 msgstr "手動でリンク"
 
-#: data/resources/ui/setup_window.blp:303
+#: data/resources/ui/setup_window.blp:315
 msgid "Manual Linking"
 msgstr "手動でリンク"
 
-#: data/resources/ui/setup_window.blp:304
+#: data/resources/ui/setup_window.blp:316
 msgid ""
 "If your device can't scan the QR code, you can manually enter the link "
 "provided here"
 msgstr "利用中の端末でQRコードを読み取れないなら、このリンクを手動で入力します"
 
-#: data/resources/ui/setup_window.blp:315
+#: data/resources/ui/setup_window.blp:327
 msgid "Copy to clipboard"
 msgstr "クリップボードにコピー"
 
-#: data/resources/ui/setup_window.blp:348
+#: data/resources/ui/setup_window.blp:360
 msgid "Continue"
 msgstr "続行"
 
-#: data/resources/ui/setup_window.blp:365
+#: data/resources/ui/setup_window.blp:378
 msgid ""
 "For registering as a primary device, Flare will need your phone number and a "
 "completion of the captcha. Please give the phone number in international "
@@ -568,12 +561,12 @@ msgstr ""
 "</a>で完了できます。その後、「Signalを開く」\"のリンクをコピーし、下の欄に貼"
 "り付けます。このキャプチャは約1分間だけ有効なので、手早く行ってください。"
 
-#: data/resources/ui/setup_window.blp:381
-#: data/resources/ui/submit_captcha_dialog.blp:20
+#: data/resources/ui/setup_window.blp:395
+#: data/resources/ui/submit_captcha_dialog.blp:22
 msgid "Captcha"
 msgstr "キャプチャ"
 
-#: data/resources/ui/setup_window.blp:394
+#: data/resources/ui/setup_window.blp:409
 msgid ""
 "After submitting this information, you will get a SMS from Signal with a "
 "verification code. Insert this verification code on the next page."
@@ -581,28 +574,24 @@ msgstr ""
 "この情報を送信後、Signal から認証コードが記載されたSMSが届きます。この認証"
 "コードを次のページで入力します。"
 
-#: data/resources/ui/setup_window.blp:404
-#: data/resources/ui/setup_window.blp:412
-#: data/resources/ui/setup_window.blp:429
-#: data/resources/ui/setup_window.blp:455
+#: data/resources/ui/setup_window.blp:420
+#: data/resources/ui/setup_window.blp:428
+#: data/resources/ui/setup_window.blp:445
+#: data/resources/ui/setup_window.blp:471
 msgid "Confirm"
 msgstr "確認"
 
-#: data/resources/ui/setup_window.blp:445
+#: data/resources/ui/setup_window.blp:461
 msgid "Insert the verification code you received from Signal here."
 msgstr "ここに Signal から届いた認証コードを入力。"
 
-#: data/resources/ui/setup_window.blp:463
-#: data/resources/ui/setup_window.blp:471
+#: data/resources/ui/setup_window.blp:479
+#: data/resources/ui/setup_window.blp:487
 msgid "Finished"
 msgstr "完了"
 
-#: data/resources/ui/setup_window.blp:504
+#: data/resources/ui/setup_window.blp:521
 #, fuzzy
-#| msgid ""
-#| "Flare is almost ready, it is waiting for contacts to finish syncing. This "
-#| "may take a few seconds, you can start to use Flare once the contacts are "
-#| "synced. A few final notes before you start using Flare:"
 msgid ""
 "Flare is almost ready, it will now attempt to sync your contacts. A few "
 "final notes before you start using Flare:"
@@ -610,11 +599,11 @@ msgstr ""
 "Flare の準備はほぼ完了です。連絡先の同期の完了をお待ちください。同期の完了"
 "後、Flare の使用を開始できます。Flare 使用前に、いくつか注意事項があります:"
 
-#: data/resources/ui/setup_window.blp:514
+#: data/resources/ui/setup_window.blp:532
 msgid "Known Bugs"
 msgstr "既知のバグ"
 
-#: data/resources/ui/setup_window.blp:519
+#: data/resources/ui/setup_window.blp:538
 #, fuzzy
 msgid ""
 "Due to an upstream bug, most synced contacts display as \"Unknown Contact\" "
@@ -632,11 +621,11 @@ msgstr ""
 "す。バグ一覧は<a href=\"https://gitlab.com/schmiddi-on-mobile/flare/-/"
 "issues/?label_name%5B%5D=bug\">既知の問題一覧</a>をご覧ください。"
 
-#: data/resources/ui/setup_window.blp:530
+#: data/resources/ui/setup_window.blp:550
 msgid "Contact"
 msgstr "連絡先"
 
-#: data/resources/ui/setup_window.blp:535
+#: data/resources/ui/setup_window.blp:556
 msgid ""
 "Want to leave some feedback about Flare, or just talk a little bit? Our <a "
 "href=\"https://matrix.to/#/#flare-signal:matrix.org\">Matrix room</a> is "
@@ -706,12 +695,11 @@ msgid "Load more messages"
 msgstr "メッセージをさらに読み込む"
 
 #: data/resources/ui/submit_captcha_dialog.blp:5
-#: data/resources/ui/window.blp:208
+#: data/resources/ui/window.blp:213
 msgid "Submit Captcha"
 msgstr "キャプチャを送信"
 
-#. Translators: Do not translate tags around "on this website".
-#: data/resources/ui/submit_captcha_dialog.blp:7
+#: data/resources/ui/submit_captcha_dialog.blp:8
 msgid ""
 "Submit a Captcha challenge. The token can be obtained from the error message "
 "that was displayed from Flare. The captcha must be filled out <a "
@@ -725,11 +713,11 @@ msgstr ""
 "を、対応する入力欄に貼り付ける必要があります。このキャプチャは約1分間だけ有効"
 "なので、手早く行ってください。"
 
-#: data/resources/ui/submit_captcha_dialog.blp:16
+#: data/resources/ui/submit_captcha_dialog.blp:18
 msgid "Token"
 msgstr "トークン"
 
-#: data/resources/ui/submit_captcha_dialog.blp:29
+#: data/resources/ui/submit_captcha_dialog.blp:31
 msgid "Submit"
 msgstr "送信"
 
@@ -747,233 +735,138 @@ msgctxt "tooltip"
 msgid "Insert emoji"
 msgstr "絵文字を挿入"
 
-#: data/resources/ui/window.blp:42
+#: data/resources/ui/window.blp:47
 #, fuzzy
-#| msgid "Voice Messages"
 msgid "Loading Messages"
 msgstr "ボイスメッセージ"
 
-#: data/resources/ui/window.blp:57
+#: data/resources/ui/window.blp:62
 msgid "Channel list"
 msgstr "チャンネル一覧"
 
-#: data/resources/ui/window.blp:70
+#: data/resources/ui/window.blp:75
 msgctxt "accessibility"
 msgid "Add Conversation"
 msgstr "会話を追加"
 
-#: data/resources/ui/window.blp:111
+#: data/resources/ui/window.blp:116
 msgid "Chat"
 msgstr "チャット"
 
-#: data/resources/ui/window.blp:187
+#: data/resources/ui/window.blp:192
 msgid "Settings"
 msgstr "設定"
 
-#: data/resources/ui/window.blp:213
+#: data/resources/ui/window.blp:218
 msgid "Synchronize Contacts"
 msgstr "連絡先を同期"
 
-#: data/resources/ui/window.blp:218
+#: data/resources/ui/window.blp:223
 msgid "Keybindings"
 msgstr "キー割り当て"
 
-#: data/resources/ui/window.blp:223
+#: data/resources/ui/window.blp:228 data/resources/ui/window.blp:247
 msgid "About"
 msgstr "情報"
 
-#: data/resources/ui/window.blp:228
+#: data/resources/ui/window.blp:233 data/resources/ui/window.blp:252
 msgid "Quit"
 msgstr "終了"
 
-#: src/backend/channel.rs:589 src/backend/channel.rs:773
-#, fuzzy
-msgid "Note to self"
-msgstr "自分へのメモ"
-
-#: src/backend/channel.rs:828
+#: src/backend/channel.rs:399
 msgid "is typing"
 msgstr "が入力中"
 
-#: src/backend/channel.rs:838
+#: src/backend/channel.rs:409
 #, fuzzy
-#| msgid "is typing"
 msgid "{} is typing"
 msgid_plural "{} are typing"
 msgstr[0] "が入力中"
 
-#: src/backend/contact.rs:213 src/backend/contact.rs:291
-msgid "Unknown contact"
-msgstr "不明の連絡先"
-
-#: src/backend/manager.rs:466
-msgid "You"
-msgstr "あなた"
-
-#: src/backend/message/call_message.rs:95
-msgid "Incoming call"
-msgstr "着信"
-
-#: src/backend/message/call_message.rs:96
-msgid "Outgoing call"
-msgstr "発信"
-
-#: src/backend/message/call_message.rs:97
-msgid "Call started"
-msgstr "通話を開始しました"
-
-#: src/backend/message/call_message.rs:98
-msgid "Call ended"
-msgstr "通話を終了しました"
-
-#: src/backend/message/call_message.rs:99
-msgid "Call declined"
-msgstr "通話を拒否しました"
-
-#: src/backend/message/call_message.rs:100
-msgid "Unanswered call"
-msgstr "不在着信"
-
-#: src/backend/message/reaction_message.rs:79
-msgid "{sender} reacted {emoji} to a message."
-msgstr "{sender} がメッセージに {emoji} の反応。"
-
-#: src/backend/message/reaction_message.rs:87
-msgid "Reacted {emoji} to a message."
+#: src/backend/message.rs:97
+#, fuzzy
+msgid "Reacted {} to a message"
 msgstr "メッセージに {emoji} の反応。"
 
-#: src/backend/message/text_message.rs:428
+#: src/backend/message.rs:433
 msgid "Sent an image"
 msgid_plural "Sent {} images"
 msgstr[0] "画像を送信"
 
-#: src/backend/message/text_message.rs:430
+#: src/backend/message.rs:435
 msgid "Sent an video"
 msgid_plural "Sent {} videos"
 msgstr[0] "動画を送信"
 
-#: src/backend/message/text_message.rs:433
+#: src/backend/message.rs:438
 msgid "Sent a voice message"
 msgid_plural "Sent {} voice messages"
 msgstr[0] "ボイスメッセージを送信"
 
-#: src/backend/message/text_message.rs:438
+#: src/backend/message.rs:443
 msgid "Sent a file"
 msgid_plural "Sent {} files"
 msgstr[0] "ファイルを送信"
 
-#: src/error.rs:131
+#: src/error.rs:70
 msgid "I/O Error."
 msgstr "I/Oエラー。"
 
-#: src/error.rs:135
-msgid "There does not seem to be a connection to the internet available."
-msgstr "インターネットへの接続できないようです。"
-
-#: src/error.rs:138
+#: src/error.rs:72
 msgid "Something glib-related failed."
 msgstr "Glib関連のエラー。"
 
-#: src/error.rs:141
+#: src/error.rs:75
 msgid "The communication with libsecret failed."
 msgstr "Libsecretとの通信に失敗。"
 
-#: src/error.rs:147
-msgid ""
-"The backend database failed. Please restart the application or delete the "
-"database and relink the application."
-msgstr ""
-"バックエンドデータベースのエラー。アプリを再起動、またはデータベースを削除し"
-"アプリを再度リンクしてください。"
-
-#: src/error.rs:154
-msgid ""
-"You do not seem to be authorized with Signal. Please delete the database and "
-"relink the application."
-msgstr ""
-"Signal の認証がありません。データベースを削除し、アプリを再度リンクしてくださ"
-"い。"
-
-#: src/error.rs:158
-msgid "Sending a message failed."
-msgstr "メッセージの送信に失敗しました。"
-
-#: src/error.rs:161
-msgid "Receiving a message failed."
-msgstr "メッセージの受信に失敗しました。"
-
-#: src/error.rs:164
-#, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Add an attachment"
-msgid "Failed to upload an attachment"
-msgstr "添付ファイルを追加"
-
-#: src/error.rs:170
-msgid ""
-"Something unexpected happened with the signal backend. Please retry later."
-msgstr ""
-"Signal バックエンドに予期しない問題が起きました。後で再試行してください。"
-
-#: src/error.rs:176
+#: src/error.rs:80
 msgid "The application seems to be misconfigured."
 msgstr "アプリの設定が間違っているようです。"
 
-#: src/error.rs:179
-msgid "A part of the application crashed."
-msgstr "アプリの一部がクラッシュしました。"
+#: src/error.rs:83
+msgid "Backend error"
+msgstr ""
 
-#: src/error.rs:189
-msgid "Please check your internet connection."
-msgstr "インターネット接続を確認してください。"
-
-#: src/error.rs:194
-msgid "Please delete the database and relink the device."
-msgstr "データベースを削除し、アプリを再度リンクしてください。"
-
-#: src/error.rs:204
+#: src/error.rs:97
 msgid "The database path at {} is no folder."
 msgstr "データベースのパス {} がフォルダではありません。"
 
-#: src/error.rs:209
+#: src/error.rs:102
 #, fuzzy
 msgid "The database path at {path} is cannot be created due to error {error}."
 msgstr "データベースのパス {} がフォルダではありません。"
 
-#: src/error.rs:216
-msgid "Please restart the application with logging and report this issue."
-msgstr "ログを記録してアプリを再起動し、この問題を報告してください。"
-
-#: src/gui/channel_info_dialog.rs:166
+#: src/gui/channel_info_dialog.rs:167
 msgid "Never"
 msgstr "なし"
 
-#: src/gui/channel_info_dialog.rs:171
+#: src/gui/channel_info_dialog.rs:172
 msgid "{} week"
 msgid_plural "{} weeks"
 msgstr[0] "{}週"
 
-#: src/gui/channel_info_dialog.rs:181
+#: src/gui/channel_info_dialog.rs:182
 msgid "{} day"
 msgid_plural "{} days"
 msgstr[0] "{}日"
 
-#: src/gui/channel_info_dialog.rs:191
+#: src/gui/channel_info_dialog.rs:192
 msgid "{} hour"
 msgid_plural "{} hours"
 msgstr[0] "{}時間"
 
-#: src/gui/channel_info_dialog.rs:201
+#: src/gui/channel_info_dialog.rs:202
 msgid "{} minute"
 msgid_plural "{} minutes"
 msgstr[0] "{}分"
 
-#: src/gui/channel_info_dialog.rs:211
+#: src/gui/channel_info_dialog.rs:212
 msgid "{} second"
 msgid_plural "{} seconds"
 msgstr[0] "{}秒"
 
-#: src/gui/channel_item.rs:63
+#: src/gui/channel_item.rs:62
 msgid "Draft"
 msgstr "下書き"
 
@@ -1018,7 +911,7 @@ msgctxt "Signal Server"
 msgid "Staging"
 msgstr "ステージング"
 
-#: src/gui/setup_window.rs:132
+#: src/gui/setup_window.rs:135
 msgid "Copied to clipboard"
 msgstr "クリップボードにコピーしました"
 
@@ -1060,21 +953,27 @@ msgstr "%m-%d %a"
 msgid "Attachment"
 msgstr "添付"
 
-#: src/gui/window.rs:451 src/gui/window.rs:460
+#. translators: One per line: How you want to be credited as a, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
+#: src/gui/window.rs:407
+msgid "translator-credits"
+msgstr ""
+"Niek Nooijens\n"
+"maboroshin"
+
+#: src/gui/window.rs:448 src/gui/window.rs:457
 msgid "Remove Messages"
 msgstr "メッセージを除去"
 
-#: src/gui/window.rs:453
+#: src/gui/window.rs:450
 msgid "This will remove all locally stored messages from this channel"
 msgstr "このチャンネルからローカルに保存されたメッセージをすべて削除"
 
-#: src/gui/window.rs:786
+#: src/gui/window.rs:783
 msgid "Loading messages from: {date}"
 msgstr ""
 
-#: src/gui/window.rs:791
+#: src/gui/window.rs:788
 #, fuzzy
-#| msgid "Unlink but keep messages"
 msgid "Preparing to receive messages"
 msgstr "リンクを解除しメッセージは保持"
 
@@ -1089,7 +988,7 @@ msgid "messaging;chat;signal;"
 msgstr "messaging;chat;signal;メッセージ;チャット;"
 
 #. Translators: Description of Flare in metainfo.
-#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:28
+#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:30
 msgid ""
 "Flare is an unofficial app for Signal. It is still in development and "
 "doesn't include all the features that the official Signal apps do. More "
@@ -1099,7 +998,7 @@ msgstr ""
 "は揃っていません。詳細は機能の開発計画をご覧ください。"
 
 #. Translators: Description of Flare in metainfo: Security note
-#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:32
+#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:34
 msgid ""
 "Please note that using this application will probably worsen your security "
 "compared to using official Signal applications. Use with care when handling "
@@ -1110,7 +1009,7 @@ msgstr ""
 "機密データを扱う際は気をつけてください。セキュリティに関する詳細はプロジェク"
 "トのREADMEをご覧ください。"
 
-#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:901
+#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:923
 msgid "Overview of the application"
 msgstr "アプリの概要"
 
@@ -1171,6 +1070,83 @@ msgstr "Enter キーを押したらメッセージを送信"
 #: data/de.schmidhuberj.Flare.gschema.xml:63
 msgid "How to sort contacts, e.g with \"firstname\" or \"surname\""
 msgstr "連絡先の並び替え。姓か名か"
+
+#, fuzzy
+#~ msgid "Note to self"
+#~ msgstr "自分へのメモ"
+
+#~ msgid "Unknown contact"
+#~ msgstr "不明の連絡先"
+
+#~ msgid "You"
+#~ msgstr "あなた"
+
+#~ msgid "Incoming call"
+#~ msgstr "着信"
+
+#~ msgid "Outgoing call"
+#~ msgstr "発信"
+
+#~ msgid "Call started"
+#~ msgstr "通話を開始しました"
+
+#~ msgid "Call ended"
+#~ msgstr "通話を終了しました"
+
+#~ msgid "Call declined"
+#~ msgstr "通話を拒否しました"
+
+#~ msgid "Unanswered call"
+#~ msgstr "不在着信"
+
+#~ msgid "{sender} reacted {emoji} to a message."
+#~ msgstr "{sender} がメッセージに {emoji} の反応。"
+
+#~ msgid "There does not seem to be a connection to the internet available."
+#~ msgstr "インターネットへの接続できないようです。"
+
+#~ msgid ""
+#~ "The backend database failed. Please restart the application or delete the "
+#~ "database and relink the application."
+#~ msgstr ""
+#~ "バックエンドデータベースのエラー。アプリを再起動、またはデータベースを削除"
+#~ "しアプリを再度リンクしてください。"
+
+#~ msgid ""
+#~ "You do not seem to be authorized with Signal. Please delete the database "
+#~ "and relink the application."
+#~ msgstr ""
+#~ "Signal の認証がありません。データベースを削除し、アプリを再度リンクしてく"
+#~ "ださい。"
+
+#~ msgid "Sending a message failed."
+#~ msgstr "メッセージの送信に失敗しました。"
+
+#~ msgid "Receiving a message failed."
+#~ msgstr "メッセージの受信に失敗しました。"
+
+#, fuzzy
+#~| msgctxt "accessibility"
+#~| msgid "Add an attachment"
+#~ msgid "Failed to upload an attachment"
+#~ msgstr "添付ファイルを追加"
+
+#~ msgid ""
+#~ "Something unexpected happened with the signal backend. Please retry later."
+#~ msgstr ""
+#~ "Signal バックエンドに予期しない問題が起きました。後で再試行してください。"
+
+#~ msgid "A part of the application crashed."
+#~ msgstr "アプリの一部がクラッシュしました。"
+
+#~ msgid "Please check your internet connection."
+#~ msgstr "インターネット接続を確認してください。"
+
+#~ msgid "Please delete the database and relink the device."
+#~ msgstr "データベースを削除し、アプリを再度リンクしてください。"
+
+#~ msgid "Please restart the application with logging and report this issue."
+#~ msgstr "ログを記録してアプリを再起動し、この問題を報告してください。"
 
 #~ msgctxt "accessibility"
 #~ msgid "Reset Session"

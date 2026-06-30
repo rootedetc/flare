@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-03 17:08+0200\n"
+"POT-Creation-Date: 2026-06-30 19:05+0200\n"
 "PO-Revision-Date: 2025-02-04 13:02+0000\n"
 "Last-Translator: Ricky Tigg <ricky.tigg@gmail.com>\n"
 "Language-Team: Finnish <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -19,13 +19,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.10-dev\n"
 
-#. translators: One per line: How you want to be credited as a, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
-#: data/resources/ui/about.blp:13 src/gui/window.rs:410
-msgid "translator-credits"
-msgstr "Jiri Grönroos"
-
 #: data/resources/ui/channel_info_dialog.blp:54
-#: data/resources/ui/setup_window.blp:377
+#: data/resources/ui/setup_window.blp:391
 msgid "Phone Number"
 msgstr "Puhelinnumero"
 
@@ -54,21 +49,18 @@ msgstr "Offline"
 msgid "Search"
 msgstr "Hae"
 
-#: data/resources/ui/channel_list.blp:26 data/resources/ui/window.blp:93
+#: data/resources/ui/channel_list.blp:26 data/resources/ui/window.blp:98
 msgctxt "accessibility"
 msgid "Search"
 msgstr "Hae"
 
 #: data/resources/ui/channel_list.blp:50
 #, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Add Conversation"
 msgid "No Conversations"
 msgstr "Lisää keskustelu"
 
 #: data/resources/ui/channel_list.blp:51
 #, fuzzy
-#| msgid "Reacting to a message"
 msgid "Waiting for messages"
 msgstr "Reagoi viesteihin"
 
@@ -125,22 +117,26 @@ msgctxt "tooltip"
 msgid "Message input"
 msgstr "Viestin syöttö"
 
-#: data/resources/ui/channel_messages.blp:283
+#: data/resources/ui/channel_messages.blp:286
 msgctxt "accessibility"
 msgid "Send"
 msgstr "Lähetä"
 
-#: data/resources/ui/channel_messages.blp:287
+#: data/resources/ui/channel_messages.blp:290
 msgctxt "tooltip"
 msgid "Send"
 msgstr "Lähetä"
 
-#: data/resources/ui/device_info_item.blp:18
+#: data/resources/ui/components/indicators.blp:18
+msgid "Edited"
+msgstr ""
+
+#: data/resources/ui/device_info_item.blp:21
 msgid "Unlink Device"
 msgstr "Poista laitteen linkitys"
 
 #: data/resources/ui/dialog_clear_messages.blp:5
-#: data/resources/ui/window.blp:203
+#: data/resources/ui/window.blp:208
 msgid "Clear messages"
 msgstr "Tyhjennä viestit"
 
@@ -153,9 +149,9 @@ msgstr ""
 "sovelluksen."
 
 #: data/resources/ui/dialog_clear_messages.blp:11
-#: data/resources/ui/dialog_unlink.blp:11
+#: data/resources/ui/dialog_unlink.blp:13
 #: data/resources/ui/linked_devices_window.blp:78
-#: src/gui/linked_devices_window.rs:139 src/gui/window.rs:458
+#: src/gui/linked_devices_window.rs:139 src/gui/window.rs:455
 msgid "Cancel"
 msgstr "Peruuta"
 
@@ -163,12 +159,12 @@ msgstr "Peruuta"
 msgid "Clear"
 msgstr "Tyhjennä"
 
-#: data/resources/ui/dialog_unlink.blp:5 data/resources/ui/window.blp:192
-#: src/gui/linked_devices_window.rs:138
+#: data/resources/ui/dialog_unlink.blp:5 data/resources/ui/window.blp:197
+#: data/resources/ui/window.blp:242 src/gui/linked_devices_window.rs:138
 msgid "Unlink"
 msgstr "Poista linkitys"
 
-#: data/resources/ui/dialog_unlink.blp:6
+#: data/resources/ui/dialog_unlink.blp:7
 msgid ""
 "This will unlink this device and remove all locally saved data. This will "
 "also close the application such that it can be relinked when opening it "
@@ -178,11 +174,11 @@ msgstr ""
 "tiedot. Tämä sulkee myös sovelluksen niin, että se voidaan yhdistää "
 "uudelleen, kun se avataan uudelleen."
 
-#: data/resources/ui/dialog_unlink.blp:12
+#: data/resources/ui/dialog_unlink.blp:14
 msgid "Unlink and delete all messages"
 msgstr "Poista linkitys ja poista kaikki viestit"
 
-#: data/resources/ui/dialog_unlink.blp:13
+#: data/resources/ui/dialog_unlink.blp:15
 msgid "Unlink but keep messages"
 msgstr "Poista linkitys mutta säilytä kaikki viestit"
 
@@ -194,8 +190,8 @@ msgstr "Virhe"
 msgid "Please consider reporting this error."
 msgstr "Harkitse tämän virheen ilmoittamista."
 
-#: data/resources/ui/error_dialog.blp:43 data/resources/ui/setup_window.blp:488
-#: data/resources/ui/submit_captcha_dialog.blp:28
+#: data/resources/ui/error_dialog.blp:43 data/resources/ui/setup_window.blp:504
+#: data/resources/ui/submit_captcha_dialog.blp:30
 msgid "Close"
 msgstr "Sulje"
 
@@ -204,7 +200,7 @@ msgid "Report"
 msgstr "Ilmoita"
 
 #: data/resources/ui/linked_devices_window.blp:13
-#: data/resources/ui/window.blp:197
+#: data/resources/ui/window.blp:202
 msgid "Linked Devices"
 msgstr "Linkitetyt laitteet"
 
@@ -249,21 +245,30 @@ msgstr "Tallenna nimellä…"
 msgid "Open with…"
 msgstr "Avaa sovelluksella…"
 
-#: data/resources/ui/message_item.blp:84
+#: data/resources/ui/message_item.blp:82
 msgid "This message is currently being sent"
 msgstr ""
 
-#: data/resources/ui/message_item.blp:95
+#: data/resources/ui/message_item.blp:93
 #, fuzzy
-#| msgid "Sending a message failed."
 msgid "Sending this message failed"
 msgstr "Viestin lähettäminen epäonnistui."
+
+#: data/resources/ui/message_item.blp:295
+msgid "Sent a message type that is currently not supported by Flare"
+msgstr ""
+
+#: data/resources/ui/message_item.blp:310
+#, fuzzy
+msgid "Message was deleted"
+msgstr "Viestien tallennus"
 
 #: data/resources/ui/new_channel_dialog.blp:13
 msgid "New Chat"
 msgstr "Uusi keskustelu"
 
-#: data/resources/ui/new_channel_dialog.blp:19 data/resources/ui/window.blp:81
+#: data/resources/ui/new_channel_dialog.blp:19 data/resources/ui/window.blp:32
+#: data/resources/ui/window.blp:86
 msgctxt "accessibility"
 msgid "Menu"
 msgstr "Valikko"
@@ -340,7 +345,7 @@ msgstr "Nouda ilmoituksia kun sovellus on suljettu"
 msgid "Mobile Compatibility"
 msgstr "Mobiiliyhteensopivuus"
 
-#: data/resources/ui/preferences_window.blp:53
+#: data/resources/ui/preferences_window.blp:54
 msgid ""
 "These options may want to be changed for a better experience on touch- and "
 "mobile devices. The default values of those preferences are chosen to be "
@@ -350,19 +355,19 @@ msgstr ""
 "saamiseksi kosketus- ja mobiililaitteilla. Näiden asetusten oletusarvot on "
 "valittu hyödyllisiksi pöytäkoneissa."
 
-#: data/resources/ui/preferences_window.blp:56
+#: data/resources/ui/preferences_window.blp:58
 msgid "Selectable Message Text"
 msgstr "Valittava viestin teksti"
 
-#: data/resources/ui/preferences_window.blp:57
+#: data/resources/ui/preferences_window.blp:59
 msgid "Selectable text can interfere with swipe-gestures on touch-screens"
 msgstr "Valittava teksti voi häiritä pyyhkäisyeleitä kosketusnäytöillä"
 
-#: data/resources/ui/preferences_window.blp:61
+#: data/resources/ui/preferences_window.blp:63
 msgid "Press “Enter” to Send Message"
 msgstr "Lähetä viesti painamalla \"Enter\""
 
-#: data/resources/ui/preferences_window.blp:62
+#: data/resources/ui/preferences_window.blp:65
 msgid ""
 "It may not be possible to send messages with newlines on touch keyboards not "
 "allowing “Control + Enter”"
@@ -385,7 +390,7 @@ msgstr "Flaren käyttöönotto"
 msgid "Flare"
 msgstr "Flare"
 
-#: data/resources/ui/setup_window.blp:53
+#: data/resources/ui/setup_window.blp:54
 msgid ""
 "Flare is an unofficial Signal client. Note that Flare is not stable and "
 "there are bugs to be expected. If you are experiencing any bugs, consult the "
@@ -407,30 +412,30 @@ msgstr ""
 "käytä Flarea. Katso <a href=\"https://gitlab.com/schmiddi-on-mobile/flare/-/"
 "blob/master/README.md#security\">README</a> saadaksesi lisätietoja."
 
-#: data/resources/ui/setup_window.blp:63 data/resources/ui/setup_window.blp:70
+#: data/resources/ui/setup_window.blp:65 data/resources/ui/setup_window.blp:72
 msgid "Setup Primary Device or Link Device?"
 msgstr "Aseta ensisijaiseksi laitteeksi vai linkitetyksi laitteeksi?"
 
-#: data/resources/ui/setup_window.blp:85 data/resources/ui/setup_window.blp:324
-#: data/resources/ui/setup_window.blp:331
+#: data/resources/ui/setup_window.blp:87 data/resources/ui/setup_window.blp:336
+#: data/resources/ui/setup_window.blp:343
 msgid "Primary Device"
 msgstr "Ensisijainen laite"
 
-#: data/resources/ui/setup_window.blp:97 data/resources/ui/setup_window.blp:158
-#: data/resources/ui/setup_window.blp:165
-#: data/resources/ui/setup_window.blp:182
+#: data/resources/ui/setup_window.blp:99 data/resources/ui/setup_window.blp:166
+#: data/resources/ui/setup_window.blp:173
+#: data/resources/ui/setup_window.blp:190
 msgid "Link Device"
 msgstr "Linkitä laite"
 
-#: data/resources/ui/setup_window.blp:112
+#: data/resources/ui/setup_window.blp:114
 msgid "You can use Flare either as a primary or secondary device."
 msgstr "Voit käyttää Flarea joko ensisijaisena tai linkitettynä laitteena"
 
-#: data/resources/ui/setup_window.blp:122
+#: data/resources/ui/setup_window.blp:124
 msgid "Linked Device (Recommended)"
 msgstr "Linkitetty laite (suositellaan)"
 
-#: data/resources/ui/setup_window.blp:127
+#: data/resources/ui/setup_window.blp:130
 msgid ""
 "Flare can be an application linked to your primary device, similar to the "
 "official Signal Desktop. This mode has been more extensively tested and "
@@ -439,21 +444,13 @@ msgstr ""
 "Flare voi olla linkitettynä ensisijaiseen laitteeseesi, kuten Signal "
 "Desktop. Tämä tila on paremmin testattu ja pääosin toimii."
 
-#: data/resources/ui/setup_window.blp:137
+#: data/resources/ui/setup_window.blp:141
 #, fuzzy
-#| msgid "Primary Device (Disabled)"
 msgid "Primary Device (Currently Broken)"
 msgstr "Ensisijainen laite (pois käytöstä)"
 
-#: data/resources/ui/setup_window.blp:142
+#: data/resources/ui/setup_window.blp:147
 #, fuzzy
-#| msgid ""
-#| "Flare can act as a primary device, similar to the official Signal "
-#| "applications on Android or IOS. This mode is currently not supported by "
-#| "Flare, even though initial tests seem to indicate that it works. If you "
-#| "are willing to test it, you may enable the button below (and if you don't "
-#| "know how to do that, you should not think about testing primary-device "
-#| "support)."
 msgid ""
 "Flare can act as a primary device, similar to the official Signal "
 "applications on Android or IOS. This mode is currently experimental in "
@@ -468,15 +465,14 @@ msgstr ""
 "kokeilemaan sitä, voit ottaa alla olevan napin käyttöön (jos et tiedä miten "
 "se tehdään, sinun ei pitäisi harkita ensisijaisen laitteen tuen testaamista)."
 
-#: data/resources/ui/setup_window.blp:148
+#: data/resources/ui/setup_window.blp:155
 msgid ""
-"Setting up Flare as a primary device is currently broken. Please downgrade "
-"Flare to version 0.18.1 temporarily to register, and afterwards update to "
-"the latest version to use Flare. See <a href=\"https://github.com/"
-"whisperfish/presage/issues/371\">this issue</a> for more information."
+"Setting up Flare as a primary device is currently broken. See <a "
+"href=\"https://github.com/whisperfish/presage/issues/371\">this issue</a> "
+"for more information."
 msgstr ""
 
-#: data/resources/ui/setup_window.blp:199
+#: data/resources/ui/setup_window.blp:208
 msgid ""
 "For linking as a secondary device, Flare will need a device name that will "
 "be shown in the official application."
@@ -484,21 +480,21 @@ msgstr ""
 "Toissijaisen laitteen linkittämiseen Flare tarvitsee laitteelle nimen, joka "
 "näkyy virallisessa sovelluksessa."
 
-#: data/resources/ui/setup_window.blp:210
+#: data/resources/ui/setup_window.blp:220
 msgid "Device Name"
 msgstr "Laitteen nimi"
 
-#: data/resources/ui/setup_window.blp:214
-#: data/resources/ui/setup_window.blp:385
+#: data/resources/ui/setup_window.blp:224
+#: data/resources/ui/setup_window.blp:399
 msgid "Developer Options"
 msgstr "Sovelluskehittäjien asetukset"
 
-#: data/resources/ui/setup_window.blp:217
-#: data/resources/ui/setup_window.blp:388
+#: data/resources/ui/setup_window.blp:227
+#: data/resources/ui/setup_window.blp:402
 msgid "Signal Servers"
 msgstr "Signal palvelin"
 
-#: data/resources/ui/setup_window.blp:223
+#: data/resources/ui/setup_window.blp:234
 msgid ""
 "The next page will show a QR code which has to be scanned from the primary "
 "device. Note that you only have a timeframe of about one minute to scan the "
@@ -509,35 +505,35 @@ msgstr ""
 "laitteeltasi. Huomaa, että sinulla on vain minuutti aikaa skannata koodi, "
 "joten otathan virallisen Signal sovelluksen auki QR koodin skannausta varten."
 
-#: data/resources/ui/setup_window.blp:232
 #: data/resources/ui/setup_window.blp:244
-#: data/resources/ui/setup_window.blp:298
+#: data/resources/ui/setup_window.blp:256
+#: data/resources/ui/setup_window.blp:310
 msgid "Link device"
 msgstr "Linkitä laite"
 
-#: data/resources/ui/setup_window.blp:249
+#: data/resources/ui/setup_window.blp:261
 msgid "Scan Code"
 msgstr "Skannaa koodi"
 
-#: data/resources/ui/setup_window.blp:250
+#: data/resources/ui/setup_window.blp:262
 msgid "Scan this code with another Signal app logged into your account."
 msgstr ""
 "Skannaa tämä koodi toisella Signal sovelluksella, joka on kirjautuneena "
 "Signal tilillesi."
 
-#: data/resources/ui/setup_window.blp:277
+#: data/resources/ui/setup_window.blp:289
 msgid "Link without scanning"
 msgstr "Linkitä skannaamatta"
 
-#: data/resources/ui/setup_window.blp:287
+#: data/resources/ui/setup_window.blp:299
 msgid "Manual linking"
 msgstr "Manuaalinen linkitys"
 
-#: data/resources/ui/setup_window.blp:303
+#: data/resources/ui/setup_window.blp:315
 msgid "Manual Linking"
 msgstr "Manuaalinen Linkitys"
 
-#: data/resources/ui/setup_window.blp:304
+#: data/resources/ui/setup_window.blp:316
 msgid ""
 "If your device can't scan the QR code, you can manually enter the link "
 "provided here"
@@ -545,15 +541,15 @@ msgstr ""
 "Jos et pysty skannaamaan QR koodia, voit lisätä sen manuaalisesti "
 "kopioimalla täältä löytyvä linkki"
 
-#: data/resources/ui/setup_window.blp:315
+#: data/resources/ui/setup_window.blp:327
 msgid "Copy to clipboard"
 msgstr "Kopioi leikepöydälle"
 
-#: data/resources/ui/setup_window.blp:348
+#: data/resources/ui/setup_window.blp:360
 msgid "Continue"
 msgstr "Jatka"
 
-#: data/resources/ui/setup_window.blp:365
+#: data/resources/ui/setup_window.blp:378
 msgid ""
 "For registering as a primary device, Flare will need your phone number and a "
 "completion of the captcha. Please give the phone number in international "
@@ -571,12 +567,12 @@ msgstr ""
 "liitä se alla olevaan kenttään. Huomaa, että captcha on voimassa vain "
 "minuutin, joten toimi nopeasti."
 
-#: data/resources/ui/setup_window.blp:381
-#: data/resources/ui/submit_captcha_dialog.blp:20
+#: data/resources/ui/setup_window.blp:395
+#: data/resources/ui/submit_captcha_dialog.blp:22
 msgid "Captcha"
 msgstr "Captcha"
 
-#: data/resources/ui/setup_window.blp:394
+#: data/resources/ui/setup_window.blp:409
 msgid ""
 "After submitting this information, you will get a SMS from Signal with a "
 "verification code. Insert this verification code on the next page."
@@ -584,28 +580,24 @@ msgstr ""
 "Kun olet täyttänyt tiedot, saat tekstiviestinä vahvistuskoodin Signalilta. "
 "Kirjoita tämä vahvistuskoodi seuraavalla sivulla."
 
-#: data/resources/ui/setup_window.blp:404
-#: data/resources/ui/setup_window.blp:412
-#: data/resources/ui/setup_window.blp:429
-#: data/resources/ui/setup_window.blp:455
+#: data/resources/ui/setup_window.blp:420
+#: data/resources/ui/setup_window.blp:428
+#: data/resources/ui/setup_window.blp:445
+#: data/resources/ui/setup_window.blp:471
 msgid "Confirm"
 msgstr "Vahvista"
 
-#: data/resources/ui/setup_window.blp:445
+#: data/resources/ui/setup_window.blp:461
 msgid "Insert the verification code you received from Signal here."
 msgstr "Kirjoita vahvistuskoodi jonka sait Signalilta tähän."
 
-#: data/resources/ui/setup_window.blp:463
-#: data/resources/ui/setup_window.blp:471
+#: data/resources/ui/setup_window.blp:479
+#: data/resources/ui/setup_window.blp:487
 msgid "Finished"
 msgstr "Valmista"
 
-#: data/resources/ui/setup_window.blp:504
+#: data/resources/ui/setup_window.blp:521
 #, fuzzy
-#| msgid ""
-#| "Flare is almost ready, it is waiting for contacts to finish syncing. This "
-#| "may take a few seconds, you can start to use Flare once the contacts are "
-#| "synced. A few final notes before you start using Flare:"
 msgid ""
 "Flare is almost ready, it will now attempt to sync your contacts. A few "
 "final notes before you start using Flare:"
@@ -614,11 +606,11 @@ msgstr ""
 "Siinä saattaa mennä hetki, voit alkaa käyttämään Flarea synkronoinnin "
 "valmistuttua. Muutama asia ennen kuin alat käyttämään Flarea:"
 
-#: data/resources/ui/setup_window.blp:514
+#: data/resources/ui/setup_window.blp:532
 msgid "Known Bugs"
 msgstr "Tunnettuja bugeja"
 
-#: data/resources/ui/setup_window.blp:519
+#: data/resources/ui/setup_window.blp:538
 #, fuzzy
 msgid ""
 "Due to an upstream bug, most synced contacts display as \"Unknown Contact\" "
@@ -638,11 +630,11 @@ msgstr ""
 "vioista on <a href=\"https://gitlab.com/schmiddi-on-mobile/flare/-/issues/?"
 "label_name%5B%5D=bug\">ongelmien seurannassa</a>."
 
-#: data/resources/ui/setup_window.blp:530
+#: data/resources/ui/setup_window.blp:550
 msgid "Contact"
 msgstr "Ota Yhteyttä"
 
-#: data/resources/ui/setup_window.blp:535
+#: data/resources/ui/setup_window.blp:556
 msgid ""
 "Want to leave some feedback about Flare, or just talk a little bit? Our <a "
 "href=\"https://matrix.to/#/#flare-signal:matrix.org\">Matrix room</a> is "
@@ -713,12 +705,11 @@ msgid "Load more messages"
 msgstr "Lataa lisää viestejä"
 
 #: data/resources/ui/submit_captcha_dialog.blp:5
-#: data/resources/ui/window.blp:208
+#: data/resources/ui/window.blp:213
 msgid "Submit Captcha"
 msgstr "Täytä captcha"
 
-#. Translators: Do not translate tags around "on this website".
-#: data/resources/ui/submit_captcha_dialog.blp:7
+#: data/resources/ui/submit_captcha_dialog.blp:8
 msgid ""
 "Submit a Captcha challenge. The token can be obtained from the error message "
 "that was displayed from Flare. The captcha must be filled out <a "
@@ -731,11 +722,11 @@ msgstr ""
 "generate.html\">täällä</a> ja linkki kohdasta \"Open Signal\" täytyy liittää "
 "sitä vastaavaan kohtaan. Huomaa, että captcha on voimassa vain minuutin."
 
-#: data/resources/ui/submit_captcha_dialog.blp:16
+#: data/resources/ui/submit_captcha_dialog.blp:18
 msgid "Token"
 msgstr "Token"
 
-#: data/resources/ui/submit_captcha_dialog.blp:29
+#: data/resources/ui/submit_captcha_dialog.blp:31
 msgid "Submit"
 msgstr "Lähetä"
 
@@ -753,246 +744,149 @@ msgctxt "tooltip"
 msgid "Insert emoji"
 msgstr "Syötä emoji"
 
-#: data/resources/ui/window.blp:42
+#: data/resources/ui/window.blp:47
 #, fuzzy
-#| msgid "Sending messages"
 msgid "Loading Messages"
 msgstr "Lähetä viestejä"
 
-#: data/resources/ui/window.blp:57
+#: data/resources/ui/window.blp:62
 msgid "Channel list"
 msgstr "Kanavat"
 
-#: data/resources/ui/window.blp:70
+#: data/resources/ui/window.blp:75
 msgctxt "accessibility"
 msgid "Add Conversation"
 msgstr "Lisää keskustelu"
 
-#: data/resources/ui/window.blp:111
+#: data/resources/ui/window.blp:116
 msgid "Chat"
 msgstr "Keskustelut"
 
-#: data/resources/ui/window.blp:187
+#: data/resources/ui/window.blp:192
 msgid "Settings"
 msgstr "Asetukset"
 
-#: data/resources/ui/window.blp:213
+#: data/resources/ui/window.blp:218
 msgid "Synchronize Contacts"
 msgstr "Synkronoi kontaktit"
 
-#: data/resources/ui/window.blp:218
+#: data/resources/ui/window.blp:223
 msgid "Keybindings"
 msgstr "Näppäimistösidokset"
 
-#: data/resources/ui/window.blp:223
+#: data/resources/ui/window.blp:228 data/resources/ui/window.blp:247
 msgid "About"
 msgstr "Tietoja"
 
-#: data/resources/ui/window.blp:228
+#: data/resources/ui/window.blp:233 data/resources/ui/window.blp:252
 msgid "Quit"
 msgstr "Lopeta"
 
-#: src/backend/channel.rs:589 src/backend/channel.rs:773
-msgid "Note to self"
-msgstr "Muistiinpano itselle"
-
-#: src/backend/channel.rs:828
+#: src/backend/channel.rs:399
 msgid "is typing"
 msgstr "kirjoittaa"
 
-#: src/backend/channel.rs:838
+#: src/backend/channel.rs:409
 #, fuzzy
-#| msgid "is typing"
 msgid "{} is typing"
 msgid_plural "{} are typing"
 msgstr[0] "kirjoittaa"
 msgstr[1] "kirjoittaa"
 
-#: src/backend/contact.rs:213 src/backend/contact.rs:291
-msgid "Unknown contact"
-msgstr "Tuntematon kontakti"
-
-#: src/backend/manager.rs:466
-msgid "You"
-msgstr "Sinä"
-
-#: src/backend/message/call_message.rs:95
-msgid "Incoming call"
-msgstr "Tuleva puhelu"
-
-#: src/backend/message/call_message.rs:96
-msgid "Outgoing call"
-msgstr "Lähtevä puhelu"
-
-#: src/backend/message/call_message.rs:97
-msgid "Call started"
-msgstr "Puhelu alkoi"
-
-#: src/backend/message/call_message.rs:98
-msgid "Call ended"
-msgstr "Puhelu loppui"
-
-#: src/backend/message/call_message.rs:99
-msgid "Call declined"
-msgstr "Soitto hylätty"
-
-#: src/backend/message/call_message.rs:100
-msgid "Unanswered call"
-msgstr "Vastaamaton puhelu"
-
-#: src/backend/message/reaction_message.rs:79
-msgid "{sender} reacted {emoji} to a message."
-msgstr "{sender} reagoi viestiin {emoji}"
-
-#: src/backend/message/reaction_message.rs:87
-msgid "Reacted {emoji} to a message."
+#: src/backend/message.rs:97
+#, fuzzy
+msgid "Reacted {} to a message"
 msgstr "Reagoi viestiin {emoji}"
 
-#: src/backend/message/text_message.rs:428
+#: src/backend/message.rs:433
 msgid "Sent an image"
 msgid_plural "Sent {} images"
 msgstr[0] "Lähetti kuvan"
 msgstr[1] "Lähetti {} kuvaa"
 
-#: src/backend/message/text_message.rs:430
+#: src/backend/message.rs:435
 msgid "Sent an video"
 msgid_plural "Sent {} videos"
 msgstr[0] "Lähetti videon"
 msgstr[1] "Lähetti {} videota"
 
-#: src/backend/message/text_message.rs:433
+#: src/backend/message.rs:438
 msgid "Sent a voice message"
 msgid_plural "Sent {} voice messages"
 msgstr[0] "Lähetti ääniviestin"
 msgstr[1] "Lähetti {} ääniviestiä"
 
-#: src/backend/message/text_message.rs:438
+#: src/backend/message.rs:443
 msgid "Sent a file"
 msgid_plural "Sent {} files"
 msgstr[0] "Lähetti tiedoston"
 msgstr[1] "Lähetti {} tiedostoa"
 
-#: src/error.rs:131
+#: src/error.rs:70
 msgid "I/O Error."
 msgstr "Syöttö-/tulostevirhe."
 
-#: src/error.rs:135
-msgid "There does not seem to be a connection to the internet available."
-msgstr "Internet-yhteyttä ei näytä olevan saatavilla."
-
-#: src/error.rs:138
+#: src/error.rs:72
 msgid "Something glib-related failed."
 msgstr "Jotain glib:iin liittyvää meni pieleen."
 
-#: src/error.rs:141
+#: src/error.rs:75
 #, fuzzy
 msgid "The communication with libsecret failed."
 msgstr "Yhteydenpito Libsecretin kanssa epäonnistui."
 
-#: src/error.rs:147
-msgid ""
-"The backend database failed. Please restart the application or delete the "
-"database and relink the application."
-msgstr ""
-"Taustatietokanta epäonnistui. Käynnistä sovellus uudelleen tai poista "
-"tietokanta ja linkitä sovellus uudelleen."
-
-#: src/error.rs:154
-msgid ""
-"You do not seem to be authorized with Signal. Please delete the database and "
-"relink the application."
-msgstr ""
-"Sinulla ei näytä olevan valtuutusta Signaliin. Poista tietokanta ja linkitä "
-"sovellus uudelleen."
-
-#: src/error.rs:158
-msgid "Sending a message failed."
-msgstr "Viestin lähettäminen epäonnistui."
-
-#: src/error.rs:161
-msgid "Receiving a message failed."
-msgstr "Viestin vastaanotto epäonnistui."
-
-#: src/error.rs:164
-#, fuzzy
-#| msgctxt "accessibility"
-#| msgid "Add an attachment"
-msgid "Failed to upload an attachment"
-msgstr "Lisää liite"
-
-#: src/error.rs:170
-msgid ""
-"Something unexpected happened with the signal backend. Please retry later."
-msgstr ""
-"Jotain odottamatonta tapahtui signaalin taustajärjestelmän kanssa. Yritä "
-"myöhemmin uudelleen."
-
-#: src/error.rs:176
+#: src/error.rs:80
 msgid "The application seems to be misconfigured."
 msgstr "Sovellus näyttää olevan väärin konfiguroitu."
 
-#: src/error.rs:179
-msgid "A part of the application crashed."
-msgstr "Osa sovelluksesta kaatui."
+#: src/error.rs:83
+msgid "Backend error"
+msgstr ""
 
-#: src/error.rs:189
-msgid "Please check your internet connection."
-msgstr "Tarkista internetyhteytesi."
-
-#: src/error.rs:194
-msgid "Please delete the database and relink the device."
-msgstr "Poista tietokanta ja linkitä laite uudelleen."
-
-#: src/error.rs:204
+#: src/error.rs:97
 msgid "The database path at {} is no folder."
 msgstr "Tietokannan polku kohdassa {} ei ole kansiota."
 
-#: src/error.rs:209
+#: src/error.rs:102
 #, fuzzy
 msgid "The database path at {path} is cannot be created due to error {error}."
 msgstr "Tietokannan polku kohdassa {} ei ole kansiota."
 
-#: src/error.rs:216
-msgid "Please restart the application with logging and report this issue."
-msgstr ""
-"Käynnistä sovellus uudelleen loggaamisella tämän ikkunan sulkemisen jälkeen "
-"ja raportoi tästä."
-
-#: src/gui/channel_info_dialog.rs:166
+#: src/gui/channel_info_dialog.rs:167
 msgid "Never"
 msgstr "Ei koskaan"
 
-#: src/gui/channel_info_dialog.rs:171
+#: src/gui/channel_info_dialog.rs:172
 msgid "{} week"
 msgid_plural "{} weeks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/gui/channel_info_dialog.rs:181
+#: src/gui/channel_info_dialog.rs:182
 msgid "{} day"
 msgid_plural "{} days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/gui/channel_info_dialog.rs:191
+#: src/gui/channel_info_dialog.rs:192
 msgid "{} hour"
 msgid_plural "{} hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/gui/channel_info_dialog.rs:201
+#: src/gui/channel_info_dialog.rs:202
 msgid "{} minute"
 msgid_plural "{} minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/gui/channel_info_dialog.rs:211
+#: src/gui/channel_info_dialog.rs:212
 msgid "{} second"
 msgid_plural "{} seconds"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/gui/channel_item.rs:63
+#: src/gui/channel_item.rs:62
 msgid "Draft"
 msgstr "Luonnos"
 
@@ -1035,7 +929,7 @@ msgctxt "Signal Server"
 msgid "Staging"
 msgstr ""
 
-#: src/gui/setup_window.rs:132
+#: src/gui/setup_window.rs:135
 msgid "Copied to clipboard"
 msgstr "Kopioi leikepöydälle"
 
@@ -1076,21 +970,25 @@ msgstr "%a %e. %b"
 msgid "Attachment"
 msgstr "Liite"
 
-#: src/gui/window.rs:451 src/gui/window.rs:460
+#. translators: One per line: How you want to be credited as a, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
+#: src/gui/window.rs:407
+msgid "translator-credits"
+msgstr "Jiri Grönroos"
+
+#: src/gui/window.rs:448 src/gui/window.rs:457
 msgid "Remove Messages"
 msgstr "Poista viestejä"
 
-#: src/gui/window.rs:453
+#: src/gui/window.rs:450
 msgid "This will remove all locally stored messages from this channel"
 msgstr "Tämä tyhjentää kaikki paikallisesti tallennetut viestit"
 
-#: src/gui/window.rs:786
+#: src/gui/window.rs:783
 msgid "Loading messages from: {date}"
 msgstr ""
 
-#: src/gui/window.rs:791
+#: src/gui/window.rs:788
 #, fuzzy
-#| msgid "Replying to a message"
 msgid "Preparing to receive messages"
 msgstr "Vastaa viesteihin"
 
@@ -1105,7 +1003,7 @@ msgid "messaging;chat;signal;"
 msgstr "viestittely;chat;signal;"
 
 #. Translators: Description of Flare in metainfo.
-#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:28
+#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:30
 msgid ""
 "Flare is an unofficial app for Signal. It is still in development and "
 "doesn't include all the features that the official Signal apps do. More "
@@ -1116,7 +1014,7 @@ msgstr ""
 "Lisätietoja löydät projektin suunnitelmasta."
 
 #. Translators: Description of Flare in metainfo: Security note
-#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:32
+#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:34
 msgid ""
 "Please note that using this application will probably worsen your security "
 "compared to using official Signal applications. Use with care when handling "
@@ -1128,7 +1026,7 @@ msgstr ""
 "arkaluontoisen tiedon kanssa. Tarkista projektit README:stä saadaksesi lisää "
 "tietoa turvallisuudesta."
 
-#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:901
+#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:923
 msgid "Overview of the application"
 msgstr "Yleiskatsaus"
 
@@ -1191,6 +1089,85 @@ msgstr "Lähetä viesti painamalla Enter-näppäintä"
 #: data/de.schmidhuberj.Flare.gschema.xml:63
 msgid "How to sort contacts, e.g with \"firstname\" or \"surname\""
 msgstr "Kuinka lajitella kontaktit, kuten etunimen tai sukunimen perusteella"
+
+#~ msgid "Note to self"
+#~ msgstr "Muistiinpano itselle"
+
+#~ msgid "Unknown contact"
+#~ msgstr "Tuntematon kontakti"
+
+#~ msgid "You"
+#~ msgstr "Sinä"
+
+#~ msgid "Incoming call"
+#~ msgstr "Tuleva puhelu"
+
+#~ msgid "Outgoing call"
+#~ msgstr "Lähtevä puhelu"
+
+#~ msgid "Call started"
+#~ msgstr "Puhelu alkoi"
+
+#~ msgid "Call ended"
+#~ msgstr "Puhelu loppui"
+
+#~ msgid "Call declined"
+#~ msgstr "Soitto hylätty"
+
+#~ msgid "Unanswered call"
+#~ msgstr "Vastaamaton puhelu"
+
+#~ msgid "{sender} reacted {emoji} to a message."
+#~ msgstr "{sender} reagoi viestiin {emoji}"
+
+#~ msgid "There does not seem to be a connection to the internet available."
+#~ msgstr "Internet-yhteyttä ei näytä olevan saatavilla."
+
+#~ msgid ""
+#~ "The backend database failed. Please restart the application or delete the "
+#~ "database and relink the application."
+#~ msgstr ""
+#~ "Taustatietokanta epäonnistui. Käynnistä sovellus uudelleen tai poista "
+#~ "tietokanta ja linkitä sovellus uudelleen."
+
+#~ msgid ""
+#~ "You do not seem to be authorized with Signal. Please delete the database "
+#~ "and relink the application."
+#~ msgstr ""
+#~ "Sinulla ei näytä olevan valtuutusta Signaliin. Poista tietokanta ja "
+#~ "linkitä sovellus uudelleen."
+
+#~ msgid "Sending a message failed."
+#~ msgstr "Viestin lähettäminen epäonnistui."
+
+#~ msgid "Receiving a message failed."
+#~ msgstr "Viestin vastaanotto epäonnistui."
+
+#, fuzzy
+#~| msgctxt "accessibility"
+#~| msgid "Add an attachment"
+#~ msgid "Failed to upload an attachment"
+#~ msgstr "Lisää liite"
+
+#~ msgid ""
+#~ "Something unexpected happened with the signal backend. Please retry later."
+#~ msgstr ""
+#~ "Jotain odottamatonta tapahtui signaalin taustajärjestelmän kanssa. Yritä "
+#~ "myöhemmin uudelleen."
+
+#~ msgid "A part of the application crashed."
+#~ msgstr "Osa sovelluksesta kaatui."
+
+#~ msgid "Please check your internet connection."
+#~ msgstr "Tarkista internetyhteytesi."
+
+#~ msgid "Please delete the database and relink the device."
+#~ msgstr "Poista tietokanta ja linkitä laite uudelleen."
+
+#~ msgid "Please restart the application with logging and report this issue."
+#~ msgstr ""
+#~ "Käynnistä sovellus uudelleen loggaamisella tämän ikkunan sulkemisen "
+#~ "jälkeen ja raportoi tästä."
 
 #~ msgctxt "accessibility"
 #~ msgid "Reset Session"
@@ -1279,10 +1256,6 @@ msgstr "Kuinka lajitella kontaktit, kuten etunimen tai sukunimen perusteella"
 #, fuzzy
 #~ msgid "Keyboard shortcut Ctrl+Q to close window."
 #~ msgstr "Näytä pikanäppäimet"
-
-#, fuzzy
-#~ msgid "Message deletion."
-#~ msgstr "Viestien tallennus"
 
 #, fuzzy
 #~ msgid "Updated application icon and emblem."
