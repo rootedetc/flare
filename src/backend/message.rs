@@ -152,10 +152,7 @@ impl Message {
     }
 
     fn text_message(&self) -> Option<ftypes::TextMessage> {
-        let ftypes::MainMessageContent::Text(message) = self.inner().content.inner else {
-            return None;
-        };
-        Some(message)
+        self.inner().active_text_message().cloned()
     }
 
     pub(super) async fn init_data(&self) {
