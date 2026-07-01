@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-30 19:05+0200\n"
-"PO-Revision-Date: 2026-04-04 23:09+0000\n"
+"PO-Revision-Date: 2026-07-02 12:01+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/flare/et/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17-dev\n"
+"X-Generator: Weblate 2026.7.dev0\n"
 
 #: data/resources/ui/channel_info_dialog.blp:54
 #: data/resources/ui/setup_window.blp:391
@@ -129,7 +129,7 @@ msgstr "Saada"
 
 #: data/resources/ui/components/indicators.blp:18
 msgid "Edited"
-msgstr ""
+msgstr "Muudetud"
 
 #: data/resources/ui/device_info_item.blp:21
 msgid "Unlink Device"
@@ -254,12 +254,11 @@ msgstr "Seda sõnumit ei õnnestunud saata"
 
 #: data/resources/ui/message_item.blp:295
 msgid "Sent a message type that is currently not supported by Flare"
-msgstr ""
+msgstr "Saatsid sellist tüüpi sõnumi, mis hetkel pole Flare'is toetatud"
 
 #: data/resources/ui/message_item.blp:310
-#, fuzzy
 msgid "Message was deleted"
-msgstr "Kas sõnumeid on võimalik valida"
+msgstr "Sõnum on kustutatud"
 
 #: data/resources/ui/new_channel_dialog.blp:13
 msgid "New Chat"
@@ -466,16 +465,14 @@ msgstr ""
 "saa veel Flare'is teha)."
 
 #: data/resources/ui/setup_window.blp:155
-#, fuzzy
 msgid ""
 "Setting up Flare as a primary device is currently broken. See <a "
 "href=\"https://github.com/whisperfish/presage/issues/371\">this issue</a> "
 "for more information."
 msgstr ""
-"Flare'i lisamine põhiseadmeks hetkel ei tööta. Registreerimiseks palun "
-"ajutisel paigalda Flare'i rakenduse vanem versioon 0.18.1 ning seejärel "
-"uuenda viimase versioonini. Lisateavet leiad <a href=\"https://github.com/"
-"whisperfish/presage/issues/371\">siit veakirjeldusest</a>."
+"Flare'i lisamine põhiseadmeks hetkel ei tööta. Lisateavet leiad <a "
+"href=\"https://github.com/whisperfish/presage/issues/371\">siit "
+"veakirjeldusest</a>."
 
 #: data/resources/ui/setup_window.blp:208
 msgid ""
@@ -799,9 +796,8 @@ msgstr[0] "{} kirjutab"
 msgstr[1] "{} kirjutavad"
 
 #: src/backend/message.rs:97
-#, fuzzy
 msgid "Reacted {} to a message"
-msgstr "Reaktsioon sõnumile oli {emoji}."
+msgstr "Reageerisid sõnumile: {}"
 
 #: src/backend/message.rs:433
 msgid "Sent an image"
@@ -845,7 +841,7 @@ msgstr "Rakendus tundub olema valesti seadistatud."
 
 #: src/error.rs:83
 msgid "Backend error"
-msgstr ""
+msgstr "Taustateenuse viga"
 
 #: src/error.rs:97
 msgid "The database path at {} is no folder."
