@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-30 19:05+0200\n"
-"PO-Revision-Date: 2026-04-07 07:09+0000\n"
-"Last-Translator: vincentweblate <vincent-weblate@vanadrighem.eu>\n"
+"PO-Revision-Date: 2026-07-02 12:01+0000\n"
+"Last-Translator: luke <cont-misc.xm2mj@aleeas.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/schmiddi-on-mobile/"
 "flare/nl/>\n"
 "Language: nl\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17-dev\n"
+"X-Generator: Weblate 2026.7.dev0\n"
 
 #: data/resources/ui/channel_info_dialog.blp:54
 #: data/resources/ui/setup_window.blp:391
@@ -129,7 +129,7 @@ msgstr "Versturen"
 
 #: data/resources/ui/components/indicators.blp:18
 msgid "Edited"
-msgstr ""
+msgstr "Bewerkt"
 
 #: data/resources/ui/device_info_item.blp:21
 msgid "Unlink Device"
@@ -254,12 +254,11 @@ msgstr "Versturen mislukt"
 
 #: data/resources/ui/message_item.blp:295
 msgid "Sent a message type that is currently not supported by Flare"
-msgstr ""
+msgstr "Berichttype verzonden dat momenteel niet door Flare wordt ondersteund"
 
 #: data/resources/ui/message_item.blp:310
-#, fuzzy
 msgid "Message was deleted"
-msgstr "Berichtopslag"
+msgstr "Bericht was verwijderd"
 
 #: data/resources/ui/new_channel_dialog.blp:13
 msgid "New Chat"
@@ -466,16 +465,14 @@ msgstr ""
 "als primair apparaat."
 
 #: data/resources/ui/setup_window.blp:155
-#, fuzzy
 msgid ""
 "Setting up Flare as a primary device is currently broken. See <a "
 "href=\"https://github.com/whisperfish/presage/issues/371\">this issue</a> "
 "for more information."
 msgstr ""
-"Het instellen van Flare als primair apparaat werkt momenteel niet. Downgrade "
-"Flare tijdelijk naar versie 0.18.1 om te registreren en update daarna naar "
-"de nieuwste versie om Flare te gebruiken. Zie <a href=\"https://github.com/"
-"whisperfish/presage/issues/371\">dit probleem</a> voor meer informatie."
+"Het instellen van Flare als primair apparaat werkt momenteel niet. Zie <a "
+"href=\"https://github.com/whisperfish/presage/issues/371\">dit probleem</a> "
+"voor meer informatie."
 
 #: data/resources/ui/setup_window.blp:208
 msgid ""
@@ -796,9 +793,8 @@ msgstr[0] "{} is aan het typen"
 msgstr[1] "{} zijn aan het typen"
 
 #: src/backend/message.rs:97
-#, fuzzy
 msgid "Reacted {} to a message"
-msgstr "Gereageerd met {emoji} op een bericht."
+msgstr "Gereageerd met {} op een bericht"
 
 #: src/backend/message.rs:433
 msgid "Sent an image"
@@ -842,7 +838,7 @@ msgstr "De app lijkt niet goed te zijn ingesteld."
 
 #: src/error.rs:83
 msgid "Backend error"
-msgstr ""
+msgstr "Backend-fout"
 
 #: src/error.rs:97
 msgid "The database path at {} is no folder."
