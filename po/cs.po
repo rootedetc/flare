@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-30 19:05+0200\n"
-"PO-Revision-Date: 2026-04-19 12:09+0000\n"
-"Last-Translator: Rosťa Václavík <placa22@gmail.com>\n"
+"PO-Revision-Date: 2026-07-02 12:01+0000\n"
+"Last-Translator: Pavel Borecki <pavel.borecki@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/schmiddi-on-mobile/"
 "flare/cs/>\n"
 "Language: cs\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
-"X-Generator: Weblate 5.17.1-dev\n"
+"X-Generator: Weblate 2026.7.dev0\n"
 
 #: data/resources/ui/channel_info_dialog.blp:54
 #: data/resources/ui/setup_window.blp:391
@@ -60,7 +60,7 @@ msgstr "Žádné konverzace"
 
 #: data/resources/ui/channel_list.blp:51
 msgid "Waiting for messages"
-msgstr "Čekám na zprávy"
+msgstr "Čeká se na zprávy"
 
 #: data/resources/ui/channel_list.blp:87
 msgid ""
@@ -129,7 +129,7 @@ msgstr "Odeslat"
 
 #: data/resources/ui/components/indicators.blp:18
 msgid "Edited"
-msgstr ""
+msgstr "Upraveno"
 
 #: data/resources/ui/device_info_item.blp:21
 msgid "Unlink Device"
@@ -243,21 +243,19 @@ msgstr "Otevřít s…"
 
 #: data/resources/ui/message_item.blp:82
 msgid "This message is currently being sent"
-msgstr ""
+msgstr "Tato správa je momentálně posílána"
 
 #: data/resources/ui/message_item.blp:93
-#, fuzzy
 msgid "Sending this message failed"
-msgstr "Selhalo zaslání zprávy."
+msgstr "Odeslání této zprávy se nezdařilo"
 
 #: data/resources/ui/message_item.blp:295
 msgid "Sent a message type that is currently not supported by Flare"
-msgstr ""
+msgstr "Odeslal/a zprávu typu která zatím není Flare podporována"
 
 #: data/resources/ui/message_item.blp:310
-#, fuzzy
 msgid "Message was deleted"
-msgstr "Mohou zprávy být označeny"
+msgstr "Zpráva byla smazána"
 
 #: data/resources/ui/new_channel_dialog.blp:13
 msgid "New Chat"
@@ -267,7 +265,7 @@ msgstr "Nový chat"
 #: data/resources/ui/window.blp:86
 msgctxt "accessibility"
 msgid "Menu"
-msgstr "Menu"
+msgstr "Nabídka"
 
 #: data/resources/ui/new_channel_dialog.blp:34
 msgid "Search Contacts"
@@ -279,7 +277,7 @@ msgstr "Seřadit kontakty podle:"
 
 #: data/resources/ui/new_channel_dialog.blp:73
 msgid "First Name"
-msgstr "Křestní jméno"
+msgstr "Jméno"
 
 #: data/resources/ui/new_channel_dialog.blp:79
 msgid "Surname"
@@ -442,9 +440,8 @@ msgstr ""
 "Signal pro počítače. Tento režim byl rozsáhleji testován a většinově funguje."
 
 #: data/resources/ui/setup_window.blp:141
-#, fuzzy
 msgid "Primary Device (Currently Broken)"
-msgstr "Hlavní zařízení (experimentální)"
+msgstr "Hlavní zařízení (v tuto chvíli rozbité)"
 
 #: data/resources/ui/setup_window.blp:147
 msgid ""
@@ -468,6 +465,9 @@ msgid ""
 "href=\"https://github.com/whisperfish/presage/issues/371\">this issue</a> "
 "for more information."
 msgstr ""
+"Nastavení Flare jako hlavního zařízení je v tuto chvíli rozbité. Viz <a "
+"href=\"https://github.com/whisperfish/presage/issues/371\">toto hlášení</a> "
+"ohledně dalších informací."
 
 #: data/resources/ui/setup_window.blp:208
 msgid ""
@@ -592,14 +592,12 @@ msgid "Finished"
 msgstr "Hotovo"
 
 #: data/resources/ui/setup_window.blp:521
-#, fuzzy
 msgid ""
 "Flare is almost ready, it will now attempt to sync your contacts. A few "
 "final notes before you start using Flare:"
 msgstr ""
-"Flare je téměř připravená, pouze čeká, než se synchronizují kontakty. To "
-"může trvat pár sekund a až se synchronizace dokončí, můžete začít používat "
-"Flare. Pár poznámek na závěr než začnete používat Flare:"
+"Flare je téměř připravené – nyní se pokusí sesynchronizovat vaše kontakty. A "
+"ještě několik poznámek na závěr než ho začnete používat:"
 
 #: data/resources/ui/setup_window.blp:532
 msgid "Known Bugs"
@@ -743,9 +741,8 @@ msgid "Insert emoji"
 msgstr "Vložit emotikonu"
 
 #: data/resources/ui/window.blp:47
-#, fuzzy
 msgid "Loading Messages"
-msgstr "Hlasové zprávy"
+msgstr "Načítání zpráv"
 
 #: data/resources/ui/window.blp:62
 msgid "Channel list"
@@ -785,17 +782,15 @@ msgid "is typing"
 msgstr "právě píše"
 
 #: src/backend/channel.rs:409
-#, fuzzy
 msgid "{} is typing"
 msgid_plural "{} are typing"
-msgstr[0] "právě píše"
-msgstr[1] "právě píše"
-msgstr[2] "právě píše"
+msgstr[0] "{} píše"
+msgstr[1] "{} píší"
+msgstr[2] "{} píše"
 
 #: src/backend/message.rs:97
-#, fuzzy
 msgid "Reacted {} to a message"
-msgstr "Reagoval/a na zprávu s {emoji}."
+msgstr "Reagoval/a na zprávu s {}"
 
 #: src/backend/message.rs:433
 msgid "Sent an image"
@@ -843,7 +838,7 @@ msgstr "V konfiguraci aplikace je chyba."
 
 #: src/error.rs:83
 msgid "Backend error"
-msgstr ""
+msgstr "Chyba podpůrné vrstvy"
 
 #: src/error.rs:97
 msgid "The database path at {} is no folder."
@@ -991,12 +986,11 @@ msgstr "Toto odstraní všechny lokálně uložené zprávy z tohoto kanálu"
 
 #: src/gui/window.rs:783
 msgid "Loading messages from: {date}"
-msgstr ""
+msgstr "Načítání zpráv z: {date}"
 
 #: src/gui/window.rs:788
-#, fuzzy
 msgid "Preparing to receive messages"
-msgstr "Odpojit a ponechat zprávy"
+msgstr "Připravuje se na obdržení zpráv"
 
 #. Translators: Flare summary in metainfo.
 #: data/de.schmidhuberj.Flare.desktop.in.in:5
