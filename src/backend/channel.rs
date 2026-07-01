@@ -87,16 +87,21 @@ impl Channel {
         let mut count = 0;
 
         while let Some(msg) = iter.next().await {
-            if let Ok(msg) = msg {
-                results.insert(0, msg.clone());
-                // Mark message from storage as already read.
-                // TODO: Mark as read instead using sync messages, and store read state in DB.
-                msg.mark_as_read();
+            match msg {
+                Ok(msg) => {
+                    results.insert(0, msg.clone());
+                    // Mark message from storage as already read.
+                    // TODO: Mark as read instead using sync messages, and store read state in DB.
+                    msg.mark_as_read();
 
-                let _ = self.do_new_message(&msg).await;
+                    let _ = self.do_new_message(&msg).await;
 
-                if !msg.is_deleted() {
-                    count += 1;
+                    if !msg.is_deleted() {
+                        count += 1;
+                    }
+                }
+                Err(e) => {
+                    log::error!("Failed to load a message: {e}")
                 }
             }
 

@@ -594,7 +594,10 @@ impl Manager {
                 .await?
 
                 .then(move |m| async move {
-                    Message::from_ftypes(m.expect("Failed to load message from the store"), self).await
+                    match m {
+                        Ok(m) => Message::from_ftypes(m, self).await,
+                        Err(e) => Err(e),
+                    }
                 });
 
             for await m in result {
