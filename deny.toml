@@ -54,6 +54,7 @@ multiple-versions = "allow"
 
 [sources.allow-org]
 github = ["whisperfish", "signalapp", "Schmiddiii", "gferon"]
+gitlab = ["schmiddi-on-mobile"]
 
 [advisories]
 ignore = [
