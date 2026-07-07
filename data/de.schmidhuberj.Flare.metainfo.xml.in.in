@@ -39,6 +39,11 @@
   </description>
 
   <releases>
+    <release version="0.21.0" date="2026-07-07">
+      <description translate="no">
+        <p>HOTFIX</p> <ul> <li>Fixed linking not working.</li> </ul> <p>Changed</p> <ul> <li>Rewritten backend, which should make maintenance as well as adding new features to Flare easier in the future.</li> </ul>
+      </description>
+    </release>
     <release version="0.20.6" date="2026-06-09">
       <description translate="no">
         <p>Fixed</p> <ul> <li>Fixed clicking on notifications on KDE Plasma not opening the window.</li> </ul> <p>Changed</p> <ul> <li>Improved UI of messages.</li> <li>Reworded the note in the setup dialog that primary device mode currently does not work.</li> </ul>

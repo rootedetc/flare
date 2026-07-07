@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-07-07
+
 ### HOTFIX
 
 - Fixed linking not working.
@@ -950,7 +952,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed cargo clippy.
 - Updated presage to official repository.
 
-[Unreleased]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.20.6...master
+[Unreleased]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.21.0...master
+[0.21.0]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.20.6...0.21.0
 [0.20.6]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.20.5...0.20.6
 [0.20.5]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.20.4...0.20.5
 [0.20.4]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.20.3...0.20.4
