@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### HOTFIX
+
+- Fixed linking not working.
+
 ### Changed
 
 - Rewritten backend, which should make maintenance as well as adding new features to Flare easier in the future.
