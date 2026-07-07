@@ -21,8 +21,8 @@ libspelling = { version = "0.4.1", optional = true }
 gettext-rs = { version = "0.7.7", features = ["gettext-system"] }
  
 futures = "0.3.32"
-tokio = { version = "1.51.0", features = ["rt", "macros", "rt-multi-thread", "time"] }
-regex = "1.12.3"
+tokio = { version = "1.52.3", features = ["rt", "macros", "rt-multi-thread", "time"] }
+regex = "1.12.4"
 lazy_static = "1.5.0"
 
 ftypes = { package = "flare-types", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "8f9f178cb5ec9040d73fdd7c70a3ca3a5bcdcb72" }
@@ -30,7 +30,7 @@ fmanager = { package = "flare-manager", git = "https://gitlab.com/schmiddi-on-mo
 fstore = { package = "flare-store", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "8f9f178cb5ec9040d73fdd7c70a3ca3a5bcdcb72" }
 
 oo7 = { version = "0.6.0", default-features = false, features = ["native_crypto", "tokio"] }
-rand = "0.10.0"
+rand = "0.10.2"
 url = "2.5.8"
 once_cell = "1.21.4"
 async-stream = "0.3"
@@ -38,13 +38,13 @@ uuid = "1.23"
 
 qrcode-generator = "5.0.0"
 
-log = "0.4.29"
-env_logger = "0.11.10"
+log = "0.4.33"
+env_logger = "0.11.11"
 
 tracing = { version = "0.1.44", features = ["log-always"] }
 blurhash = { git = "https://github.com/Schmiddiii/blurhash-rs", rev = "a46af692e783f81f4ac752c91ef13847521c5352", features = ["gdk-pixbuf"] }
 image = "0.25.10"
-chrono = "0.4.44"
+chrono = "0.4.45"
 
 phonenumber = { version = "0.3", optional = true }
 
@@ -75,12 +75,7 @@ curve25519-dalek = { git = 'https://github.com/signalapp/curve25519-dalek', tag 
 # [patch."https://github.com/whisperfish/presage.git"]
 # presage = { path = "../presage/presage" }
 # presage-store-sqlite = { path = "../presage/presage-store-sqlite" }
-# [patch."https://github.com/Schmiddiii/presage.git"]
-# presage = { path = "../presage/presage" }
-# presage-store-sqlite = { path = "../presage/presage-store-sqlite" }
 # [patch."https://github.com/whisperfish/libsignal-service-rs.git"]
-# libsignal-service = { path = "../libsignal-service-rs" }
-# [patch."https://github.com/Schmiddiii/libsignal-service-rs.git"]
 # libsignal-service = { path = "../libsignal-service-rs" }
 # [patch."https://gitlab.com/schmiddi-on-mobile/flare-backend.git"]
 # ftypes = { package = "flare-types", path = "../flare-backend/flare-types" }
