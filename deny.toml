@@ -53,7 +53,7 @@ license-files = []
 multiple-versions = "allow"
 
 [sources.allow-org]
-github = ["whisperfish", "signalapp", "Schmiddiii", "gferon"]
+github = ["whisperfish", "signalapp", "Schmiddiii"]
 gitlab = ["schmiddi-on-mobile"]
 
 [advisories]
