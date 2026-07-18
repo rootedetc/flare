@@ -1,0 +1,52 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $FlMessageInfoDialog: Adw.Dialog {
+  can-focus: true;
+  content-height: 360;
+  content-width: 450;
+
+  Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar header_bar {
+      title-widget: Adw.ViewSwitcher {
+        stack: stack;
+        policy: wide;
+      };
+    }
+
+    Adw.Clamp {
+      Adw.ViewStack stack {
+        Adw.ViewStackPage {
+          name: "receipts";
+          title: _("Receipts");
+          icon-name: "check-plain-symbolic";
+
+          child: Gtk.Label {
+            label: "Receipts";
+          };
+        }
+
+        Adw.ViewStackPage {
+          name: "reactions";
+          title: _("Reactions");
+          icon-name: "face-smile-symbolic";
+
+          child: Gtk.Label {
+            label: "Reactions";
+          };
+        }
+
+        Adw.ViewStackPage {
+          name: "edits";
+          title: _("Edits");
+          icon-name: "document-edit-symbolic";
+
+          child: Gtk.Label {
+            label: "Edits";
+          };
+        }
+      }
+    }
+  }
+}

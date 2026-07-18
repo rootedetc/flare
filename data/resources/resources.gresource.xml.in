@@ -21,6 +21,7 @@
     <file preprocess="xml-stripblanks">ui/dialog_clear_messages.ui</file>
     <file preprocess="xml-stripblanks">ui/call_message_item.ui</file>
     <file preprocess="xml-stripblanks">ui/channel_info_dialog.ui</file>
+    <file preprocess="xml-stripblanks">ui/message_info_dialog.ui</file>
     <file preprocess="xml-stripblanks">ui/submit_captcha_dialog.ui</file>
     <file preprocess="xml-stripblanks">ui/new_channel_dialog.ui</file>
 
@@ -52,6 +53,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/status/call-start-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/status/call-stop-symbolic.svg</file>  
     <file preprocess="xml-stripblanks">icons/scalable/status/chat-message-new-symbolic.svg</file>  
+    <file preprocess="xml-stripblanks">icons/scalable/status/check-plain-symbolic.svg</file>  
   </gresource>
 </gresources>
 

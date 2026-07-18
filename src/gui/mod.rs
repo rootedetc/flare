@@ -8,6 +8,7 @@ mod components;
 mod device_info_item;
 mod error_dialog;
 mod linked_devices_window;
+mod message_info_dialog;
 mod message_item;
 mod new_channel_dialog;
 mod preferences_window;

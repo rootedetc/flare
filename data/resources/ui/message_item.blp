@@ -25,6 +25,14 @@ menu message-menu {
     }
 
     item {
+      label: _("Information");
+      action: "msg.info";
+      verb-icon: "dialog-information-symbolic";
+      icon: "dialog-information-symbolic";
+      hidden-when: "action-disabled";
+    }
+
+    item {
       label: _("Copy");
       action: "msg.copy";
       verb-icon: "edit-copy-symbolic";
