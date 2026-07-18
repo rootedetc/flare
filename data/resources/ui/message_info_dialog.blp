@@ -90,8 +90,24 @@ template $FlMessageInfoDialog: Adw.Dialog {
           title: _("Reactions");
           icon-name: "face-smile-symbolic";
 
-          child: Gtk.Label {
-            label: "Reactions";
+          child: Gtk.Box {
+            orientation: vertical;
+            spacing: 12;
+            margin-top: 6;
+            margin-bottom: 6;
+            margin-start: 6;
+            margin-end: 6;
+
+            Gtk.ListBox list_reactions {
+              styles [
+                "boxed-list",
+              ]
+            }
+
+            Adw.StatusPage status_no_reactions {
+              title: _("No Reactions Yet");
+              icon-name: "face-smile-symbolic";
+            }
           };
         }
 

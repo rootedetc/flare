@@ -55,6 +55,11 @@ pub mod imp {
         #[template_child]
         status_no_receipts: TemplateChild<adw::StatusPage>,
 
+        #[template_child]
+        list_reactions: TemplateChild<gtk::ListBox>,
+        #[template_child]
+        status_no_reactions: TemplateChild<adw::StatusPage>,
+
         #[property(get, set, construct_only, type = Message)]
         message: RefCell<Option<Message>>,
         #[property(get, set, construct_only, type = Manager)]
@@ -80,7 +85,7 @@ pub mod imp {
                     && !message.has_delivery_receipt(),
             );
 
-            for r in message.content.receipts {
+            for r in &message.content.receipts {
                 let list = match r.content.kind {
                     ftypes::ReceiptKind::Delivery => &self.list_receipts_delivered,
                     ftypes::ReceiptKind::Read => &self.list_receipts_read,
@@ -104,6 +109,32 @@ pub mod imp {
                 } else {
                     log::warn!(
                         "Could not find contact for receipt sender: {:#?}",
+                        r.sender()
+                    )
+                }
+            }
+
+            // Reactions
+
+            let reactions = message.active_reactions();
+            self.list_reactions.set_visible(!reactions.is_empty());
+            self.status_no_reactions.set_visible(reactions.is_empty());
+
+            for r in reactions {
+                if let Some(contact) = self
+                    .obj()
+                    .manager()
+                    .contact_from_id(r.sender())
+                    .await
+                    .ok()
+                    .flatten()
+                {
+                    let item = ContactItemCompact::new(contact);
+                    item.set_suffix(Label::new(Some(&r.content.emoji)));
+                    self.list_reactions.append(&item);
+                } else {
+                    log::warn!(
+                        "Could not find contact for reaction sender: {:#?}",
                         r.sender()
                     )
                 }
