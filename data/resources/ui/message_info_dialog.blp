@@ -116,8 +116,24 @@ template $FlMessageInfoDialog: Adw.Dialog {
           title: _("Edits");
           icon-name: "document-edit-symbolic";
 
-          child: Gtk.Label {
-            label: "Edits";
+          child: Gtk.Box {
+            orientation: vertical;
+            spacing: 12;
+            margin-top: 6;
+            margin-bottom: 6;
+            margin-start: 6;
+            margin-end: 6;
+
+            Gtk.ListBox list_edits {
+              styles [
+                "background",
+              ]
+            }
+
+            Adw.StatusPage status_no_edits {
+              title: _("No Edits Yet");
+              icon-name: "document-edit-symbolic";
+            }
           };
         }
       }

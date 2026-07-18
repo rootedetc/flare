@@ -29,7 +29,10 @@ impl MessageInfoDialog {
 }
 
 pub mod imp {
-    use crate::{gui::contact_item_compact::ContactItemCompact, prelude::*};
+    use crate::{
+        gui::{contact_item_compact::ContactItemCompact, message_item::MessageItem},
+        prelude::*,
+    };
 
     use glib::subclass::InitializingObject;
     use gtk::{CompositeTemplate, Label};
@@ -59,6 +62,11 @@ pub mod imp {
         list_reactions: TemplateChild<gtk::ListBox>,
         #[template_child]
         status_no_reactions: TemplateChild<adw::StatusPage>,
+
+        #[template_child]
+        list_edits: TemplateChild<gtk::ListBox>,
+        #[template_child]
+        status_no_edits: TemplateChild<adw::StatusPage>,
 
         #[property(get, set, construct_only, type = Message)]
         message: RefCell<Option<Message>>,
@@ -138,6 +146,19 @@ pub mod imp {
                         r.sender()
                     )
                 }
+            }
+
+            // Edits
+
+            let history = self.obj().message().edit_history().await;
+            self.list_edits
+                .set_visible(self.obj().message().is_edited());
+            self.status_no_edits
+                .set_visible(!self.obj().message().is_edited());
+
+            for h in history {
+                let item = MessageItem::from_ftypes_for_display(&h);
+                self.list_edits.append(&item);
             }
         }
     }

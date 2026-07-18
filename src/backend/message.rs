@@ -65,6 +65,25 @@ impl Message {
         Ok(Some(s))
     }
 
+    pub async fn edit_history(&self) -> Vec<Message> {
+        let history = self.inner().edit_history();
+        let mut result = Vec::with_capacity(history.len());
+
+        for h in history {
+            if let Some(m) = Self::from_ftypes(h.as_rich_message(), &self.manager())
+                .await
+                .ok()
+                .flatten()
+            {
+                result.push(m);
+            } else {
+                log::warn!("Cannot convert edit history message to usable type");
+            }
+        }
+
+        result
+    }
+
     pub(super) fn add_amendment(&self, amendment: &AmendmentMessage) {
         let inner = self.inner();
         *self.imp().inner.borrow_mut() = Some(inner.amend(amendment.clone()));

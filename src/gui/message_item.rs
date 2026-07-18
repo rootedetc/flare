@@ -16,6 +16,12 @@ glib::wrapper! {
 }
 
 impl MessageItem {
+    pub fn from_ftypes_for_display(obj: &Message) -> Self {
+        let s = Self::from_ftypes(obj);
+        s.set_force_show_timestamp(true);
+        s.set_for_display(true);
+        s
+    }
     pub fn from_ftypes(obj: &Message) -> Self {
         log::trace!("Initializing `MessageItem`");
         let s = Object::builder::<Self>().property("message", obj).build();
@@ -395,6 +401,8 @@ pub mod imp {
         force_show_timestamp: Cell<bool>,
         #[property(get, set)]
         has_attachment: Cell<bool>,
+        #[property(get, set)]
+        for_display: Cell<bool>,
 
         #[property(get = Self::shows_media_loading)]
         shows_media_loading: PhantomData<bool>,
@@ -653,8 +661,10 @@ pub mod imp {
     impl ContextMenuBinImpl for MessageItem {
         fn menu_opened(&self) {
             let obj = self.obj();
-            let popover = obj.get_popover();
-            obj.set_popover(Some(popover));
+            if !obj.for_display() {
+                let popover = obj.get_popover();
+                obj.set_popover(Some(popover));
+            }
         }
     }
 }
