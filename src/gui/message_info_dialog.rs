@@ -17,16 +17,22 @@ impl MessageInfoDialog {
             .property("message", message)
             .property("manager", manager)
             .build();
-        s.imp().setup();
+        gspawn!(clone!(
+            #[strong]
+            s,
+            async move {
+                s.imp().setup().await;
+            }
+        ));
         s
     }
 }
 
 pub mod imp {
-    use crate::prelude::*;
+    use crate::{gui::contact_item_compact::ContactItemCompact, prelude::*};
 
     use glib::subclass::InitializingObject;
-    use gtk::CompositeTemplate;
+    use gtk::{CompositeTemplate, Label};
 
     use crate::backend::{Manager, Message};
 
@@ -34,6 +40,21 @@ pub mod imp {
     #[properties(wrapper_type = super::MessageInfoDialog)]
     #[template(resource = "/ui/message_info_dialog.ui")]
     pub struct MessageInfoDialog {
+        #[template_child]
+        list_receipts_viewed: TemplateChild<gtk::ListBox>,
+        #[template_child]
+        list_receipts_read: TemplateChild<gtk::ListBox>,
+        #[template_child]
+        list_receipts_delivered: TemplateChild<gtk::ListBox>,
+        #[template_child]
+        box_receipts_viewed: TemplateChild<gtk::Box>,
+        #[template_child]
+        box_receipts_read: TemplateChild<gtk::Box>,
+        #[template_child]
+        box_receipts_delivered: TemplateChild<gtk::Box>,
+        #[template_child]
+        status_no_receipts: TemplateChild<adw::StatusPage>,
+
         #[property(get, set, construct_only, type = Message)]
         message: RefCell<Option<Message>>,
         #[property(get, set, construct_only, type = Manager)]
@@ -42,7 +63,52 @@ pub mod imp {
 
     #[gtk::template_callbacks]
     impl MessageInfoDialog {
-        pub(super) fn setup(&self) {}
+        pub(super) async fn setup(&self) {
+            let message = self.obj().message().inner();
+
+            // Receipts
+
+            self.box_receipts_viewed
+                .set_visible(message.has_viewed_receipt());
+            self.box_receipts_read
+                .set_visible(message.has_read_receipt());
+            self.box_receipts_delivered
+                .set_visible(message.has_delivery_receipt());
+            self.status_no_receipts.set_visible(
+                !message.has_viewed_receipt()
+                    && !message.has_read_receipt()
+                    && !message.has_delivery_receipt(),
+            );
+
+            for r in message.content.receipts {
+                let list = match r.content.kind {
+                    ftypes::ReceiptKind::Delivery => &self.list_receipts_delivered,
+                    ftypes::ReceiptKind::Read => &self.list_receipts_read,
+                    ftypes::ReceiptKind::Viewed => &self.list_receipts_viewed,
+                };
+
+                if let Some(contact) = self
+                    .obj()
+                    .manager()
+                    .contact_from_id(r.sender())
+                    .await
+                    .ok()
+                    .flatten()
+                {
+                    let item = ContactItemCompact::new(contact);
+                    item.set_suffix(Label::new(
+                        Utility::format_timestamp(r.id.timestamp.timestamp_millis() as u64)
+                            .as_deref(),
+                    ));
+                    list.append(&item);
+                } else {
+                    log::warn!(
+                        "Could not find contact for receipt sender: {:#?}",
+                        r.sender()
+                    )
+                }
+            }
+        }
     }
 
     #[glib::object_subclass]

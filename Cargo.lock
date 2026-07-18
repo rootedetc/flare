@@ -1210,7 +1210,7 @@ dependencies = [
 [[package]]
 name = "flare-manager"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/flare-backend.git?rev=a083827136d6273d2cdaf11328969900699e4a63#a083827136d6273d2cdaf11328969900699e4a63"
+source = "git+https://gitlab.com/schmiddi-on-mobile/flare-backend.git?rev=53a3ca7c498b3a9ebbbc202fbccf81c02d0741ff#53a3ca7c498b3a9ebbbc202fbccf81c02d0741ff"
 dependencies = [
  "chrono",
  "flare-types",
@@ -1227,7 +1227,7 @@ dependencies = [
 [[package]]
 name = "flare-store"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/flare-backend.git?rev=a083827136d6273d2cdaf11328969900699e4a63#a083827136d6273d2cdaf11328969900699e4a63"
+source = "git+https://gitlab.com/schmiddi-on-mobile/flare-backend.git?rev=53a3ca7c498b3a9ebbbc202fbccf81c02d0741ff#53a3ca7c498b3a9ebbbc202fbccf81c02d0741ff"
 dependencies = [
  "async-stream",
  "chrono",
@@ -1242,7 +1242,7 @@ dependencies = [
 [[package]]
 name = "flare-types"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/flare-backend.git?rev=a083827136d6273d2cdaf11328969900699e4a63#a083827136d6273d2cdaf11328969900699e4a63"
+source = "git+https://gitlab.com/schmiddi-on-mobile/flare-backend.git?rev=53a3ca7c498b3a9ebbbc202fbccf81c02d0741ff#53a3ca7c498b3a9ebbbc202fbccf81c02d0741ff"
 dependencies = [
  "chrono",
  "futures",

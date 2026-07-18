@@ -728,10 +728,7 @@ impl Manager {
         Ok(())
     }
 
-    pub(super) async fn channel_from_id(
-        &self,
-        id: ThreadId,
-    ) -> Result<Option<Channel>, ftypes::Error> {
+    pub async fn channel_from_id(&self, id: ThreadId) -> Result<Option<Channel>, ftypes::Error> {
         let channel = {
             let channels = self.imp().channels.borrow();
             channels.get(&id).cloned()
@@ -769,10 +766,7 @@ impl Manager {
         self.internal().contact(id).await
     }
 
-    pub(super) async fn contact_from_id(
-        &self,
-        id: ContactId,
-    ) -> Result<Option<Contact>, ftypes::Error> {
+    pub async fn contact_from_id(&self, id: ContactId) -> Result<Option<Contact>, ftypes::Error> {
         let contact = {
             let contacts = self.imp().contacts.borrow();
             contacts.get(&id).cloned()

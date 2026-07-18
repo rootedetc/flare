@@ -7,6 +7,7 @@
     <file preprocess="xml-stripblanks">ui/channel_list.ui</file>
     <file preprocess="xml-stripblanks">ui/channel_item.ui</file>
     <file preprocess="xml-stripblanks">ui/channel_item_compact.ui</file>
+    <file preprocess="xml-stripblanks">ui/contact_item_compact.ui</file>
     <file preprocess="xml-stripblanks">ui/channel_messages.ui</file>
     <file preprocess="xml-stripblanks">ui/message_item.ui</file>
     <file preprocess="xml-stripblanks">ui/setup_window.ui</file>
