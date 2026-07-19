@@ -25,9 +25,9 @@ tokio = { version = "1.52.3", features = ["rt", "macros", "rt-multi-thread", "ti
 regex = "1.12.4"
 lazy_static = "1.5.0"
 
-ftypes = { package = "flare-types", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "42f23cece4311fba420ebc92d10c573531de059f" }
-fmanager = { package = "flare-manager", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "42f23cece4311fba420ebc92d10c573531de059f" }
-fstore = { package = "flare-store", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "42f23cece4311fba420ebc92d10c573531de059f" }
+ftypes = { package = "flare-types", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "21493b4555cac63375727ede414266b20b42804a" }
+fmanager = { package = "flare-manager", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "21493b4555cac63375727ede414266b20b42804a" }
+fstore = { package = "flare-store", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "21493b4555cac63375727ede414266b20b42804a" }
 
 oo7 = { version = "0.6.0", default-features = false, features = ["native_crypto", "tokio"] }
 rand = "0.10.2"
