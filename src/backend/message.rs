@@ -140,6 +140,8 @@ impl Message {
         }
         // Message may have been deleted, in which case the last message of the channel may have changed.
         self.channel().notify_last_message();
+
+        self.emit_by_name::<()>("changed", &[&self]);
     }
 
     // A unique ID of the message, built from the timestamp and sender.
@@ -485,5 +487,16 @@ mod imp {
     }
 
     #[glib::derived_properties]
-    impl ObjectImpl for Message {}
+    impl ObjectImpl for Message {
+        fn signals() -> &'static [Signal] {
+            static SIGNALS: Lazy<Vec<Signal>> = Lazy::new(|| -> Vec<Signal> {
+                vec![
+                    Signal::builder("changed")
+                        .param_types([super::Message::static_type()])
+                        .build(),
+                ]
+            });
+            SIGNALS.as_ref()
+        }
+    }
 }

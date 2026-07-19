@@ -17,14 +17,33 @@ impl MessageInfoDialog {
             .property("message", message)
             .property("manager", manager)
             .build();
+
+        message.connect_local(
+            "changed",
+            false,
+            clone!(
+                #[strong]
+                s,
+                move |_| {
+                    s.setup();
+                    None
+                }
+            ),
+        );
+
+        s.setup();
+
+        s
+    }
+
+    fn setup(&self) {
         gspawn!(clone!(
-            #[strong]
-            s,
+            #[strong(rename_to = s)]
+            self,
             async move {
                 s.imp().setup().await;
             }
         ));
-        s
     }
 }
 
@@ -76,7 +95,23 @@ pub mod imp {
 
     #[gtk::template_callbacks]
     impl MessageInfoDialog {
+        fn reset(&self) {
+            let to_clear = [
+                &self.list_receipts_viewed,
+                &self.list_receipts_read,
+                &self.list_receipts_delivered,
+                &self.list_reactions,
+                &self.list_edits,
+            ];
+
+            for list in to_clear {
+                list.remove_all();
+            }
+        }
+
         pub(super) async fn setup(&self) {
+            self.reset();
+
             let message = self.obj().message().inner();
 
             // Receipts
