@@ -10,8 +10,14 @@ glib::wrapper! {
             gtk::ConstraintTarget;
 }
 
+pub enum MessageInfoDialogPage {
+    Receipts,
+    Reactions,
+    Edits,
+}
+
 impl MessageInfoDialog {
-    pub fn new(message: &Message, manager: &Manager) -> Self {
+    pub fn new(message: &Message, page: MessageInfoDialogPage, manager: &Manager) -> Self {
         log::trace!("Initializing `MessageInfoDialog`");
         let s = Object::builder::<Self>()
             .property("message", message)
@@ -30,6 +36,14 @@ impl MessageInfoDialog {
                 }
             ),
         );
+
+        let page = match page {
+            MessageInfoDialogPage::Receipts => "receipts",
+            MessageInfoDialogPage::Reactions => "reactions",
+            MessageInfoDialogPage::Edits => "edits",
+        };
+
+        s.imp().stack.set_visible_child_name(page);
 
         s.setup();
 
@@ -86,6 +100,9 @@ pub mod imp {
         list_edits: TemplateChild<gtk::ListBox>,
         #[template_child]
         status_no_edits: TemplateChild<adw::StatusPage>,
+
+        #[template_child]
+        pub(super) stack: TemplateChild<adw::ViewStack>,
 
         #[property(get, set, construct_only, type = Message)]
         message: RefCell<Option<Message>>,

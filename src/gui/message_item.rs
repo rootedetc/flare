@@ -346,7 +346,11 @@ impl MessageItem {
 pub mod imp {
     use std::marker::PhantomData;
 
-    use crate::{backend::Message, gui::message_info_dialog::MessageInfoDialog, prelude::*};
+    use crate::{
+        backend::Message,
+        gui::message_info_dialog::{MessageInfoDialog, MessageInfoDialogPage},
+        prelude::*,
+    };
 
     use lazy_static::lazy_static;
     use regex::Regex;
@@ -369,7 +373,7 @@ pub mod imp {
         #[template_child]
         pub(super) header: TemplateChild<gtk::Box>,
         #[template_child]
-        pub(super) reactions: TemplateChild<gtk::Label>,
+        pub(super) reactions: TemplateChild<gtk::Button>,
         #[template_child]
         pub(super) msg_menu: TemplateChild<gtk::PopoverMenu>,
         #[template_child]
@@ -506,6 +510,14 @@ pub mod imp {
         }
 
         #[template_callback]
+        pub fn handle_reaction_clicked(&self) {
+            let obj = self.obj();
+            let msg = obj.message();
+            MessageInfoDialog::new(&msg, MessageInfoDialogPage::Reactions, &obj.manager())
+                .present(Some(&self.window()));
+        }
+
+        #[template_callback]
         pub fn open_emoji_picker(&self) {
             let obj = self.obj();
 
@@ -611,7 +623,8 @@ pub mod imp {
         pub(super) fn handle_info(&self) {
             let obj = self.obj();
             let msg = obj.message();
-            MessageInfoDialog::new(&msg, &obj.manager()).present(Some(&self.window()));
+            MessageInfoDialog::new(&msg, MessageInfoDialogPage::Receipts, &obj.manager())
+                .present(Some(&self.window()));
         }
 
         fn window(&self) -> crate::gui::window::Window {
