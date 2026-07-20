@@ -287,6 +287,11 @@ template $FlMessageItem: $ContextMenuBin {
               timestamp: bind $format_time_human(template.message as <$FlMessage>.datetime) as <string>;
               edited: bind template.message as <$FlMessage>.is-edited;
               edited-clicked => $handle_edited_clicked() swapped;
+              has-delivery-receipt: bind template.message as <$FlMessage>.has-delivery-receipt;
+              has-read-receipt: bind template.message as <$FlMessage>.has-read-receipt;
+              pending: bind template.message as <$FlMessage>.pending;
+              error: bind template.message as <$FlMessage>.error;
+              show-sending-state: bind template.message as <$FlMessage>.sender as <$FlContact>.is-self;
             }
           }
 
@@ -329,6 +334,11 @@ template $FlMessageItem: $ContextMenuBin {
               timestamp: bind $format_time_human(template.message as <$FlMessage>.datetime) as <string>;
               edited: bind template.message as <$FlMessage>.is-edited;
               edited-clicked => $handle_edited_clicked() swapped;
+              has-delivery-receipt: bind template.message as <$FlMessage>.has-delivery-receipt;
+              has-read-receipt: bind template.message as <$FlMessage>.has-read-receipt;
+              pending: bind template.message as <$FlMessage>.pending;
+              error: bind template.message as <$FlMessage>.error;
+              show-sending-state: bind template.message as <$FlMessage>.sender as <$FlContact>.is-self;
             };
           }
 

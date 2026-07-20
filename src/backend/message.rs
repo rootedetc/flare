@@ -384,6 +384,8 @@ mod imp {
         #[property(name = "is-unsupported", get = Self::is_unsupported, type = bool)]
         #[property(name = "is-deleted", get = Self::is_deleted, type = bool)]
         #[property(name = "is-edited", get = Self::is_edited, type = bool)]
+        #[property(name = "has-delivery-receipt", get = |s: &Self| s.obj().inner().has_delivery_receipt(), type = bool)]
+        #[property(name = "has-read-receipt", get = |s: &Self| s.obj().inner().has_read_receipt(), type = bool)]
         pub(super) inner: RefCell<Option<ftypes::RichMessage>>,
 
         #[property(get, set, construct_only, type = Manager)]

@@ -24,13 +24,22 @@ mod imp {
     #[properties(wrapper_type = super::MessageIndicators)]
     #[template(resource = "/ui/components/indicators.ui")]
     pub struct MessageIndicators {
+        #[template_child]
+        sending_state_icon: TemplateChild<gtk::Image>,
         #[property(get, set)]
         pub(super) timestamp: RefCell<String>,
         #[property(get, set)]
         pub(super) edited: Cell<bool>,
-        //TODO: Implement sending state
-        //#[template_child]
-        //pub(super) sending_state_icon: TemplateChild<gtk::Image>,
+        #[property(get, set)]
+        pub(super) has_delivery_receipt: Cell<bool>,
+        #[property(get, set)]
+        pub(super) has_read_receipt: Cell<bool>,
+        #[property(get, set)]
+        pub(super) pending: Cell<bool>,
+        #[property(get, set)]
+        pub(super) error: Cell<bool>,
+        #[property(get, set)]
+        pub(super) show_sending_state: Cell<bool>,
     }
 
     #[gtk::template_callbacks]
@@ -38,8 +47,31 @@ mod imp {
         #[template_callback]
         pub fn handle_edited_clicked(&self) {
             let obj = self.obj();
-            println!("EDITED clicked 1");
             obj.emit_by_name::<()>("edited-clicked", &[]);
+        }
+
+        fn recompute_send_icon(&self) {
+            let obj = self.obj();
+            let (icon, color) = if obj.error() {
+                ("dialog-error-symbolic", false)
+            } else if obj.pending() {
+                ("message-pending-symbolic", false)
+            } else if obj.has_read_receipt() {
+                ("message-delivered-symbolic", true)
+            } else if obj.has_delivery_receipt() {
+                ("message-delivered-symbolic", false)
+            } else {
+                ("message-sent-symbolic", false)
+            };
+
+            self.sending_state_icon.set_icon_name(Some(icon));
+            if color {
+                self.sending_state_icon
+                    .add_css_class("message-indicator-read");
+            } else {
+                self.sending_state_icon
+                    .remove_css_class("message-indicator-read");
+            }
         }
     }
 
@@ -64,6 +96,11 @@ mod imp {
     impl ObjectImpl for MessageIndicators {
         fn constructed(&self) {
             self.parent_constructed();
+
+            self.obj().connect_notify_local(None, move |s, _| {
+                s.imp().recompute_send_icon();
+            });
+            self.recompute_send_icon();
         }
 
         fn signals() -> &'static [Signal] {

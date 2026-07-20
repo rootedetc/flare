@@ -55,6 +55,9 @@
     <file preprocess="xml-stripblanks">icons/scalable/status/call-stop-symbolic.svg</file>  
     <file preprocess="xml-stripblanks">icons/scalable/status/chat-message-new-symbolic.svg</file>  
     <file preprocess="xml-stripblanks">icons/scalable/status/check-plain-symbolic.svg</file>  
+    <file preprocess="xml-stripblanks">icons/scalable/status/message-pending-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/status/message-sent-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/status/message-delivered-symbolic.svg</file>
   </gresource>
 </gresources>
 

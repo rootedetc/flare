@@ -49,6 +49,10 @@
   padding: 0px 0px;
 }
 
+.message-indicator-read {
+  color:  @accent_fg_color;
+}
+
 .quote {
   background-color: @quote_bg_color;
   border-left: 4px solid;

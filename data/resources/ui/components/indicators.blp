@@ -31,5 +31,7 @@ template $FlMessageIndicators {
     label: bind template.timestamp;
   }
 
-  // Image sending_state_icon {}
+  Image sending_state_icon {
+    visible: bind template.show-sending-state;
+  }
 }
