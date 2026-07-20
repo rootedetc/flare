@@ -45,12 +45,12 @@
   margin-top: -6px;
 }
 
-.edited {
+.no-padding {
   padding: 0px 0px;
 }
 
 .message-indicator-read {
-  color:  @accent_fg_color;
+  color: @accent_fg_color;
 }
 
 .quote {

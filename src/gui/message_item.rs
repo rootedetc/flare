@@ -526,6 +526,14 @@ pub mod imp {
         }
 
         #[template_callback]
+        pub fn handle_receipt_clicked(&self) {
+            let obj = self.obj();
+            let msg = obj.message();
+            MessageInfoDialog::new(&msg, MessageInfoDialogPage::Receipts, &obj.manager())
+                .present(Some(&self.window()));
+        }
+
+        #[template_callback]
         pub fn open_emoji_picker(&self) {
             let obj = self.obj();
 

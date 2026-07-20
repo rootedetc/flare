@@ -282,11 +282,12 @@ template $FlMessageItem: $ContextMenuBin {
 
             [overlay]
             $FlMessageIndicators timestamp_img {
+              edited-clicked => $handle_edited_clicked() swapped;
+              sending-state-clicked => $handle_receipt_clicked() swapped;
               valign: end;
               halign: end;
               timestamp: bind $format_time_human(template.message as <$FlMessage>.datetime) as <string>;
               edited: bind template.message as <$FlMessage>.is-edited;
-              edited-clicked => $handle_edited_clicked() swapped;
               has-delivery-receipt: bind template.message as <$FlMessage>.has-delivery-receipt;
               has-read-receipt: bind template.message as <$FlMessage>.has-read-receipt;
               pending: bind template.message as <$FlMessage>.pending;
@@ -331,9 +332,10 @@ template $FlMessageItem: $ContextMenuBin {
             visible: bind $not(template.message as <$FlMessage>.is-deleted) as <bool>;
 
             indicators: $FlMessageIndicators timestamp {
+              edited-clicked => $handle_edited_clicked() swapped;
+              sending-state-clicked => $handle_receipt_clicked() swapped;
               timestamp: bind $format_time_human(template.message as <$FlMessage>.datetime) as <string>;
               edited: bind template.message as <$FlMessage>.is-edited;
-              edited-clicked => $handle_edited_clicked() swapped;
               has-delivery-receipt: bind template.message as <$FlMessage>.has-delivery-receipt;
               has-read-receipt: bind template.message as <$FlMessage>.has-read-receipt;
               pending: bind template.message as <$FlMessage>.pending;

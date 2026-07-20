@@ -25,7 +25,7 @@ mod imp {
     #[template(resource = "/ui/components/indicators.ui")]
     pub struct MessageIndicators {
         #[template_child]
-        sending_state_icon: TemplateChild<gtk::Image>,
+        sending_state_icon: TemplateChild<gtk::Button>,
         #[property(get, set)]
         pub(super) timestamp: RefCell<String>,
         #[property(get, set)]
@@ -50,21 +50,48 @@ mod imp {
             obj.emit_by_name::<()>("edited-clicked", &[]);
         }
 
+        #[template_callback]
+        pub fn handle_sending_state_clicked(&self) {
+            let obj = self.obj();
+            obj.emit_by_name::<()>("sending-state-clicked", &[]);
+        }
+
         fn recompute_send_icon(&self) {
             let obj = self.obj();
-            let (icon, color) = if obj.error() {
-                ("dialog-error-symbolic", false)
+            let (icon, color, tooltip) = if obj.error() {
+                (
+                    "dialog-error-symbolic",
+                    false,
+                    gettextrs::gettext("Error sending message"),
+                )
             } else if obj.pending() {
-                ("message-pending-symbolic", false)
+                (
+                    "message-pending-symbolic",
+                    false,
+                    gettextrs::gettext("Message pending"),
+                )
             } else if obj.has_read_receipt() {
-                ("message-delivered-symbolic", true)
+                (
+                    "message-delivered-symbolic",
+                    true,
+                    gettextrs::gettext("Message read"),
+                )
             } else if obj.has_delivery_receipt() {
-                ("message-delivered-symbolic", false)
+                (
+                    "message-delivered-symbolic",
+                    false,
+                    gettextrs::gettext("Message delivered"),
+                )
             } else {
-                ("message-sent-symbolic", false)
+                (
+                    "message-sent-symbolic",
+                    false,
+                    gettextrs::gettext("Message sent"),
+                )
             };
 
-            self.sending_state_icon.set_icon_name(Some(icon));
+            self.sending_state_icon.set_icon_name(icon);
+            self.sending_state_icon.set_tooltip_text(Some(&tooltip));
             if color {
                 self.sending_state_icon
                     .add_css_class("message-indicator-read");
@@ -104,8 +131,12 @@ mod imp {
         }
 
         fn signals() -> &'static [Signal] {
-            static SIGNALS: Lazy<Vec<Signal>> =
-                Lazy::new(|| -> Vec<Signal> { vec![Signal::builder("edited-clicked").build()] });
+            static SIGNALS: Lazy<Vec<Signal>> = Lazy::new(|| -> Vec<Signal> {
+                vec![
+                    Signal::builder("edited-clicked").build(),
+                    Signal::builder("sending-state-clicked").build(),
+                ]
+            });
             SIGNALS.as_ref()
         }
 
