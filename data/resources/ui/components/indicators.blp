@@ -8,14 +8,17 @@ template $FlMessageIndicators {
   halign: end;
   valign: end;
 
-  Label edited {
+  Button edited {
     styles [
       "dim-label",
       "caption",
+      "flat",
+      "edited",
     ]
 
     visible: bind template.edited;
     label: _("Edited");
+    clicked => $handle_edited_clicked() swapped;
   }
 
   Label message_info_label {

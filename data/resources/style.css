@@ -45,6 +45,10 @@
   margin-top: -6px;
 }
 
+.edited {
+  padding: 0px 0px;
+}
+
 .quote {
   background-color: @quote_bg_color;
   border-left: 4px solid;

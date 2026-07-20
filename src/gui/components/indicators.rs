@@ -33,6 +33,16 @@ mod imp {
         //pub(super) sending_state_icon: TemplateChild<gtk::Image>,
     }
 
+    #[gtk::template_callbacks]
+    impl MessageIndicators {
+        #[template_callback]
+        pub fn handle_edited_clicked(&self) {
+            let obj = self.obj();
+            println!("EDITED clicked 1");
+            obj.emit_by_name::<()>("edited-clicked", &[]);
+        }
+    }
+
     #[glib::object_subclass]
     impl ObjectSubclass for MessageIndicators {
         const NAME: &'static str = "FlMessageIndicators";
@@ -41,6 +51,7 @@ mod imp {
 
         fn class_init(klass: &mut Self::Class) {
             klass.bind_template();
+            klass.bind_template_callbacks();
             klass.set_css_name("messageindicators");
         }
 
@@ -48,10 +59,17 @@ mod imp {
             obj.init_template();
         }
     }
+
     #[glib::derived_properties]
     impl ObjectImpl for MessageIndicators {
         fn constructed(&self) {
             self.parent_constructed();
+        }
+
+        fn signals() -> &'static [Signal] {
+            static SIGNALS: Lazy<Vec<Signal>> =
+                Lazy::new(|| -> Vec<Signal> { vec![Signal::builder("edited-clicked").build()] });
+            SIGNALS.as_ref()
         }
 
         fn dispose(&self) {

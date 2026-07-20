@@ -518,6 +518,15 @@ pub mod imp {
         }
 
         #[template_callback]
+        pub fn handle_edited_clicked(&self) {
+            let obj = self.obj();
+            println!("EDITED clicked 2");
+            let msg = obj.message();
+            MessageInfoDialog::new(&msg, MessageInfoDialogPage::Edits, &obj.manager())
+                .present(Some(&self.window()));
+        }
+
+        #[template_callback]
         pub fn open_emoji_picker(&self) {
             let obj = self.obj();
 
