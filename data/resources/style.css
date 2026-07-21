@@ -50,7 +50,7 @@
 }
 
 .message-indicator-read {
-  color: @accent_fg_color;
+  color: @accent_bg_color;
 }
 
 .quote {
