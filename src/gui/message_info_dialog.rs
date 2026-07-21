@@ -94,6 +94,8 @@ pub mod imp {
         box_receipts_read: TemplateChild<gtk::Box>,
         #[template_child]
         box_receipts_delivered: TemplateChild<gtk::Box>,
+        #[template_child]
+        status_no_receipts: TemplateChild<adw::StatusPage>,
 
         #[template_child]
         list_reactions: TemplateChild<gtk::ListBox>,
@@ -139,10 +141,12 @@ pub mod imp {
                 .set_visible(message.has_read_receipt());
             self.box_receipts_delivered
                 .set_visible(message.has_delivery_receipt());
-            self.page_receipts.set_visible(
-                message.has_viewed_receipt()
-                    || message.has_read_receipt()
-                    || message.has_delivery_receipt(),
+            self.page_receipts
+                .set_visible(self.obj().message().sender().is_self());
+            self.status_no_receipts.set_visible(
+                !message.has_viewed_receipt()
+                    && !message.has_read_receipt()
+                    && !message.has_delivery_receipt(),
             );
 
             for r in &message.content.receipts {
