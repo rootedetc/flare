@@ -47,6 +47,7 @@
 
 .no-padding {
   padding: 0px 0px;
+  min-height: 16px;
 }
 
 .message-indicator-read {
