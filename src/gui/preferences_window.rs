@@ -95,7 +95,7 @@ pub mod imp {
                     async move {
                         match obj.request_background().await {
                             Ok(_) => {}
-                            Err(err) => log::warn!("Failed to request background mode, {}", &err),
+                            Err(err) => log::warn!("Failed to request background mode, {}", err),
                         }
                     }
                 ));

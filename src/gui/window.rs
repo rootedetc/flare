@@ -804,7 +804,7 @@ pub mod imp {
     impl WindowImpl for Window {
         fn close_request(&self) -> Propagation {
             if let Err(err) = self.obj().save_window_size() {
-                log::warn!("Failed to save window state, {}", &err);
+                log::warn!("Failed to save window state, {}", err);
             }
 
             if !self.obj().hides_on_close() {
