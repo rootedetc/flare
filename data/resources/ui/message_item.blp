@@ -77,17 +77,6 @@ template $FlMessageItem: $ContextMenuBin {
       }
     }
 
-    Adw.Spinner {
-      visible: bind template.message as <$FlMessage>.pending;
-      tooltip-text: _("This message is currently being sent");
-      valign: center;
-
-      layout {
-        row: 0;
-        column: 0;
-      }
-    }
-
     Gtk.Image {
       icon-name: "dialog-error-symbolic";
       tooltip-text: _("Sending this message failed");
