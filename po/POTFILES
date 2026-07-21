@@ -19,11 +19,13 @@ data/resources/ui/components/item_row.blp
 data/resources/ui/components/label.blp
 data/resources/ui/components/letter_divider.blp
 data/resources/ui/components/time_divider.blp
+data/resources/ui/contact_item_compact.blp
 data/resources/ui/device_info_item.blp
 data/resources/ui/dialog_clear_messages.blp
 data/resources/ui/dialog_unlink.blp
 data/resources/ui/error_dialog.blp
 data/resources/ui/linked_devices_window.blp
+data/resources/ui/message_info_dialog.blp
 data/resources/ui/message_item.blp
 data/resources/ui/new_channel_dialog.blp
 data/resources/ui/preferences_window.blp
@@ -63,9 +65,11 @@ src/gui/components/letter_divider.rs
 src/gui/components/mod.rs
 src/gui/components/selection.rs
 src/gui/components/time_divider.rs
+src/gui/contact_item_compact.rs
 src/gui/device_info_item.rs
 src/gui/error_dialog.rs
 src/gui/linked_devices_window.rs
+src/gui/message_info_dialog.rs
 src/gui/message_item.rs
 src/gui/mod.rs
 src/gui/new_channel_dialog.rs
