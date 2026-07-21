@@ -98,15 +98,6 @@ impl MessageItem {
             }
         ));
 
-        let action_info = SimpleAction::new("info", None);
-        action_info.connect_activate(clone!(
-            #[weak(rename_to = s)]
-            self,
-            move |_, _| {
-                s.imp().handle_info();
-            }
-        ));
-
         let actions = SimpleActionGroup::new();
         self.insert_action_group("msg", Some(&actions));
         actions.add_action(&action_reply);
@@ -114,7 +105,6 @@ impl MessageItem {
         actions.add_action(&action_copy);
         actions.add_action(&action_download);
         actions.add_action(&action_open);
-        actions.add_action(&action_info);
 
         self.bind_property("message", &action_delete, "enabled")
             .transform_to(|_, msg: Option<Message>| msg.map(|m| m.sender().is_self()))
@@ -633,14 +623,6 @@ pub mod imp {
             if let Some(text) = msg.body() {
                 clipboard.set_text(&text)
             }
-        }
-
-        #[template_callback]
-        pub(super) fn handle_info(&self) {
-            let obj = self.obj();
-            let msg = obj.message();
-            MessageInfoDialog::new(&msg, MessageInfoDialogPage::Receipts, &obj.manager())
-                .present(Some(&self.window()));
         }
 
         fn window(&self) -> crate::gui::window::Window {
