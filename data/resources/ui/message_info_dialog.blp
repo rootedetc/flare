@@ -17,7 +17,7 @@ template $FlMessageInfoDialog: Adw.Dialog {
 
     Adw.Clamp {
       Adw.ViewStack stack {
-        Adw.ViewStackPage {
+        Adw.ViewStackPage page_receipts {
           name: "receipts";
           title: _("Receipts");
           icon-name: "check-plain-symbolic";
@@ -78,67 +78,45 @@ template $FlMessageInfoDialog: Adw.Dialog {
                   ]
                 }
               }
-
-              Adw.StatusPage status_no_receipts {
-                title: _("No Receipts Yet");
-                icon-name: "check-plain-symbolic";
-              }
             }
           };
         }
 
-        Adw.ViewStackPage {
+        Adw.ViewStackPage page_reactions {
           name: "reactions";
           title: _("Reactions");
           icon-name: "face-smile-symbolic";
 
           child: Gtk.ScrolledWindow {
-            Gtk.Box {
-              orientation: vertical;
-              spacing: 12;
+            Gtk.ListBox list_reactions {
+              styles [
+                "boxed-list",
+              ]
+
+              valign: start;
               margin-top: 6;
               margin-bottom: 6;
               margin-start: 6;
               margin-end: 6;
-
-              Gtk.ListBox list_reactions {
-                styles [
-                  "boxed-list",
-                ]
-              }
-
-              Adw.StatusPage status_no_reactions {
-                title: _("No Reactions Yet");
-                icon-name: "face-smile-symbolic";
-              }
             }
           };
         }
 
-        Adw.ViewStackPage {
+        Adw.ViewStackPage page_edits {
           name: "edits";
           title: _("Edits");
           icon-name: "document-edit-symbolic";
 
           child: Gtk.ScrolledWindow {
-            Gtk.Box {
-              orientation: vertical;
-              spacing: 12;
+            Gtk.ListBox list_edits {
+              styles [
+                "background",
+              ]
+
               margin-top: 6;
               margin-bottom: 6;
               margin-start: 6;
               margin-end: 6;
-
-              Gtk.ListBox list_edits {
-                styles [
-                  "background",
-                ]
-              }
-
-              Adw.StatusPage status_no_edits {
-                title: _("No Edits Yet");
-                icon-name: "document-edit-symbolic";
-              }
             }
           };
         }

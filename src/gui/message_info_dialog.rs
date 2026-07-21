@@ -77,6 +77,12 @@ pub mod imp {
     #[template(resource = "/ui/message_info_dialog.ui")]
     pub struct MessageInfoDialog {
         #[template_child]
+        page_receipts: TemplateChild<adw::ViewStackPage>,
+        #[template_child]
+        page_reactions: TemplateChild<adw::ViewStackPage>,
+        #[template_child]
+        page_edits: TemplateChild<adw::ViewStackPage>,
+        #[template_child]
         list_receipts_viewed: TemplateChild<gtk::ListBox>,
         #[template_child]
         list_receipts_read: TemplateChild<gtk::ListBox>,
@@ -88,18 +94,12 @@ pub mod imp {
         box_receipts_read: TemplateChild<gtk::Box>,
         #[template_child]
         box_receipts_delivered: TemplateChild<gtk::Box>,
-        #[template_child]
-        status_no_receipts: TemplateChild<adw::StatusPage>,
 
         #[template_child]
         list_reactions: TemplateChild<gtk::ListBox>,
-        #[template_child]
-        status_no_reactions: TemplateChild<adw::StatusPage>,
 
         #[template_child]
         list_edits: TemplateChild<gtk::ListBox>,
-        #[template_child]
-        status_no_edits: TemplateChild<adw::StatusPage>,
 
         #[template_child]
         pub(super) stack: TemplateChild<adw::ViewStack>,
@@ -139,10 +139,10 @@ pub mod imp {
                 .set_visible(message.has_read_receipt());
             self.box_receipts_delivered
                 .set_visible(message.has_delivery_receipt());
-            self.status_no_receipts.set_visible(
-                !message.has_viewed_receipt()
-                    && !message.has_read_receipt()
-                    && !message.has_delivery_receipt(),
+            self.page_receipts.set_visible(
+                message.has_viewed_receipt()
+                    || message.has_read_receipt()
+                    || message.has_delivery_receipt(),
             );
 
             for r in &message.content.receipts {
@@ -177,8 +177,7 @@ pub mod imp {
             // Reactions
 
             let reactions = message.active_reactions();
-            self.list_reactions.set_visible(!reactions.is_empty());
-            self.status_no_reactions.set_visible(reactions.is_empty());
+            self.page_reactions.set_visible(!reactions.is_empty());
 
             for r in reactions {
                 if let Some(contact) = self
@@ -203,10 +202,8 @@ pub mod imp {
             // Edits
 
             let history = self.obj().message().edit_history().await;
-            self.list_edits
+            self.page_edits
                 .set_visible(self.obj().message().is_edited());
-            self.status_no_edits
-                .set_visible(!self.obj().message().is_edited());
 
             for h in history {
                 let item = MessageItem::from_ftypes_for_display(&h);
