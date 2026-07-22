@@ -1210,7 +1210,7 @@ dependencies = [
 [[package]]
 name = "flare-manager"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/flare-backend.git?rev=21493b4555cac63375727ede414266b20b42804a#21493b4555cac63375727ede414266b20b42804a"
+source = "git+https://gitlab.com/schmiddi-on-mobile/flare-backend.git?rev=2d0c7b87092f479a2438dd396c775696efb3bb95#2d0c7b87092f479a2438dd396c775696efb3bb95"
 dependencies = [
  "chrono",
  "flare-types",
@@ -1227,7 +1227,7 @@ dependencies = [
 [[package]]
 name = "flare-store"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/flare-backend.git?rev=21493b4555cac63375727ede414266b20b42804a#21493b4555cac63375727ede414266b20b42804a"
+source = "git+https://gitlab.com/schmiddi-on-mobile/flare-backend.git?rev=2d0c7b87092f479a2438dd396c775696efb3bb95#2d0c7b87092f479a2438dd396c775696efb3bb95"
 dependencies = [
  "async-stream",
  "chrono",
@@ -1242,7 +1242,7 @@ dependencies = [
 [[package]]
 name = "flare-types"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/flare-backend.git?rev=21493b4555cac63375727ede414266b20b42804a#21493b4555cac63375727ede414266b20b42804a"
+source = "git+https://gitlab.com/schmiddi-on-mobile/flare-backend.git?rev=2d0c7b87092f479a2438dd396c775696efb3bb95#2d0c7b87092f479a2438dd396c775696efb3bb95"
 dependencies = [
  "chrono",
  "futures",
@@ -2634,7 +2634,7 @@ dependencies = [
 [[package]]
 name = "libsignal-service"
 version = "0.1.0"
-source = "git+https://github.com/whisperfish/libsignal-service-rs?rev=fd481655d481388ebfe3a1fdb85a668b4876d592#fd481655d481388ebfe3a1fdb85a668b4876d592"
+source = "git+https://github.com/whisperfish/libsignal-service-rs?rev=f449930178bcf7c8b193329e00343e0b71cde0ab#f449930178bcf7c8b193329e00343e0b71cde0ab"
 dependencies = [
  "aes",
  "aes-gcm",
@@ -3425,7 +3425,7 @@ dependencies = [
 [[package]]
 name = "presage"
 version = "0.8.0-dev"
-source = "git+https://github.com/whisperfish/presage?rev=63482efd0cbdc0780baf0650517c7d55f1cac05d#63482efd0cbdc0780baf0650517c7d55f1cac05d"
+source = "git+https://github.com/whisperfish/presage?rev=9e1f0b8d4d96b4aa9bdf6055b8a18c27083e2975#9e1f0b8d4d96b4aa9bdf6055b8a18c27083e2975"
 dependencies = [
  "base64",
  "bytes",
@@ -3447,7 +3447,7 @@ dependencies = [
 [[package]]
 name = "presage-store-sqlite"
 version = "0.8.0-dev"
-source = "git+https://github.com/whisperfish/presage?rev=63482efd0cbdc0780baf0650517c7d55f1cac05d#63482efd0cbdc0780baf0650517c7d55f1cac05d"
+source = "git+https://github.com/whisperfish/presage?rev=9e1f0b8d4d96b4aa9bdf6055b8a18c27083e2975#9e1f0b8d4d96b4aa9bdf6055b8a18c27083e2975"
 dependencies = [
  "async-trait",
  "bytes",

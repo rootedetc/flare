@@ -87,7 +87,6 @@ template $FlSetupWindow: Adw.Dialog {
                 label: _("Primary Device");
                 halign: end;
                 hexpand: true;
-                sensitive: false;
                 clicked => $handle_decision_to_decision_primary() swapped;
               }
 
@@ -138,7 +137,7 @@ template $FlSetupWindow: Adw.Dialog {
                   "heading",
                 ]
 
-                label: _("Primary Device (Currently Broken)");
+                label: _("Primary Device (Experimental)");
                 wrap: true;
               }
 
@@ -146,15 +145,6 @@ template $FlSetupWindow: Adw.Dialog {
                 label: _(
                   "Flare can act as a primary device, similar to the official Signal applications on Android or IOS. This mode is currently experimental in Flare. It is strongly recommended to link the official Signal Desktop application after setting up Flare as a primary device to set up your profile name and avatar, and to initialize chats with other people (both of which cannot yet be done in Flare)."
                 );
-                wrap: true;
-                xalign: 0;
-              }
-
-              Gtk.Label {
-                label: _(
-                  "Setting up Flare as a primary device is currently broken. See <a href=\"https://github.com/whisperfish/presage/issues/371\">this issue</a> for more information."
-                );
-                use-markup: true;
                 wrap: true;
                 xalign: 0;
               }
