@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added a message info dialog, listing receipts, reactions and edits to messages.
 
+### Fixed
+
+- Registration should work again now.
+
 ## [0.21.0] - 2026-07-07
 
 ### HOTFIX
