@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Added a message info dialog, listing receipts, reactions and edits to messages.
+
 ## [0.21.0] - 2026-07-07
 
 ### HOTFIX

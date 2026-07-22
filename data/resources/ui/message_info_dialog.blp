@@ -1,0 +1,131 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $FlMessageInfoDialog: Adw.Dialog {
+  can-focus: true;
+  content-height: 360;
+  content-width: 450;
+
+  Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar header_bar {
+      title-widget: Adw.ViewSwitcher {
+        stack: stack;
+        policy: wide;
+      };
+    }
+
+    Adw.Clamp {
+      Adw.ViewStack stack {
+        Adw.ViewStackPage page_receipts {
+          name: "receipts";
+          title: _("Receipts");
+          icon-name: "check-plain-symbolic";
+
+          child: Gtk.ScrolledWindow {
+            Gtk.Box {
+              orientation: vertical;
+              spacing: 12;
+              margin-top: 6;
+              margin-bottom: 6;
+              margin-start: 6;
+              margin-end: 6;
+
+              Gtk.Box box_receipts_viewed {
+                orientation: vertical;
+                spacing: 6;
+
+                Gtk.Label {
+                  // Translators: i.e. view a (single-view) message.
+                  label: _("Viewed");
+                }
+
+                Gtk.ListBox list_receipts_viewed {
+                  styles [
+                    "boxed-list",
+                  ]
+                }
+              }
+
+              Gtk.Box box_receipts_read {
+                orientation: vertical;
+                spacing: 6;
+
+                Gtk.Label {
+                  // Translators: i.e. reading a message.
+                  label: _("Read");
+                }
+
+                Gtk.ListBox list_receipts_read {
+                  styles [
+                    "boxed-list",
+                  ]
+                }
+              }
+
+              Gtk.Box box_receipts_delivered {
+                orientation: vertical;
+                spacing: 6;
+
+                Gtk.Label {
+                  // Translators: i.e. delivering a message.
+                  label: _("Delivered");
+                }
+
+                Gtk.ListBox list_receipts_delivered {
+                  styles [
+                    "boxed-list",
+                  ]
+                }
+              }
+
+              Adw.StatusPage status_no_receipts {
+                title: _("No Receipts Yet");
+                icon-name: "check-plain-symbolic";
+              }
+            }
+          };
+        }
+
+        Adw.ViewStackPage page_reactions {
+          name: "reactions";
+          title: _("Reactions");
+          icon-name: "face-smile-symbolic";
+
+          child: Gtk.ScrolledWindow {
+            Gtk.ListBox list_reactions {
+              styles [
+                "boxed-list",
+              ]
+
+              valign: start;
+              margin-top: 6;
+              margin-bottom: 6;
+              margin-start: 6;
+              margin-end: 6;
+            }
+          };
+        }
+
+        Adw.ViewStackPage page_edits {
+          name: "edits";
+          title: _("Edits");
+          icon-name: "document-edit-symbolic";
+
+          child: Gtk.ScrolledWindow {
+            Gtk.ListBox list_edits {
+              styles [
+                "background",
+              ]
+
+              margin-top: 6;
+              margin-bottom: 6;
+              margin-start: 6;
+              margin-end: 6;
+            }
+          };
+        }
+      }
+    }
+  }
+}

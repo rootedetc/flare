@@ -1,0 +1,35 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $FlContactItemCompact: Box {
+  accessibility {
+    labelled-by: label_name;
+  }
+
+  margin-bottom: 6;
+  margin-top: 6;
+  margin-start: 6;
+  margin-end: 6;
+  hexpand: false;
+  hexpand-set: true;
+  spacing: 6;
+  // Avatar
+  Adw.Avatar {
+    text: bind template.contact as <$FlContact>.title;
+    custom-image: bind template.contact as <$FlContact>.avatar;
+    size: 32;
+  }
+
+  // Channel name
+  Label label_name {
+    halign: start;
+    hexpand: true;
+    ellipsize: end;
+    use-markup: true;
+    label: bind template.contact as <$FlContact>.title;
+  }
+
+  Adw.Bin {
+    child: bind template.suffix;
+  }
+}

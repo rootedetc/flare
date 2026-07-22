@@ -77,17 +77,6 @@ template $FlMessageItem: $ContextMenuBin {
       }
     }
 
-    Adw.Spinner {
-      visible: bind template.message as <$FlMessage>.pending;
-      tooltip-text: _("This message is currently being sent");
-      valign: center;
-
-      layout {
-        row: 0;
-        column: 0;
-      }
-    }
-
     Gtk.Image {
       icon-name: "dialog-error-symbolic";
       tooltip-text: _("Sending this message failed");
@@ -274,10 +263,17 @@ template $FlMessageItem: $ContextMenuBin {
 
             [overlay]
             $FlMessageIndicators timestamp_img {
+              edited-clicked => $handle_edited_clicked() swapped;
+              sending-state-clicked => $handle_receipt_clicked() swapped;
               valign: end;
               halign: end;
               timestamp: bind $format_time_human(template.message as <$FlMessage>.datetime) as <string>;
               edited: bind template.message as <$FlMessage>.is-edited;
+              has-delivery-receipt: bind template.message as <$FlMessage>.has-delivery-receipt;
+              has-read-receipt: bind template.message as <$FlMessage>.has-read-receipt;
+              pending: bind template.message as <$FlMessage>.pending;
+              error: bind template.message as <$FlMessage>.error;
+              show-sending-state: bind template.message as <$FlMessage>.sender as <$FlContact>.is-self;
             }
           }
 
@@ -317,8 +313,15 @@ template $FlMessageItem: $ContextMenuBin {
             visible: bind $not(template.message as <$FlMessage>.is-deleted) as <bool>;
 
             indicators: $FlMessageIndicators timestamp {
+              edited-clicked => $handle_edited_clicked() swapped;
+              sending-state-clicked => $handle_receipt_clicked() swapped;
               timestamp: bind $format_time_human(template.message as <$FlMessage>.datetime) as <string>;
               edited: bind template.message as <$FlMessage>.is-edited;
+              has-delivery-receipt: bind template.message as <$FlMessage>.has-delivery-receipt;
+              has-read-receipt: bind template.message as <$FlMessage>.has-read-receipt;
+              pending: bind template.message as <$FlMessage>.pending;
+              error: bind template.message as <$FlMessage>.error;
+              show-sending-state: bind template.message as <$FlMessage>.sender as <$FlContact>.is-self;
             };
           }
 
@@ -336,15 +339,14 @@ template $FlMessageItem: $ContextMenuBin {
         }
 
         // Reactions
-        Label reactions {
+        Button reactions {
           styles [
             "reaction",
           ]
 
+          clicked => $handle_reaction_clicked() swapped;
           label: bind $fix_emoji(template.message as <$FlMessage>.reactions) as <string>;
           visible: bind template.message as <$FlMessage>.has-reactions;
-          wrap-mode: word;
-          justify: left;
           vexpand: false;
           valign: start;
           hexpand: true;

@@ -8,14 +8,17 @@ template $FlMessageIndicators {
   halign: end;
   valign: end;
 
-  Label edited {
+  Button edited {
     styles [
       "dim-label",
       "caption",
+      "flat",
+      "no-padding",
     ]
 
     visible: bind template.edited;
     label: _("Edited");
+    clicked => $handle_edited_clicked() swapped;
   }
 
   Label message_info_label {
@@ -28,5 +31,13 @@ template $FlMessageIndicators {
     label: bind template.timestamp;
   }
 
-  // Image sending_state_icon {}
+  Button sending_state_icon {
+    styles [
+      "flat",
+      "no-padding",
+    ]
+
+    visible: bind template.show-sending-state;
+    clicked => $handle_sending_state_clicked() swapped;
+  }
 }

@@ -65,6 +65,25 @@ impl Message {
         Ok(Some(s))
     }
 
+    pub async fn edit_history(&self) -> Vec<Message> {
+        let history = self.inner().edit_history();
+        let mut result = Vec::with_capacity(history.len());
+
+        for h in history {
+            if let Some(m) = Self::from_ftypes(h.as_rich_message(), &self.manager())
+                .await
+                .ok()
+                .flatten()
+            {
+                result.push(m);
+            } else {
+                log::warn!("Cannot convert edit history message to usable type");
+            }
+        }
+
+        result
+    }
+
     pub(super) fn add_amendment(&self, amendment: &AmendmentMessage) {
         let inner = self.inner();
         *self.imp().inner.borrow_mut() = Some(inner.amend(amendment.clone()));
@@ -121,6 +140,8 @@ impl Message {
         }
         // Message may have been deleted, in which case the last message of the channel may have changed.
         self.channel().notify_last_message();
+
+        self.emit_by_name::<()>("changed", &[&self]);
     }
 
     // A unique ID of the message, built from the timestamp and sender.
@@ -363,6 +384,8 @@ mod imp {
         #[property(name = "is-unsupported", get = Self::is_unsupported, type = bool)]
         #[property(name = "is-deleted", get = Self::is_deleted, type = bool)]
         #[property(name = "is-edited", get = Self::is_edited, type = bool)]
+        #[property(name = "has-delivery-receipt", get = |s: &Self| s.obj().inner().has_delivery_receipt(), type = bool)]
+        #[property(name = "has-read-receipt", get = |s: &Self| s.obj().inner().has_read_receipt(), type = bool)]
         pub(super) inner: RefCell<Option<ftypes::RichMessage>>,
 
         #[property(get, set, construct_only, type = Manager)]
@@ -466,5 +489,16 @@ mod imp {
     }
 
     #[glib::derived_properties]
-    impl ObjectImpl for Message {}
+    impl ObjectImpl for Message {
+        fn signals() -> &'static [Signal] {
+            static SIGNALS: Lazy<Vec<Signal>> = Lazy::new(|| -> Vec<Signal> {
+                vec![
+                    Signal::builder("changed")
+                        .param_types([super::Message::static_type()])
+                        .build(),
+                ]
+            });
+            SIGNALS.as_ref()
+        }
+    }
 }

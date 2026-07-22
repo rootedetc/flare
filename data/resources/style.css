@@ -45,6 +45,15 @@
   margin-top: -6px;
 }
 
+.no-padding {
+  padding: 0px 0px;
+  min-height: 16px;
+}
+
+.message-indicator-read {
+  color: @accent_bg_color;
+}
+
 .quote {
   background-color: @quote_bg_color;
   border-left: 4px solid;

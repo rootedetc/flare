@@ -16,6 +16,12 @@ glib::wrapper! {
 }
 
 impl MessageItem {
+    pub fn from_ftypes_for_display(obj: &Message) -> Self {
+        let s = Self::from_ftypes(obj);
+        s.set_force_show_timestamp(true);
+        s.set_for_display(true);
+        s
+    }
     pub fn from_ftypes(obj: &Message) -> Self {
         log::trace!("Initializing `MessageItem`");
         let s = Object::builder::<Self>().property("message", obj).build();
@@ -330,7 +336,11 @@ impl MessageItem {
 pub mod imp {
     use std::marker::PhantomData;
 
-    use crate::{backend::Message, prelude::*};
+    use crate::{
+        backend::Message,
+        gui::message_info_dialog::{MessageInfoDialog, MessageInfoDialogPage},
+        prelude::*,
+    };
 
     use lazy_static::lazy_static;
     use regex::Regex;
@@ -353,7 +363,7 @@ pub mod imp {
         #[template_child]
         pub(super) header: TemplateChild<gtk::Box>,
         #[template_child]
-        pub(super) reactions: TemplateChild<gtk::Label>,
+        pub(super) reactions: TemplateChild<gtk::Button>,
         #[template_child]
         pub(super) msg_menu: TemplateChild<gtk::PopoverMenu>,
         #[template_child]
@@ -385,6 +395,8 @@ pub mod imp {
         force_show_timestamp: Cell<bool>,
         #[property(get, set)]
         has_attachment: Cell<bool>,
+        #[property(get, set)]
+        for_display: Cell<bool>,
 
         #[property(get = Self::shows_media_loading)]
         shows_media_loading: PhantomData<bool>,
@@ -485,6 +497,30 @@ pub mod imp {
             }
             let s = s.map(|s| glib::markup_escape_text(&s));
             s.map(|s| RE.replace_all(&s, r#"<a href="$l">$l</a>"#).to_string())
+        }
+
+        #[template_callback]
+        pub fn handle_reaction_clicked(&self) {
+            let obj = self.obj();
+            let msg = obj.message();
+            MessageInfoDialog::new(&msg, MessageInfoDialogPage::Reactions, &obj.manager())
+                .present(Some(&self.window()));
+        }
+
+        #[template_callback]
+        pub fn handle_edited_clicked(&self) {
+            let obj = self.obj();
+            let msg = obj.message();
+            MessageInfoDialog::new(&msg, MessageInfoDialogPage::Edits, &obj.manager())
+                .present(Some(&self.window()));
+        }
+
+        #[template_callback]
+        pub fn handle_receipt_clicked(&self) {
+            let obj = self.obj();
+            let msg = obj.message();
+            MessageInfoDialog::new(&msg, MessageInfoDialogPage::Receipts, &obj.manager())
+                .present(Some(&self.window()));
         }
 
         #[template_callback]
@@ -589,6 +625,14 @@ pub mod imp {
             }
         }
 
+        fn window(&self) -> crate::gui::window::Window {
+            self.obj()
+                .root()
+                .expect("`MessageItem` to have a root")
+                .dynamic_cast::<crate::gui::Window>()
+                .expect("Root of `MessageItem` to be a `Window`.")
+        }
+
         #[template_callback]
         pub(super) fn load_media(&self) {
             let obj = self.obj();
@@ -628,8 +672,10 @@ pub mod imp {
     impl ContextMenuBinImpl for MessageItem {
         fn menu_opened(&self) {
             let obj = self.obj();
-            let popover = obj.get_popover();
-            obj.set_popover(Some(popover));
+            if !obj.for_display() {
+                let popover = obj.get_popover();
+                obj.set_popover(Some(popover));
+            }
         }
     }
 }
