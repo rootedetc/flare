@@ -16,6 +16,7 @@ template $FlMessageIndicators {
       "no-padding",
     ]
 
+    limit-events: true;
     visible: bind template.edited;
     label: _("Edited");
     clicked => $handle_edited_clicked() swapped;
@@ -37,6 +38,7 @@ template $FlMessageIndicators {
       "no-padding",
     ]
 
+    limit-events: true;
     visible: bind template.show-sending-state;
     clicked => $handle_sending_state_clicked() swapped;
   }

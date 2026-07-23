@@ -345,6 +345,7 @@ template $FlMessageItem: $ContextMenuBin {
           ]
 
           clicked => $handle_reaction_clicked() swapped;
+          limit-events: true;
           label: bind $fix_emoji(template.message as <$FlMessage>.reactions) as <string>;
           visible: bind template.message as <$FlMessage>.has-reactions;
           vexpand: false;

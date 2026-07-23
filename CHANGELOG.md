@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- When opening the message info dialog using touch, the message menu also opened.
+
 ## [0.22.0] - 2026-07-22
 
 ### Added
