@@ -76,6 +76,7 @@ fn developer() -> Contact {
         about: None,
         about_emoji: None,
         disappearing_messages_timer: Timer::Off,
+        group_member_data: None,
         secrets: ftypes::ContactSecrets { profile_key: None },
     }
 }
@@ -95,6 +96,7 @@ fn main_thread_contact_1() -> Contact {
         about: None,
         about_emoji: None,
         disappearing_messages_timer: Timer::Off,
+        group_member_data: None,
         secrets: ftypes::ContactSecrets { profile_key: None },
     }
 }
@@ -114,6 +116,7 @@ fn main_thread_contact_2() -> Contact {
         about: None,
         about_emoji: None,
         disappearing_messages_timer: Timer::Off,
+        group_member_data: None,
         secrets: ftypes::ContactSecrets { profile_key: None },
     }
 }
@@ -133,6 +136,7 @@ fn main_thread_contact_3() -> Contact {
         about: None,
         about_emoji: None,
         disappearing_messages_timer: Timer::Off,
+        group_member_data: None,
         secrets: ftypes::ContactSecrets { profile_key: None },
     }
 }
@@ -152,6 +156,7 @@ fn fun_contact_1() -> Contact {
         about: None,
         about_emoji: None,
         disappearing_messages_timer: Timer::Off,
+        group_member_data: None,
         secrets: ftypes::ContactSecrets { profile_key: None },
     }
 }
@@ -171,6 +176,7 @@ fn fun_contact_2() -> Contact {
         about: None,
         about_emoji: None,
         disappearing_messages_timer: Timer::Off,
+        group_member_data: None,
         secrets: ftypes::ContactSecrets { profile_key: None },
     }
 }
@@ -190,6 +196,7 @@ fn fun_contact_3() -> Contact {
         about: None,
         about_emoji: None,
         disappearing_messages_timer: Timer::Off,
+        group_member_data: None,
         secrets: ftypes::ContactSecrets { profile_key: None },
     }
 }
