@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-30 19:05+0200\n"
+"POT-Creation-Date: 2026-07-23 19:23+0200\n"
 "PO-Revision-Date: 2025-11-21 19:51+0000\n"
 "Last-Translator: marvel at flowers <qiuhangli_2024@qq.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -20,7 +20,7 @@ msgstr ""
 "X-Generator: Weblate 5.15-dev\n"
 
 #: data/resources/ui/channel_info_dialog.blp:54
-#: data/resources/ui/setup_window.blp:391
+#: data/resources/ui/setup_window.blp:381
 msgid "Phone Number"
 msgstr "手机号"
 
@@ -127,7 +127,7 @@ msgctxt "tooltip"
 msgid "Send"
 msgstr "发送"
 
-#: data/resources/ui/components/indicators.blp:18
+#: data/resources/ui/components/indicators.blp:21
 msgid "Edited"
 msgstr ""
 
@@ -187,7 +187,7 @@ msgstr "错误"
 msgid "Please consider reporting this error."
 msgstr "请考虑报告此错误。"
 
-#: data/resources/ui/error_dialog.blp:43 data/resources/ui/setup_window.blp:504
+#: data/resources/ui/error_dialog.blp:43 data/resources/ui/setup_window.blp:494
 #: data/resources/ui/submit_captcha_dialog.blp:30
 msgid "Close"
 msgstr "关闭"
@@ -222,6 +222,38 @@ msgstr "设备 URL"
 msgid "Add Device"
 msgstr "添加设备"
 
+#: data/resources/ui/message_info_dialog.blp:22
+msgid "Receipts"
+msgstr ""
+
+#. Translators: i.e. view a (single-view) message.
+#: data/resources/ui/message_info_dialog.blp:40
+msgid "Viewed"
+msgstr ""
+
+#. Translators: i.e. reading a message.
+#: data/resources/ui/message_info_dialog.blp:56
+msgid "Read"
+msgstr ""
+
+#. Translators: i.e. delivering a message.
+#: data/resources/ui/message_info_dialog.blp:72
+msgid "Delivered"
+msgstr ""
+
+#: data/resources/ui/message_info_dialog.blp:83
+msgid "No Receipts Yet"
+msgstr ""
+
+#: data/resources/ui/message_info_dialog.blp:92
+#, fuzzy
+msgid "Reactions"
+msgstr "描述"
+
+#: data/resources/ui/message_info_dialog.blp:112
+msgid "Edits"
+msgstr ""
+
 #: data/resources/ui/message_item.blp:13
 msgid "Reply"
 msgstr "回复"
@@ -243,19 +275,15 @@ msgid "Open with…"
 msgstr "在应用程序中打开…"
 
 #: data/resources/ui/message_item.blp:82
-msgid "This message is currently being sent"
-msgstr ""
-
-#: data/resources/ui/message_item.blp:93
 #, fuzzy
 msgid "Sending this message failed"
 msgstr "发送消息失败。"
 
-#: data/resources/ui/message_item.blp:295
+#: data/resources/ui/message_item.blp:291
 msgid "Sent a message type that is currently not supported by Flare"
 msgstr ""
 
-#: data/resources/ui/message_item.blp:310
+#: data/resources/ui/message_item.blp:306
 #, fuzzy
 msgid "Message was deleted"
 msgstr "消息是否可被选中"
@@ -402,26 +430,26 @@ msgstr ""
 msgid "Setup Primary Device or Link Device?"
 msgstr "设置主设备还是与已登录设备连接？"
 
-#: data/resources/ui/setup_window.blp:87 data/resources/ui/setup_window.blp:336
-#: data/resources/ui/setup_window.blp:343
+#: data/resources/ui/setup_window.blp:87 data/resources/ui/setup_window.blp:326
+#: data/resources/ui/setup_window.blp:333
 msgid "Primary Device"
 msgstr "主设备"
 
-#: data/resources/ui/setup_window.blp:99 data/resources/ui/setup_window.blp:166
-#: data/resources/ui/setup_window.blp:173
-#: data/resources/ui/setup_window.blp:190
+#: data/resources/ui/setup_window.blp:98 data/resources/ui/setup_window.blp:156
+#: data/resources/ui/setup_window.blp:163
+#: data/resources/ui/setup_window.blp:180
 msgid "Link Device"
 msgstr "与已登录设备连接"
 
-#: data/resources/ui/setup_window.blp:114
+#: data/resources/ui/setup_window.blp:113
 msgid "You can use Flare either as a primary or secondary device."
 msgstr "可以将 Flare 用作主设备或从设备。"
 
-#: data/resources/ui/setup_window.blp:124
+#: data/resources/ui/setup_window.blp:123
 msgid "Linked Device (Recommended)"
 msgstr "与已登录设备连接（推荐）"
 
-#: data/resources/ui/setup_window.blp:130
+#: data/resources/ui/setup_window.blp:129
 msgid ""
 "Flare can be an application linked to your primary device, similar to the "
 "official Signal Desktop. This mode has been more extensively tested and "
@@ -430,12 +458,12 @@ msgstr ""
 "Flare 可以与主设备连接使用，类似于官方的 Signal 桌面版。这种模式经过更广泛的"
 "测试，大部分情况下都能正常使用。"
 
-#: data/resources/ui/setup_window.blp:141
+#: data/resources/ui/setup_window.blp:140
 #, fuzzy
-msgid "Primary Device (Currently Broken)"
+msgid "Primary Device (Experimental)"
 msgstr "主设备（已禁用）"
 
-#: data/resources/ui/setup_window.blp:147
+#: data/resources/ui/setup_window.blp:146
 #, fuzzy
 msgid ""
 "Flare can act as a primary device, similar to the official Signal "
@@ -449,34 +477,27 @@ msgstr ""
 "Flare 目前不支持这种模式，尽管初步测试似乎表明可以工作。如果愿意测试，可以启"
 "用下面的按钮（如果不知道如何操作，就不应考虑测试主设备支持）。"
 
-#: data/resources/ui/setup_window.blp:155
-msgid ""
-"Setting up Flare as a primary device is currently broken. See <a "
-"href=\"https://github.com/whisperfish/presage/issues/371\">this issue</a> "
-"for more information."
-msgstr ""
-
-#: data/resources/ui/setup_window.blp:208
+#: data/resources/ui/setup_window.blp:198
 msgid ""
 "For linking as a secondary device, Flare will need a device name that will "
 "be shown in the official application."
 msgstr "要作为从设备连接，Flare 需要设备名称，该名称将显示在官方应用程序中。"
 
-#: data/resources/ui/setup_window.blp:220
+#: data/resources/ui/setup_window.blp:210
 msgid "Device Name"
 msgstr "设备名称"
 
-#: data/resources/ui/setup_window.blp:224
-#: data/resources/ui/setup_window.blp:399
+#: data/resources/ui/setup_window.blp:214
+#: data/resources/ui/setup_window.blp:389
 msgid "Developer Options"
 msgstr "开发者选项"
 
-#: data/resources/ui/setup_window.blp:227
-#: data/resources/ui/setup_window.blp:402
+#: data/resources/ui/setup_window.blp:217
+#: data/resources/ui/setup_window.blp:392
 msgid "Signal Servers"
 msgstr "Signal 服务器"
 
-#: data/resources/ui/setup_window.blp:234
+#: data/resources/ui/setup_window.blp:224
 msgid ""
 "The next page will show a QR code which has to be scanned from the primary "
 "device. Note that you only have a timeframe of about one minute to scan the "
@@ -486,47 +507,47 @@ msgstr ""
 "下一页将显示二维码，必须用主设备扫描该二维码。请注意，只有大约一分钟的时间来"
 "扫码，因此请提前准备好扫描二维码的官方应用程序。"
 
-#: data/resources/ui/setup_window.blp:244
-#: data/resources/ui/setup_window.blp:256
-#: data/resources/ui/setup_window.blp:310
+#: data/resources/ui/setup_window.blp:234
+#: data/resources/ui/setup_window.blp:246
+#: data/resources/ui/setup_window.blp:300
 msgid "Link device"
 msgstr "连接设备"
 
-#: data/resources/ui/setup_window.blp:261
+#: data/resources/ui/setup_window.blp:251
 msgid "Scan Code"
 msgstr "扫码"
 
-#: data/resources/ui/setup_window.blp:262
+#: data/resources/ui/setup_window.blp:252
 msgid "Scan this code with another Signal app logged into your account."
 msgstr "使用登录您账户的另一个 Signal 应用扫描此二维码。"
 
-#: data/resources/ui/setup_window.blp:289
+#: data/resources/ui/setup_window.blp:279
 msgid "Link without scanning"
 msgstr "不通过扫码连接"
 
-#: data/resources/ui/setup_window.blp:299
+#: data/resources/ui/setup_window.blp:289
 msgid "Manual linking"
 msgstr "手动连接"
 
-#: data/resources/ui/setup_window.blp:315
+#: data/resources/ui/setup_window.blp:305
 msgid "Manual Linking"
 msgstr "手动连接"
 
-#: data/resources/ui/setup_window.blp:316
+#: data/resources/ui/setup_window.blp:306
 msgid ""
 "If your device can't scan the QR code, you can manually enter the link "
 "provided here"
 msgstr "如果设备无法扫描二维码，可以手动输入此处提供的链接"
 
-#: data/resources/ui/setup_window.blp:327
+#: data/resources/ui/setup_window.blp:317
 msgid "Copy to clipboard"
 msgstr "复制到剪贴板"
 
-#: data/resources/ui/setup_window.blp:360
+#: data/resources/ui/setup_window.blp:350
 msgid "Continue"
 msgstr "继续"
 
-#: data/resources/ui/setup_window.blp:378
+#: data/resources/ui/setup_window.blp:368
 msgid ""
 "For registering as a primary device, Flare will need your phone number and a "
 "completion of the captcha. Please give the phone number in international "
@@ -537,35 +558,35 @@ msgid ""
 "minute, so please proceed fast."
 msgstr ""
 
-#: data/resources/ui/setup_window.blp:395
+#: data/resources/ui/setup_window.blp:385
 #: data/resources/ui/submit_captcha_dialog.blp:22
 msgid "Captcha"
 msgstr "验证码"
 
-#: data/resources/ui/setup_window.blp:409
+#: data/resources/ui/setup_window.blp:399
 msgid ""
 "After submitting this information, you will get a SMS from Signal with a "
 "verification code. Insert this verification code on the next page."
 msgstr ""
 "提交此信息后您将收到一条来自 Signal 的验证码短信。请在下一页输入验证码。"
 
-#: data/resources/ui/setup_window.blp:420
-#: data/resources/ui/setup_window.blp:428
-#: data/resources/ui/setup_window.blp:445
-#: data/resources/ui/setup_window.blp:471
+#: data/resources/ui/setup_window.blp:410
+#: data/resources/ui/setup_window.blp:418
+#: data/resources/ui/setup_window.blp:435
+#: data/resources/ui/setup_window.blp:461
 msgid "Confirm"
 msgstr "确认"
 
-#: data/resources/ui/setup_window.blp:461
+#: data/resources/ui/setup_window.blp:451
 msgid "Insert the verification code you received from Signal here."
 msgstr "在此处输入从 Signal 收到的验证码。"
 
-#: data/resources/ui/setup_window.blp:479
-#: data/resources/ui/setup_window.blp:487
+#: data/resources/ui/setup_window.blp:469
+#: data/resources/ui/setup_window.blp:477
 msgid "Finished"
 msgstr "已完成"
 
-#: data/resources/ui/setup_window.blp:521
+#: data/resources/ui/setup_window.blp:511
 #, fuzzy
 msgid ""
 "Flare is almost ready, it will now attempt to sync your contacts. A few "
@@ -574,11 +595,11 @@ msgstr ""
 "Flare 已准备就绪，正在等待联系人完成同步。这可能需要几秒钟，一旦联系人完成同"
 "步就可以开始使用 Flare 了。在开始使用 Flare 之前，请注意以下几点："
 
-#: data/resources/ui/setup_window.blp:532
+#: data/resources/ui/setup_window.blp:522
 msgid "Known Bugs"
 msgstr "已知问题"
 
-#: data/resources/ui/setup_window.blp:538
+#: data/resources/ui/setup_window.blp:528
 msgid ""
 "Due to an upstream bug, most synced contacts display as \"Unknown Contact\" "
 "or only with the phone number. After receiving messages from those contacts "
@@ -590,11 +611,11 @@ msgid ""
 "schmiddi-on-mobile/flare/-/issues/?label_name%5B%5D=bug\">issue tracker</a>."
 msgstr ""
 
-#: data/resources/ui/setup_window.blp:550
+#: data/resources/ui/setup_window.blp:540
 msgid "Contact"
 msgstr ""
 
-#: data/resources/ui/setup_window.blp:556
+#: data/resources/ui/setup_window.blp:546
 msgid ""
 "Want to leave some feedback about Flare, or just talk a little bit? Our <a "
 "href=\"https://matrix.to/#/#flare-signal:matrix.org\">Matrix room</a> is "
@@ -737,37 +758,37 @@ msgstr "关于"
 msgid "Quit"
 msgstr "退出"
 
-#: src/backend/channel.rs:399
+#: src/backend/channel.rs:404
 msgid "is typing"
 msgstr "正在输入"
 
-#: src/backend/channel.rs:409
+#: src/backend/channel.rs:414
 #, fuzzy
 msgid "{} is typing"
 msgid_plural "{} are typing"
 msgstr[0] "正在输入"
 
-#: src/backend/message.rs:97
+#: src/backend/message.rs:116
 #, fuzzy
 msgid "Reacted {} to a message"
 msgstr "对消息做出了 {emoji} 的回应。"
 
-#: src/backend/message.rs:433
+#: src/backend/message.rs:456
 msgid "Sent an image"
 msgid_plural "Sent {} images"
 msgstr[0] "发送图像"
 
-#: src/backend/message.rs:435
+#: src/backend/message.rs:458
 msgid "Sent an video"
 msgid_plural "Sent {} videos"
 msgstr[0] "发送视频"
 
-#: src/backend/message.rs:438
+#: src/backend/message.rs:461
 msgid "Sent a voice message"
 msgid_plural "Sent {} voice messages"
 msgstr[0] "发送语音消息"
 
-#: src/backend/message.rs:443
+#: src/backend/message.rs:466
 msgid "Sent a file"
 msgid_plural "Sent {} files"
 msgstr[0] "发送文件"
@@ -834,6 +855,31 @@ msgstr[0] ""
 #: src/gui/channel_item.rs:62
 msgid "Draft"
 msgstr "草稿"
+
+#: src/gui/components/indicators.rs:65
+#, fuzzy
+msgid "Error sending message"
+msgstr "语音消息"
+
+#: src/gui/components/indicators.rs:71
+#, fuzzy
+msgid "Message pending"
+msgstr "消息输入"
+
+#: src/gui/components/indicators.rs:77
+#, fuzzy
+msgid "Message read"
+msgstr "消息"
+
+#: src/gui/components/indicators.rs:83
+#, fuzzy
+msgid "Message delivered"
+msgstr "消息是否可被选中"
+
+#: src/gui/components/indicators.rs:89
+#, fuzzy
+msgid "Message sent"
+msgstr "消息输入"
 
 #: src/gui/device_info_item.rs:47
 #, fuzzy
@@ -968,7 +1014,7 @@ msgstr ""
 "请注意，与官方 Signal 应用程序相比，使用此应用可能会降低安全性。在处理敏感数"
 "据时请谨慎使用。有关安全性的更多信息，请参阅项目 README。"
 
-#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:923
+#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:933
 msgid "Overview of the application"
 msgstr "应用程序概览"
 

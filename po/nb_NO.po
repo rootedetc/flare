@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-30 19:05+0200\n"
+"POT-Creation-Date: 2026-07-23 19:23+0200\n"
 "PO-Revision-Date: 2024-09-22 21:16+0000\n"
 "Last-Translator: sunniva <schildkroteskoldpadda@gmail.com>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/"
@@ -20,7 +20,7 @@ msgstr ""
 "X-Generator: Weblate 5.8-dev\n"
 
 #: data/resources/ui/channel_info_dialog.blp:54
-#: data/resources/ui/setup_window.blp:391
+#: data/resources/ui/setup_window.blp:381
 msgid "Phone Number"
 msgstr "Telefonnummer"
 
@@ -127,7 +127,7 @@ msgctxt "tooltip"
 msgid "Send"
 msgstr "Send"
 
-#: data/resources/ui/components/indicators.blp:18
+#: data/resources/ui/components/indicators.blp:21
 msgid "Edited"
 msgstr ""
 
@@ -190,7 +190,7 @@ msgstr "Feil"
 msgid "Please consider reporting this error."
 msgstr "Vennligst vurder å rapportere denne feilen."
 
-#: data/resources/ui/error_dialog.blp:43 data/resources/ui/setup_window.blp:504
+#: data/resources/ui/error_dialog.blp:43 data/resources/ui/setup_window.blp:494
 #: data/resources/ui/submit_captcha_dialog.blp:30
 msgid "Close"
 msgstr "Lukk"
@@ -225,6 +225,38 @@ msgstr "Enhets URL"
 msgid "Add Device"
 msgstr "Tilknytt enhet"
 
+#: data/resources/ui/message_info_dialog.blp:22
+msgid "Receipts"
+msgstr ""
+
+#. Translators: i.e. view a (single-view) message.
+#: data/resources/ui/message_info_dialog.blp:40
+msgid "Viewed"
+msgstr ""
+
+#. Translators: i.e. reading a message.
+#: data/resources/ui/message_info_dialog.blp:56
+msgid "Read"
+msgstr ""
+
+#. Translators: i.e. delivering a message.
+#: data/resources/ui/message_info_dialog.blp:72
+msgid "Delivered"
+msgstr ""
+
+#: data/resources/ui/message_info_dialog.blp:83
+msgid "No Receipts Yet"
+msgstr ""
+
+#: data/resources/ui/message_info_dialog.blp:92
+#, fuzzy
+msgid "Reactions"
+msgstr "Reager"
+
+#: data/resources/ui/message_info_dialog.blp:112
+msgid "Edits"
+msgstr ""
+
 #: data/resources/ui/message_item.blp:13
 msgid "Reply"
 msgstr "Svar"
@@ -246,19 +278,15 @@ msgid "Open with…"
 msgstr "Åpne med…"
 
 #: data/resources/ui/message_item.blp:82
-msgid "This message is currently being sent"
-msgstr ""
-
-#: data/resources/ui/message_item.blp:93
 #, fuzzy
 msgid "Sending this message failed"
 msgstr "Kunne ikke sende melding."
 
-#: data/resources/ui/message_item.blp:295
+#: data/resources/ui/message_item.blp:291
 msgid "Sent a message type that is currently not supported by Flare"
 msgstr ""
 
-#: data/resources/ui/message_item.blp:310
+#: data/resources/ui/message_item.blp:306
 #, fuzzy
 msgid "Message was deleted"
 msgstr "Meldingslagring"
@@ -418,26 +446,26 @@ msgstr ""
 msgid "Setup Primary Device or Link Device?"
 msgstr "Opprett primær enhet eller tilknytt enhet?"
 
-#: data/resources/ui/setup_window.blp:87 data/resources/ui/setup_window.blp:336
-#: data/resources/ui/setup_window.blp:343
+#: data/resources/ui/setup_window.blp:87 data/resources/ui/setup_window.blp:326
+#: data/resources/ui/setup_window.blp:333
 msgid "Primary Device"
 msgstr "Primær enhet"
 
-#: data/resources/ui/setup_window.blp:99 data/resources/ui/setup_window.blp:166
-#: data/resources/ui/setup_window.blp:173
-#: data/resources/ui/setup_window.blp:190
+#: data/resources/ui/setup_window.blp:98 data/resources/ui/setup_window.blp:156
+#: data/resources/ui/setup_window.blp:163
+#: data/resources/ui/setup_window.blp:180
 msgid "Link Device"
 msgstr "Tilknytt enhet"
 
-#: data/resources/ui/setup_window.blp:114
+#: data/resources/ui/setup_window.blp:113
 msgid "You can use Flare either as a primary or secondary device."
 msgstr "Flare kan brukes som enten en primær enhet eller en sekundær enhet."
 
-#: data/resources/ui/setup_window.blp:124
+#: data/resources/ui/setup_window.blp:123
 msgid "Linked Device (Recommended)"
 msgstr "Tilknyttet enhet (Anbefalt)"
 
-#: data/resources/ui/setup_window.blp:130
+#: data/resources/ui/setup_window.blp:129
 msgid ""
 "Flare can be an application linked to your primary device, similar to the "
 "official Signal Desktop. This mode has been more extensively tested and "
@@ -447,12 +475,12 @@ msgstr ""
 "den offisielle Signal Desktop kan. Denne modusen har blitt testet grundigere "
 "og fungerer vanligvis."
 
-#: data/resources/ui/setup_window.blp:141
+#: data/resources/ui/setup_window.blp:140
 #, fuzzy
-msgid "Primary Device (Currently Broken)"
+msgid "Primary Device (Experimental)"
 msgstr "Primær enhet (Avslått)"
 
-#: data/resources/ui/setup_window.blp:147
+#: data/resources/ui/setup_window.blp:146
 #, fuzzy
 msgid ""
 "Flare can act as a primary device, similar to the official Signal "
@@ -469,14 +497,7 @@ msgstr ""
 "nedenfor (dersom du ikke vet hvordan det skal gjøres, burde du ikke engang "
 "tenke om å prøve støtte for primær enhet-modusen)."
 
-#: data/resources/ui/setup_window.blp:155
-msgid ""
-"Setting up Flare as a primary device is currently broken. See <a "
-"href=\"https://github.com/whisperfish/presage/issues/371\">this issue</a> "
-"for more information."
-msgstr ""
-
-#: data/resources/ui/setup_window.blp:208
+#: data/resources/ui/setup_window.blp:198
 msgid ""
 "For linking as a secondary device, Flare will need a device name that will "
 "be shown in the official application."
@@ -484,21 +505,21 @@ msgstr ""
 "For tilknytting som sekundær enhet trenger Flare et enhetsnavn som skal "
 "vises i den offisielle applikasjonen."
 
-#: data/resources/ui/setup_window.blp:220
+#: data/resources/ui/setup_window.blp:210
 msgid "Device Name"
 msgstr "Enhetsnavn"
 
-#: data/resources/ui/setup_window.blp:224
-#: data/resources/ui/setup_window.blp:399
+#: data/resources/ui/setup_window.blp:214
+#: data/resources/ui/setup_window.blp:389
 msgid "Developer Options"
 msgstr "Utvikleralternativer"
 
-#: data/resources/ui/setup_window.blp:227
-#: data/resources/ui/setup_window.blp:402
+#: data/resources/ui/setup_window.blp:217
+#: data/resources/ui/setup_window.blp:392
 msgid "Signal Servers"
 msgstr "Signal-servere"
 
-#: data/resources/ui/setup_window.blp:234
+#: data/resources/ui/setup_window.blp:224
 msgid ""
 "The next page will show a QR code which has to be scanned from the primary "
 "device. Note that you only have a timeframe of about one minute to scan the "
@@ -509,35 +530,35 @@ msgstr ""
 "NB: Du har en tidsramme av omtrent ett minutt til skanning av koden, så "
 "burde du forberede din offisielle applikasjon til skanning av QR-koden."
 
-#: data/resources/ui/setup_window.blp:244
-#: data/resources/ui/setup_window.blp:256
-#: data/resources/ui/setup_window.blp:310
+#: data/resources/ui/setup_window.blp:234
+#: data/resources/ui/setup_window.blp:246
+#: data/resources/ui/setup_window.blp:300
 msgid "Link device"
 msgstr "Tilknytt enhet"
 
-#: data/resources/ui/setup_window.blp:261
+#: data/resources/ui/setup_window.blp:251
 msgid "Scan Code"
 msgstr "Skann koden"
 
-#: data/resources/ui/setup_window.blp:262
+#: data/resources/ui/setup_window.blp:252
 msgid "Scan this code with another Signal app logged into your account."
 msgstr ""
 "Skann denne koden med en annen Signal-applikasjon som er logget inn med din "
 "konto."
 
-#: data/resources/ui/setup_window.blp:289
+#: data/resources/ui/setup_window.blp:279
 msgid "Link without scanning"
 msgstr "Lenk uten skanning"
 
-#: data/resources/ui/setup_window.blp:299
+#: data/resources/ui/setup_window.blp:289
 msgid "Manual linking"
 msgstr "Manuell tilknytting"
 
-#: data/resources/ui/setup_window.blp:315
+#: data/resources/ui/setup_window.blp:305
 msgid "Manual Linking"
 msgstr "Manuell tilknytting"
 
-#: data/resources/ui/setup_window.blp:316
+#: data/resources/ui/setup_window.blp:306
 msgid ""
 "If your device can't scan the QR code, you can manually enter the link "
 "provided here"
@@ -545,15 +566,15 @@ msgstr ""
 "Dersom enheten din ikke kan skanne QR-koden, kan du taste inn lenken oppgitt "
 "her for hånd"
 
-#: data/resources/ui/setup_window.blp:327
+#: data/resources/ui/setup_window.blp:317
 msgid "Copy to clipboard"
 msgstr "Kopier til utklippstavlen"
 
-#: data/resources/ui/setup_window.blp:360
+#: data/resources/ui/setup_window.blp:350
 msgid "Continue"
 msgstr "Fortsett"
 
-#: data/resources/ui/setup_window.blp:378
+#: data/resources/ui/setup_window.blp:368
 msgid ""
 "For registering as a primary device, Flare will need your phone number and a "
 "completion of the captcha. Please give the phone number in international "
@@ -571,12 +592,12 @@ msgstr ""
 "«Open Signal»-lenken og lim den inn nedenfor. NB: Denne captchaen er kun "
 "gyldig i omtrent ett minutt: vær rask!"
 
-#: data/resources/ui/setup_window.blp:395
+#: data/resources/ui/setup_window.blp:385
 #: data/resources/ui/submit_captcha_dialog.blp:22
 msgid "Captcha"
 msgstr "CAPTCHA"
 
-#: data/resources/ui/setup_window.blp:409
+#: data/resources/ui/setup_window.blp:399
 msgid ""
 "After submitting this information, you will get a SMS from Signal with a "
 "verification code. Insert this verification code on the next page."
@@ -584,23 +605,23 @@ msgstr ""
 "Etter at du har sendt inn disse opplysninger, skal du få en SMS fra Signal "
 "med en veriferingskode. Angi denne koden på den neste siden."
 
-#: data/resources/ui/setup_window.blp:420
-#: data/resources/ui/setup_window.blp:428
-#: data/resources/ui/setup_window.blp:445
-#: data/resources/ui/setup_window.blp:471
+#: data/resources/ui/setup_window.blp:410
+#: data/resources/ui/setup_window.blp:418
+#: data/resources/ui/setup_window.blp:435
+#: data/resources/ui/setup_window.blp:461
 msgid "Confirm"
 msgstr "Bekreft"
 
-#: data/resources/ui/setup_window.blp:461
+#: data/resources/ui/setup_window.blp:451
 msgid "Insert the verification code you received from Signal here."
 msgstr "Angi veriferingskode som du har mottatt her."
 
-#: data/resources/ui/setup_window.blp:479
-#: data/resources/ui/setup_window.blp:487
+#: data/resources/ui/setup_window.blp:469
+#: data/resources/ui/setup_window.blp:477
 msgid "Finished"
 msgstr "Ferdig opprettet"
 
-#: data/resources/ui/setup_window.blp:521
+#: data/resources/ui/setup_window.blp:511
 #, fuzzy
 msgid ""
 "Flare is almost ready, it will now attempt to sync your contacts. A few "
@@ -610,11 +631,11 @@ msgstr ""
 "synkroniseres. Dette kan ta en liten stund; du kan begynne å bruke Flare "
 "etter at de er synkroniserte. Noen få notater før du begynner å bruke Flare:"
 
-#: data/resources/ui/setup_window.blp:532
+#: data/resources/ui/setup_window.blp:522
 msgid "Known Bugs"
 msgstr "Kjente feil"
 
-#: data/resources/ui/setup_window.blp:538
+#: data/resources/ui/setup_window.blp:528
 #, fuzzy
 msgid ""
 "Due to an upstream bug, most synced contacts display as \"Unknown Contact\" "
@@ -635,11 +656,11 @@ msgstr ""
 "Denne strengen er veldig uklar. Jeg har oversatt den slik at det betyr noe, "
 "men jeg har antatt en betydning fra den opprinnelige strengen.-->"
 
-#: data/resources/ui/setup_window.blp:550
+#: data/resources/ui/setup_window.blp:540
 msgid "Contact"
 msgstr "Kontakt"
 
-#: data/resources/ui/setup_window.blp:556
+#: data/resources/ui/setup_window.blp:546
 msgid ""
 "Want to leave some feedback about Flare, or just talk a little bit? Our <a "
 "href=\"https://matrix.to/#/#flare-signal:matrix.org\">Matrix room</a> is "
@@ -787,41 +808,41 @@ msgstr "Om"
 msgid "Quit"
 msgstr "Avslutt"
 
-#: src/backend/channel.rs:399
+#: src/backend/channel.rs:404
 msgid "is typing"
 msgstr "skriver"
 
-#: src/backend/channel.rs:409
+#: src/backend/channel.rs:414
 #, fuzzy
 msgid "{} is typing"
 msgid_plural "{} are typing"
 msgstr[0] "skriver"
 msgstr[1] "skriver"
 
-#: src/backend/message.rs:97
+#: src/backend/message.rs:116
 #, fuzzy
 msgid "Reacted {} to a message"
 msgstr "Reagerte {emoji} til en melding."
 
-#: src/backend/message.rs:433
+#: src/backend/message.rs:456
 msgid "Sent an image"
 msgid_plural "Sent {} images"
 msgstr[0] "Sendte et bilde"
 msgstr[1] "Sendte {} bilder"
 
-#: src/backend/message.rs:435
+#: src/backend/message.rs:458
 msgid "Sent an video"
 msgid_plural "Sent {} videos"
 msgstr[0] "Sendte en video"
 msgstr[1] "Sendte {} videoer"
 
-#: src/backend/message.rs:438
+#: src/backend/message.rs:461
 msgid "Sent a voice message"
 msgid_plural "Sent {} voice messages"
 msgstr[0] "Sendte en talemelding"
 msgstr[1] "Sendte {} talemeldinger"
 
-#: src/backend/message.rs:443
+#: src/backend/message.rs:466
 msgid "Sent a file"
 msgid_plural "Sent {} files"
 msgstr[0] "Sendte en fil"
@@ -894,6 +915,31 @@ msgstr[1] ""
 #: src/gui/channel_item.rs:62
 msgid "Draft"
 msgstr "Utkast"
+
+#: src/gui/components/indicators.rs:65
+#, fuzzy
+msgid "Error sending message"
+msgstr "Last inn flere bilder"
+
+#: src/gui/components/indicators.rs:71
+#, fuzzy
+msgid "Message pending"
+msgstr "Meldingsinndata"
+
+#: src/gui/components/indicators.rs:77
+#, fuzzy
+msgid "Message read"
+msgstr "Meldingslagring"
+
+#: src/gui/components/indicators.rs:83
+#, fuzzy
+msgid "Message delivered"
+msgstr "Meldingslagring"
+
+#: src/gui/components/indicators.rs:89
+#, fuzzy
+msgid "Message sent"
+msgstr "Meldingsinndata"
 
 #: src/gui/device_info_item.rs:47
 #, fuzzy
@@ -1033,7 +1079,7 @@ msgstr ""
 "behandler sensitive opplysninger. Jamfør README-en til prosjekten for flere "
 "sikkerhetsopplysninger."
 
-#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:923
+#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:933
 msgid "Overview of the application"
 msgstr "Oversikt av applikasjonen"
 
@@ -1321,12 +1367,6 @@ msgstr "Hvordan kontakter skal sorteres, f.eks. etter fornavn eller etternavn"
 #, fuzzy
 #~ msgid "Please wait until the contacts are displayed after linking."
 #~ msgstr "Vent til kontaktene vises etter sammenlenking."
-
-#~ msgid "React"
-#~ msgstr "Reager"
-
-#~ msgid "Message Storage"
-#~ msgstr "Meldingslagring"
 
 #~ msgid "Number of messages to load on startup"
 #~ msgstr "Antall meldinger å vise ved oppstart"

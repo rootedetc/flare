@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-30 19:05+0200\n"
+"POT-Creation-Date: 2026-07-23 19:23+0200\n"
 "PO-Revision-Date: 2025-06-16 02:04+0000\n"
 "Last-Translator: தமிழ்நேரம் <anishprabu.t@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/schmiddi-on-mobile/"
@@ -20,7 +20,7 @@ msgstr ""
 "X-Generator: Weblate 5.12-dev\n"
 
 #: data/resources/ui/channel_info_dialog.blp:54
-#: data/resources/ui/setup_window.blp:391
+#: data/resources/ui/setup_window.blp:381
 msgid "Phone Number"
 msgstr "தொலைபேசி எண்"
 
@@ -127,7 +127,7 @@ msgctxt "tooltip"
 msgid "Send"
 msgstr "அனுப்பு"
 
-#: data/resources/ui/components/indicators.blp:18
+#: data/resources/ui/components/indicators.blp:21
 msgid "Edited"
 msgstr ""
 
@@ -189,7 +189,7 @@ msgstr "பிழை"
 msgid "Please consider reporting this error."
 msgstr "இந்த பிழையைப் புகாரளிப்பதைக் கவனியுங்கள்."
 
-#: data/resources/ui/error_dialog.blp:43 data/resources/ui/setup_window.blp:504
+#: data/resources/ui/error_dialog.blp:43 data/resources/ui/setup_window.blp:494
 #: data/resources/ui/submit_captcha_dialog.blp:30
 msgid "Close"
 msgstr "மூடு"
@@ -223,6 +223,38 @@ msgstr "சாதன முகவரி"
 msgid "Add Device"
 msgstr "சாதனத்தைச் சேர்க்கவும்"
 
+#: data/resources/ui/message_info_dialog.blp:22
+msgid "Receipts"
+msgstr ""
+
+#. Translators: i.e. view a (single-view) message.
+#: data/resources/ui/message_info_dialog.blp:40
+msgid "Viewed"
+msgstr ""
+
+#. Translators: i.e. reading a message.
+#: data/resources/ui/message_info_dialog.blp:56
+msgid "Read"
+msgstr ""
+
+#. Translators: i.e. delivering a message.
+#: data/resources/ui/message_info_dialog.blp:72
+msgid "Delivered"
+msgstr ""
+
+#: data/resources/ui/message_info_dialog.blp:83
+msgid "No Receipts Yet"
+msgstr ""
+
+#: data/resources/ui/message_info_dialog.blp:92
+#, fuzzy
+msgid "Reactions"
+msgstr "விவரம்"
+
+#: data/resources/ui/message_info_dialog.blp:112
+msgid "Edits"
+msgstr ""
+
 #: data/resources/ui/message_item.blp:13
 msgid "Reply"
 msgstr "பதில்"
@@ -244,19 +276,15 @@ msgid "Open with…"
 msgstr "உடன் திறந்திருக்கும்…"
 
 #: data/resources/ui/message_item.blp:82
-msgid "This message is currently being sent"
-msgstr ""
-
-#: data/resources/ui/message_item.blp:93
 #, fuzzy
 msgid "Sending this message failed"
 msgstr "ஒரு செய்தியை அனுப்புவது தோல்வியடைந்தது."
 
-#: data/resources/ui/message_item.blp:295
+#: data/resources/ui/message_item.blp:291
 msgid "Sent a message type that is currently not supported by Flare"
 msgstr ""
 
-#: data/resources/ui/message_item.blp:310
+#: data/resources/ui/message_item.blp:306
 #, fuzzy
 msgid "Message was deleted"
 msgstr "செய்திகளைத் தேர்ந்தெடுக்கலாம்"
@@ -414,26 +442,26 @@ msgstr ""
 msgid "Setup Primary Device or Link Device?"
 msgstr "முதன்மை சாதனம் அல்லது இணைப்பு சாதனத்தை அமைக்கவா?"
 
-#: data/resources/ui/setup_window.blp:87 data/resources/ui/setup_window.blp:336
-#: data/resources/ui/setup_window.blp:343
+#: data/resources/ui/setup_window.blp:87 data/resources/ui/setup_window.blp:326
+#: data/resources/ui/setup_window.blp:333
 msgid "Primary Device"
 msgstr "முதன்மை சாதனம்"
 
-#: data/resources/ui/setup_window.blp:99 data/resources/ui/setup_window.blp:166
-#: data/resources/ui/setup_window.blp:173
-#: data/resources/ui/setup_window.blp:190
+#: data/resources/ui/setup_window.blp:98 data/resources/ui/setup_window.blp:156
+#: data/resources/ui/setup_window.blp:163
+#: data/resources/ui/setup_window.blp:180
 msgid "Link Device"
 msgstr "இணைப்பு சாதனம்"
 
-#: data/resources/ui/setup_window.blp:114
+#: data/resources/ui/setup_window.blp:113
 msgid "You can use Flare either as a primary or secondary device."
 msgstr "நீங்கள் ஒரு முதன்மை அல்லது இரண்டாம் நிலை சாதனமாக விரிவடையலாம்."
 
-#: data/resources/ui/setup_window.blp:124
+#: data/resources/ui/setup_window.blp:123
 msgid "Linked Device (Recommended)"
 msgstr "இணைக்கப்பட்ட சாதனம் (பரிந்துரைக்கப்படுகிறது)"
 
-#: data/resources/ui/setup_window.blp:130
+#: data/resources/ui/setup_window.blp:129
 msgid ""
 "Flare can be an application linked to your primary device, similar to the "
 "official Signal Desktop. This mode has been more extensively tested and "
@@ -443,12 +471,12 @@ msgstr ""
 "பயன்பாடாக இருக்கலாம். இந்த பயன்முறை மிகவும் விரிவாக சோதிக்கப்பட்டு பெரும்பாலும் வேலை "
 "செய்கிறது."
 
-#: data/resources/ui/setup_window.blp:141
+#: data/resources/ui/setup_window.blp:140
 #, fuzzy
-msgid "Primary Device (Currently Broken)"
+msgid "Primary Device (Experimental)"
 msgstr "முதன்மை சாதனம் (முடக்கப்பட்டது)"
 
-#: data/resources/ui/setup_window.blp:147
+#: data/resources/ui/setup_window.blp:146
 #, fuzzy
 msgid ""
 "Flare can act as a primary device, similar to the official Signal "
@@ -464,14 +492,7 @@ msgstr ""
 "கீழே உள்ள பொத்தானை இயக்கலாம் (அதை எப்படி செய்வது என்று உங்களுக்குத் தெரியாவிட்டால், "
 "முதன்மை-சாதன ஆதரவைச் சோதிப்பது பற்றி நீங்கள் சிந்திக்கக்கூடாது)."
 
-#: data/resources/ui/setup_window.blp:155
-msgid ""
-"Setting up Flare as a primary device is currently broken. See <a "
-"href=\"https://github.com/whisperfish/presage/issues/371\">this issue</a> "
-"for more information."
-msgstr ""
-
-#: data/resources/ui/setup_window.blp:208
+#: data/resources/ui/setup_window.blp:198
 msgid ""
 "For linking as a secondary device, Flare will need a device name that will "
 "be shown in the official application."
@@ -479,21 +500,21 @@ msgstr ""
 "இரண்டாம் நிலை சாதனமாக இணைக்க, ஃப்ளேருக்கு அதிகாரப்பூர்வ பயன்பாட்டில் காண்பிக்கப்படும் "
 "சாதனத்தின் பெயர் தேவைப்படும்."
 
-#: data/resources/ui/setup_window.blp:220
+#: data/resources/ui/setup_window.blp:210
 msgid "Device Name"
 msgstr "சாதன பெயர்"
 
-#: data/resources/ui/setup_window.blp:224
-#: data/resources/ui/setup_window.blp:399
+#: data/resources/ui/setup_window.blp:214
+#: data/resources/ui/setup_window.blp:389
 msgid "Developer Options"
 msgstr "உருவாக்குபவர் விருப்பங்கள்"
 
-#: data/resources/ui/setup_window.blp:227
-#: data/resources/ui/setup_window.blp:402
+#: data/resources/ui/setup_window.blp:217
+#: data/resources/ui/setup_window.blp:392
 msgid "Signal Servers"
 msgstr "சிக்னல் சேவையகங்கள்"
 
-#: data/resources/ui/setup_window.blp:234
+#: data/resources/ui/setup_window.blp:224
 msgid ""
 "The next page will show a QR code which has to be scanned from the primary "
 "device. Note that you only have a timeframe of about one minute to scan the "
@@ -505,34 +526,34 @@ msgstr ""
 "கொள்க, எனவே தயவுசெய்து QR குறியீட்டை ச்கேன் செய்வதற்கான உங்கள் அதிகாரப்பூர்வ விண்ணப்பத்தை "
 "ஏற்கனவே ஆயத்தம் செய்யுங்கள்."
 
-#: data/resources/ui/setup_window.blp:244
-#: data/resources/ui/setup_window.blp:256
-#: data/resources/ui/setup_window.blp:310
+#: data/resources/ui/setup_window.blp:234
+#: data/resources/ui/setup_window.blp:246
+#: data/resources/ui/setup_window.blp:300
 msgid "Link device"
 msgstr "இணைப்பு சாதனம்"
 
-#: data/resources/ui/setup_window.blp:261
+#: data/resources/ui/setup_window.blp:251
 msgid "Scan Code"
 msgstr "குறியீட்டை ச்கேன் செய்யுங்கள்"
 
-#: data/resources/ui/setup_window.blp:262
+#: data/resources/ui/setup_window.blp:252
 msgid "Scan this code with another Signal app logged into your account."
 msgstr ""
 "உங்கள் கணக்கில் உள்நுழைந்த மற்றொரு சமிக்ஞை பயன்பாட்டுடன் இந்த குறியீட்டை ச்கேன் செய்யுங்கள்."
 
-#: data/resources/ui/setup_window.blp:289
+#: data/resources/ui/setup_window.blp:279
 msgid "Link without scanning"
 msgstr "ச்கேன் செய்யாமல் இணைக்கவும்"
 
-#: data/resources/ui/setup_window.blp:299
+#: data/resources/ui/setup_window.blp:289
 msgid "Manual linking"
 msgstr "கையேடு இணைத்தல்"
 
-#: data/resources/ui/setup_window.blp:315
+#: data/resources/ui/setup_window.blp:305
 msgid "Manual Linking"
 msgstr "கையேடு இணைத்தல்"
 
-#: data/resources/ui/setup_window.blp:316
+#: data/resources/ui/setup_window.blp:306
 msgid ""
 "If your device can't scan the QR code, you can manually enter the link "
 "provided here"
@@ -540,15 +561,15 @@ msgstr ""
 "உங்கள் சாதனத்தை QR குறியீட்டை ச்கேன் செய்ய முடியாவிட்டால், இங்கே வழங்கப்பட்ட இணைப்பை "
 "கைமுறையாக உள்ளிடலாம்"
 
-#: data/resources/ui/setup_window.blp:327
+#: data/resources/ui/setup_window.blp:317
 msgid "Copy to clipboard"
 msgstr "இடைநிலைப்பலகைக்கு நகலெடுக்கவும்"
 
-#: data/resources/ui/setup_window.blp:360
+#: data/resources/ui/setup_window.blp:350
 msgid "Continue"
 msgstr "தொடரவும்"
 
-#: data/resources/ui/setup_window.blp:378
+#: data/resources/ui/setup_window.blp:368
 msgid ""
 "For registering as a primary device, Flare will need your phone number and a "
 "completion of the captcha. Please give the phone number in international "
@@ -566,12 +587,12 @@ msgstr ""
 "மணித்துளி மட்டுமே செல்லுபடியாகும் என்பதை நினைவில் கொள்க, எனவே தயவுசெய்து வேகமாகத் "
 "தொடரவும்."
 
-#: data/resources/ui/setup_window.blp:395
+#: data/resources/ui/setup_window.blp:385
 #: data/resources/ui/submit_captcha_dialog.blp:22
 msgid "Captcha"
 msgstr "கேப்ட்சா"
 
-#: data/resources/ui/setup_window.blp:409
+#: data/resources/ui/setup_window.blp:399
 msgid ""
 "After submitting this information, you will get a SMS from Signal with a "
 "verification code. Insert this verification code on the next page."
@@ -579,23 +600,23 @@ msgstr ""
 "இந்த தகவலைச் சமர்ப்பித்த பிறகு, சரிபார்ப்புக் குறியீட்டைக் கொண்டு சிக்னலில் இருந்து ஒரு "
 "எச்எம்எச் கிடைக்கும். இந்த சரிபார்ப்பு குறியீட்டை அடுத்த பக்கத்தில் செருகவும்."
 
-#: data/resources/ui/setup_window.blp:420
-#: data/resources/ui/setup_window.blp:428
-#: data/resources/ui/setup_window.blp:445
-#: data/resources/ui/setup_window.blp:471
+#: data/resources/ui/setup_window.blp:410
+#: data/resources/ui/setup_window.blp:418
+#: data/resources/ui/setup_window.blp:435
+#: data/resources/ui/setup_window.blp:461
 msgid "Confirm"
 msgstr "உறுதிப்படுத்தவும்"
 
-#: data/resources/ui/setup_window.blp:461
+#: data/resources/ui/setup_window.blp:451
 msgid "Insert the verification code you received from Signal here."
 msgstr "சிக்னலில் இருந்து நீங்கள் பெற்ற சரிபார்ப்பு குறியீட்டை இங்கே செருகவும்."
 
-#: data/resources/ui/setup_window.blp:479
-#: data/resources/ui/setup_window.blp:487
+#: data/resources/ui/setup_window.blp:469
+#: data/resources/ui/setup_window.blp:477
 msgid "Finished"
 msgstr "முடிந்தது"
 
-#: data/resources/ui/setup_window.blp:521
+#: data/resources/ui/setup_window.blp:511
 #, fuzzy
 msgid ""
 "Flare is almost ready, it will now attempt to sync your contacts. A few "
@@ -605,11 +626,11 @@ msgstr ""
 "சில வினாடிகள் ஆகலாம், தொடர்புகள் ஒத்திசைக்கப்பட்டவுடன் நீங்கள் விரிவடைய ஆரம்பிக்கலாம். நீங்கள் "
 "விரிவடையத் தொடங்குவதற்கு முன் சில இறுதிக் குறிப்புகள்:"
 
-#: data/resources/ui/setup_window.blp:532
+#: data/resources/ui/setup_window.blp:522
 msgid "Known Bugs"
 msgstr "அறியப்பட்ட பிழைகள்"
 
-#: data/resources/ui/setup_window.blp:538
+#: data/resources/ui/setup_window.blp:528
 #, fuzzy
 msgid ""
 "Due to an upstream bug, most synced contacts display as \"Unknown Contact\" "
@@ -629,11 +650,11 @@ msgstr ""
 "href = \"https://gitlab.com/schmiddi-on-mobile/flare/-/issues/?"
 "label_name%5B%5D=BUG\"> ஐ வெளியீடு டிராக்கர் </a> ஐப் பார்வையிடவும்."
 
-#: data/resources/ui/setup_window.blp:550
+#: data/resources/ui/setup_window.blp:540
 msgid "Contact"
 msgstr "தொடர்பு"
 
-#: data/resources/ui/setup_window.blp:556
+#: data/resources/ui/setup_window.blp:546
 msgid ""
 "Want to leave some feedback about Flare, or just talk a little bit? Our <a "
 "href=\"https://matrix.to/#/#flare-signal:matrix.org\">Matrix room</a> is "
@@ -782,41 +803,41 @@ msgstr "பற்றி"
 msgid "Quit"
 msgstr "வெளியேறு"
 
-#: src/backend/channel.rs:399
+#: src/backend/channel.rs:404
 msgid "is typing"
 msgstr "தட்டச்சு செய்கிறது"
 
-#: src/backend/channel.rs:409
+#: src/backend/channel.rs:414
 #, fuzzy
 msgid "{} is typing"
 msgid_plural "{} are typing"
 msgstr[0] "தட்டச்சு செய்கிறது"
 msgstr[1] "தட்டச்சு செய்கிறது"
 
-#: src/backend/message.rs:97
+#: src/backend/message.rs:116
 #, fuzzy
 msgid "Reacted {} to a message"
 msgstr "ஒரு செய்திக்கு {ஈமோசி your எதிர்வினை."
 
-#: src/backend/message.rs:433
+#: src/backend/message.rs:456
 msgid "Sent an image"
 msgid_plural "Sent {} images"
 msgstr[0] "ஒரு படத்தை அனுப்பியது"
 msgstr[1] "அனுப்பப்பட்டது}} படங்கள்"
 
-#: src/backend/message.rs:435
+#: src/backend/message.rs:458
 msgid "Sent an video"
 msgid_plural "Sent {} videos"
 msgstr[0] "ஒரு வீடியோ அனுப்பப்பட்டது"
 msgstr[1] "அனுப்பப்பட்டது}} வீடியோக்கள்"
 
-#: src/backend/message.rs:438
+#: src/backend/message.rs:461
 msgid "Sent a voice message"
 msgid_plural "Sent {} voice messages"
 msgstr[0] "ஒரு குரல் செய்தி அனுப்பியது"
 msgstr[1] "அனுப்பப்பட்டது}} குரல் செய்திகள்"
 
-#: src/backend/message.rs:443
+#: src/backend/message.rs:466
 msgid "Sent a file"
 msgid_plural "Sent {} files"
 msgstr[0] "ஒரு கோப்பு அனுப்பப்பட்டது"
@@ -888,6 +909,31 @@ msgstr[1] "}} விநாடிகள்"
 #: src/gui/channel_item.rs:62
 msgid "Draft"
 msgstr "வரைவு"
+
+#: src/gui/components/indicators.rs:65
+#, fuzzy
+msgid "Error sending message"
+msgstr "குரல் செய்திகள்"
+
+#: src/gui/components/indicators.rs:71
+#, fuzzy
+msgid "Message pending"
+msgstr "செய்தி உள்ளீடு"
+
+#: src/gui/components/indicators.rs:77
+#, fuzzy
+msgid "Message read"
+msgstr "செய்தி"
+
+#: src/gui/components/indicators.rs:83
+#, fuzzy
+msgid "Message delivered"
+msgstr "செய்திகளைத் தேர்ந்தெடுக்கலாம்"
+
+#: src/gui/components/indicators.rs:89
+#, fuzzy
+msgid "Message sent"
+msgstr "செய்தி உள்ளீடு"
 
 #: src/gui/device_info_item.rs:47
 msgid "Linked: {}"
@@ -1024,7 +1070,7 @@ msgstr ""
 "கையாளும் போது கவனமாகப் பயன்படுத்தவும். பாதுகாப்பு பற்றிய கூடுதல் தகவலுக்கு திட்டங்கள் "
 "README ஐப் பாருங்கள்."
 
-#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:923
+#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:933
 msgid "Overview of the application"
 msgstr "பயன்பாட்டின் கண்ணோட்டம்"
 

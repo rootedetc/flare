@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-30 19:05+0200\n"
+"POT-Creation-Date: 2026-07-23 19:23+0200\n"
 "PO-Revision-Date: 2026-04-16 15:09+0000\n"
 "Last-Translator: Roma <roma.shulha@gmail.com>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/schmiddi-on-"
@@ -21,7 +21,7 @@ msgstr ""
 "X-Generator: Weblate 5.17.1-dev\n"
 
 #: data/resources/ui/channel_info_dialog.blp:54
-#: data/resources/ui/setup_window.blp:391
+#: data/resources/ui/setup_window.blp:381
 msgid "Phone Number"
 msgstr "Номер телефону"
 
@@ -128,7 +128,7 @@ msgctxt "tooltip"
 msgid "Send"
 msgstr "Надіслати"
 
-#: data/resources/ui/components/indicators.blp:18
+#: data/resources/ui/components/indicators.blp:21
 msgid "Edited"
 msgstr ""
 
@@ -190,7 +190,7 @@ msgstr "Помилка"
 msgid "Please consider reporting this error."
 msgstr "Будь ласка, повідомте про цю помилку."
 
-#: data/resources/ui/error_dialog.blp:43 data/resources/ui/setup_window.blp:504
+#: data/resources/ui/error_dialog.blp:43 data/resources/ui/setup_window.blp:494
 #: data/resources/ui/submit_captcha_dialog.blp:30
 msgid "Close"
 msgstr "Закрити"
@@ -224,6 +224,38 @@ msgstr "URL-адреса пристрою"
 msgid "Add Device"
 msgstr "Додати пристрій"
 
+#: data/resources/ui/message_info_dialog.blp:22
+msgid "Receipts"
+msgstr ""
+
+#. Translators: i.e. view a (single-view) message.
+#: data/resources/ui/message_info_dialog.blp:40
+msgid "Viewed"
+msgstr ""
+
+#. Translators: i.e. reading a message.
+#: data/resources/ui/message_info_dialog.blp:56
+msgid "Read"
+msgstr ""
+
+#. Translators: i.e. delivering a message.
+#: data/resources/ui/message_info_dialog.blp:72
+msgid "Delivered"
+msgstr ""
+
+#: data/resources/ui/message_info_dialog.blp:83
+msgid "No Receipts Yet"
+msgstr ""
+
+#: data/resources/ui/message_info_dialog.blp:92
+#, fuzzy
+msgid "Reactions"
+msgstr "Опис"
+
+#: data/resources/ui/message_info_dialog.blp:112
+msgid "Edits"
+msgstr ""
+
 #: data/resources/ui/message_item.blp:13
 msgid "Reply"
 msgstr "Відповісти"
@@ -245,18 +277,14 @@ msgid "Open with…"
 msgstr "Відкрити за допомогою…"
 
 #: data/resources/ui/message_item.blp:82
-msgid "This message is currently being sent"
-msgstr "Це повідомлення зараз надсилається"
-
-#: data/resources/ui/message_item.blp:93
 msgid "Sending this message failed"
 msgstr "Не вдалося надіслати це повідомлення"
 
-#: data/resources/ui/message_item.blp:295
+#: data/resources/ui/message_item.blp:291
 msgid "Sent a message type that is currently not supported by Flare"
 msgstr ""
 
-#: data/resources/ui/message_item.blp:310
+#: data/resources/ui/message_item.blp:306
 #, fuzzy
 msgid "Message was deleted"
 msgstr "Чи можна вибирати повідомлення"
@@ -415,26 +443,26 @@ msgstr ""
 msgid "Setup Primary Device or Link Device?"
 msgstr "Налаштувати основний пристрій або пов'язати пристрій?"
 
-#: data/resources/ui/setup_window.blp:87 data/resources/ui/setup_window.blp:336
-#: data/resources/ui/setup_window.blp:343
+#: data/resources/ui/setup_window.blp:87 data/resources/ui/setup_window.blp:326
+#: data/resources/ui/setup_window.blp:333
 msgid "Primary Device"
 msgstr "Основний пристрій"
 
-#: data/resources/ui/setup_window.blp:99 data/resources/ui/setup_window.blp:166
-#: data/resources/ui/setup_window.blp:173
-#: data/resources/ui/setup_window.blp:190
+#: data/resources/ui/setup_window.blp:98 data/resources/ui/setup_window.blp:156
+#: data/resources/ui/setup_window.blp:163
+#: data/resources/ui/setup_window.blp:180
 msgid "Link Device"
 msgstr "Пов'язати пристрій"
 
-#: data/resources/ui/setup_window.blp:114
+#: data/resources/ui/setup_window.blp:113
 msgid "You can use Flare either as a primary or secondary device."
 msgstr "Ви можете використовувати Flare як основний або додатковий пристрій."
 
-#: data/resources/ui/setup_window.blp:124
+#: data/resources/ui/setup_window.blp:123
 msgid "Linked Device (Recommended)"
 msgstr "Пов'язаний пристрій (рекомендовано)"
 
-#: data/resources/ui/setup_window.blp:130
+#: data/resources/ui/setup_window.blp:129
 msgid ""
 "Flare can be an application linked to your primary device, similar to the "
 "official Signal Desktop. This mode has been more extensively tested and "
@@ -444,11 +472,12 @@ msgstr ""
 "офіційного Signal Desktop. Цей режим був більш детально протестований і "
 "здебільшого працює."
 
-#: data/resources/ui/setup_window.blp:141
-msgid "Primary Device (Currently Broken)"
+#: data/resources/ui/setup_window.blp:140
+#, fuzzy
+msgid "Primary Device (Experimental)"
 msgstr "Основний пристрій (наразі не працює)"
 
-#: data/resources/ui/setup_window.blp:147
+#: data/resources/ui/setup_window.blp:146
 msgid ""
 "Flare can act as a primary device, similar to the official Signal "
 "applications on Android or IOS. This mode is currently experimental in "
@@ -464,20 +493,7 @@ msgstr ""
 "ім’я свого профілю та аватар, а також розпочати чати з іншими користувачами "
 "(наразі це неможливо зробити у Flare)."
 
-#: data/resources/ui/setup_window.blp:155
-#, fuzzy
-msgid ""
-"Setting up Flare as a primary device is currently broken. See <a "
-"href=\"https://github.com/whisperfish/presage/issues/371\">this issue</a> "
-"for more information."
-msgstr ""
-"Наразі не вдається встановити Flare як основний пристрій. Щоб скористатися "
-"Flare, тимчасово поверніть Flare до версії 0.18.1 і зареєструйтеся, а потім "
-"оновіть програму до останньої версії. Для отримання додаткової інформації "
-"див. <a href=\"https://github.com/whisperfish/presage/issues/371\">цю "
-"проблему</a>."
-
-#: data/resources/ui/setup_window.blp:208
+#: data/resources/ui/setup_window.blp:198
 msgid ""
 "For linking as a secondary device, Flare will need a device name that will "
 "be shown in the official application."
@@ -485,21 +501,21 @@ msgstr ""
 "Для прив'язки в якості додаткового пристрою Flare знадобиться ім'я пристрою, "
 "яке буде показано в офіційному додатку."
 
-#: data/resources/ui/setup_window.blp:220
+#: data/resources/ui/setup_window.blp:210
 msgid "Device Name"
 msgstr "Ім'я пристрою"
 
-#: data/resources/ui/setup_window.blp:224
-#: data/resources/ui/setup_window.blp:399
+#: data/resources/ui/setup_window.blp:214
+#: data/resources/ui/setup_window.blp:389
 msgid "Developer Options"
 msgstr "Параметри розробника"
 
-#: data/resources/ui/setup_window.blp:227
-#: data/resources/ui/setup_window.blp:402
+#: data/resources/ui/setup_window.blp:217
+#: data/resources/ui/setup_window.blp:392
 msgid "Signal Servers"
 msgstr "Сервери Signal"
 
-#: data/resources/ui/setup_window.blp:234
+#: data/resources/ui/setup_window.blp:224
 msgid ""
 "The next page will show a QR code which has to be scanned from the primary "
 "device. Note that you only have a timeframe of about one minute to scan the "
@@ -511,35 +527,35 @@ msgstr ""
 "сканування коду, тому, будь ласка, вже зараз підготуйте свій офіційний "
 "додаток для сканування QR-коду."
 
-#: data/resources/ui/setup_window.blp:244
-#: data/resources/ui/setup_window.blp:256
-#: data/resources/ui/setup_window.blp:310
+#: data/resources/ui/setup_window.blp:234
+#: data/resources/ui/setup_window.blp:246
+#: data/resources/ui/setup_window.blp:300
 msgid "Link device"
 msgstr "Пов'язати пристрій"
 
-#: data/resources/ui/setup_window.blp:261
+#: data/resources/ui/setup_window.blp:251
 msgid "Scan Code"
 msgstr "Сканувати код"
 
-#: data/resources/ui/setup_window.blp:262
+#: data/resources/ui/setup_window.blp:252
 msgid "Scan this code with another Signal app logged into your account."
 msgstr ""
 "Відскануйте цей код за допомогою іншого додатку Signal, в якому ви увійшли "
 "до свого облікового запису."
 
-#: data/resources/ui/setup_window.blp:289
+#: data/resources/ui/setup_window.blp:279
 msgid "Link without scanning"
 msgstr "Пов'язати без сканування"
 
-#: data/resources/ui/setup_window.blp:299
+#: data/resources/ui/setup_window.blp:289
 msgid "Manual linking"
 msgstr "Пов'язування вручну"
 
-#: data/resources/ui/setup_window.blp:315
+#: data/resources/ui/setup_window.blp:305
 msgid "Manual Linking"
 msgstr "Пов'язування вручну"
 
-#: data/resources/ui/setup_window.blp:316
+#: data/resources/ui/setup_window.blp:306
 msgid ""
 "If your device can't scan the QR code, you can manually enter the link "
 "provided here"
@@ -547,15 +563,15 @@ msgstr ""
 "Якщо ваш пристрій не може відсканувати QR-код, ви можете вручну ввести "
 "посилання, наведене тут"
 
-#: data/resources/ui/setup_window.blp:327
+#: data/resources/ui/setup_window.blp:317
 msgid "Copy to clipboard"
 msgstr "Копіювати в буфер обміну"
 
-#: data/resources/ui/setup_window.blp:360
+#: data/resources/ui/setup_window.blp:350
 msgid "Continue"
 msgstr "Продовжити"
 
-#: data/resources/ui/setup_window.blp:378
+#: data/resources/ui/setup_window.blp:368
 msgid ""
 "For registering as a primary device, Flare will need your phone number and a "
 "completion of the captcha. Please give the phone number in international "
@@ -573,12 +589,12 @@ msgstr ""
 "і вставити його в поле нижче. Зверніть увагу, що ця капча дійсна лише "
 "близько однієї хвилини, тому, будь ласка, дійте швидко."
 
-#: data/resources/ui/setup_window.blp:395
+#: data/resources/ui/setup_window.blp:385
 #: data/resources/ui/submit_captcha_dialog.blp:22
 msgid "Captcha"
 msgstr "Капча"
 
-#: data/resources/ui/setup_window.blp:409
+#: data/resources/ui/setup_window.blp:399
 msgid ""
 "After submitting this information, you will get a SMS from Signal with a "
 "verification code. Insert this verification code on the next page."
@@ -586,23 +602,23 @@ msgstr ""
 "Після надсилання цієї інформації ви отримаєте SMS від Signal із кодом "
 "підтвердження. Вставте цей код підтвердження на наступній сторінці."
 
-#: data/resources/ui/setup_window.blp:420
-#: data/resources/ui/setup_window.blp:428
-#: data/resources/ui/setup_window.blp:445
-#: data/resources/ui/setup_window.blp:471
+#: data/resources/ui/setup_window.blp:410
+#: data/resources/ui/setup_window.blp:418
+#: data/resources/ui/setup_window.blp:435
+#: data/resources/ui/setup_window.blp:461
 msgid "Confirm"
 msgstr "Підтвердити"
 
-#: data/resources/ui/setup_window.blp:461
+#: data/resources/ui/setup_window.blp:451
 msgid "Insert the verification code you received from Signal here."
 msgstr "Введіть код підтвердження, який ви отримали від Signal."
 
-#: data/resources/ui/setup_window.blp:479
-#: data/resources/ui/setup_window.blp:487
+#: data/resources/ui/setup_window.blp:469
+#: data/resources/ui/setup_window.blp:477
 msgid "Finished"
 msgstr "Завершено"
 
-#: data/resources/ui/setup_window.blp:521
+#: data/resources/ui/setup_window.blp:511
 msgid ""
 "Flare is almost ready, it will now attempt to sync your contacts. A few "
 "final notes before you start using Flare:"
@@ -610,11 +626,11 @@ msgstr ""
 "Flare майже готовий, зараз він спробує синхронізувати ваші контакти. Кілька "
 "останніх зауважень перед початком використання Flare:"
 
-#: data/resources/ui/setup_window.blp:532
+#: data/resources/ui/setup_window.blp:522
 msgid "Known Bugs"
 msgstr "Відомі помилки"
 
-#: data/resources/ui/setup_window.blp:538
+#: data/resources/ui/setup_window.blp:528
 msgid ""
 "Due to an upstream bug, most synced contacts display as \"Unknown Contact\" "
 "or only with the phone number. After receiving messages from those contacts "
@@ -636,11 +652,11 @@ msgstr ""
 "переглянути повний список помилок, відвідайте <a href=\"https://gitlab.com/"
 "schmiddi-on-mobile/flare/-/issues/?label_name%5B%5D=bug\">трекер проблем</a>."
 
-#: data/resources/ui/setup_window.blp:550
+#: data/resources/ui/setup_window.blp:540
 msgid "Contact"
 msgstr "Контакти"
 
-#: data/resources/ui/setup_window.blp:556
+#: data/resources/ui/setup_window.blp:546
 msgid ""
 "Want to leave some feedback about Flare, or just talk a little bit? Our <a "
 "href=\"https://matrix.to/#/#flare-signal:matrix.org\">Matrix room</a> is "
@@ -788,44 +804,44 @@ msgstr "Про додаток"
 msgid "Quit"
 msgstr "Вийти"
 
-#: src/backend/channel.rs:399
+#: src/backend/channel.rs:404
 msgid "is typing"
 msgstr "друкує"
 
-#: src/backend/channel.rs:409
+#: src/backend/channel.rs:414
 msgid "{} is typing"
 msgid_plural "{} are typing"
 msgstr[0] "друкує"
 msgstr[1] "друкують"
 msgstr[2] "друкує"
 
-#: src/backend/message.rs:97
+#: src/backend/message.rs:116
 #, fuzzy
 msgid "Reacted {} to a message"
 msgstr "Відреагував {emoji} на повідомлення."
 
-#: src/backend/message.rs:433
+#: src/backend/message.rs:456
 msgid "Sent an image"
 msgid_plural "Sent {} images"
 msgstr[0] "Надіслано зображення"
 msgstr[1] "Надіслано {} зображення"
 msgstr[2] "Надіслано {} зображень"
 
-#: src/backend/message.rs:435
+#: src/backend/message.rs:458
 msgid "Sent an video"
 msgid_plural "Sent {} videos"
 msgstr[0] "Відео відправлено"
 msgstr[1] "Відправлено {} відео"
 msgstr[2] "Відправлено {} відео"
 
-#: src/backend/message.rs:438
+#: src/backend/message.rs:461
 msgid "Sent a voice message"
 msgid_plural "Sent {} voice messages"
 msgstr[0] "Надіслано голосове повідомлення"
 msgstr[1] "Надіслано {} голосових повідомлень"
 msgstr[2] "Надіслано {} голосових повідомлень"
 
-#: src/backend/message.rs:443
+#: src/backend/message.rs:466
 msgid "Sent a file"
 msgid_plural "Sent {} files"
 msgstr[0] "Відправлено файл"
@@ -903,6 +919,31 @@ msgstr[2] "{} секунд"
 #: src/gui/channel_item.rs:62
 msgid "Draft"
 msgstr "Чернетка"
+
+#: src/gui/components/indicators.rs:65
+#, fuzzy
+msgid "Error sending message"
+msgstr "Завантаження повідомлень"
+
+#: src/gui/components/indicators.rs:71
+#, fuzzy
+msgid "Message pending"
+msgstr "Введення повідомлення"
+
+#: src/gui/components/indicators.rs:77
+#, fuzzy
+msgid "Message read"
+msgstr "Повідомлення"
+
+#: src/gui/components/indicators.rs:83
+#, fuzzy
+msgid "Message delivered"
+msgstr "Чи можна вибирати повідомлення"
+
+#: src/gui/components/indicators.rs:89
+#, fuzzy
+msgid "Message sent"
+msgstr "Введення повідомлення"
 
 #: src/gui/device_info_item.rs:47
 msgid "Linked: {}"
@@ -1039,7 +1080,7 @@ msgstr ""
 "обережні при роботі з конфіденційними даними. Подивіться README проєкту для "
 "отримання додаткової інформації про безпеку."
 
-#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:923
+#: data/de.schmidhuberj.Flare.metainfo.xml.in.in:933
 msgid "Overview of the application"
 msgstr "Огляд програми"
 
@@ -1102,6 +1143,21 @@ msgstr "Надіслати повідомлення при натисканні 
 #: data/de.schmidhuberj.Flare.gschema.xml:63
 msgid "How to sort contacts, e.g with \"firstname\" or \"surname\""
 msgstr "Як сортувати контакти, наприклад, за \"іменем\" або \"прізвищем\""
+
+#~ msgid "This message is currently being sent"
+#~ msgstr "Це повідомлення зараз надсилається"
+
+#, fuzzy
+#~ msgid ""
+#~ "Setting up Flare as a primary device is currently broken. See <a "
+#~ "href=\"https://github.com/whisperfish/presage/issues/371\">this issue</a> "
+#~ "for more information."
+#~ msgstr ""
+#~ "Наразі не вдається встановити Flare як основний пристрій. Щоб "
+#~ "скористатися Flare, тимчасово поверніть Flare до версії 0.18.1 і "
+#~ "зареєструйтеся, а потім оновіть програму до останньої версії. Для "
+#~ "отримання додаткової інформації див. <a href=\"https://github.com/"
+#~ "whisperfish/presage/issues/371\">цю проблему</a>."
 
 #~ msgid "Note to self"
 #~ msgstr "Примітка для себе"
