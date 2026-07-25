@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Automatically heal conversations with broken sessions (i.e. failures to receive messages).
+
 ### Fixed
 
 - When opening the message info dialog using touch, the message menu also opened.
