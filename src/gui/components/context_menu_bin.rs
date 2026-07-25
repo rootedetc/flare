@@ -116,6 +116,7 @@ mod imp {
     use std::cell::RefCell;
 
     use glib::{SignalHandlerId, subclass::InitializingObject};
+    use gtk::prelude::WidgetClassManualExt;
 
     use super::*;
 
@@ -159,12 +160,18 @@ mod imp {
             klass.install_action("context-menu.activate", None, move |widget, _, _| {
                 widget.open_menu_at(0, 0)
             });
-            klass.add_binding_action(
+
+            let class = glib::Class::<super::ContextMenuBin>::from_type(
+                super::ContextMenuBin::static_type(),
+            )
+            .unwrap();
+
+            class.add_binding_action(
                 gdk::Key::F10,
                 gdk::ModifierType::SHIFT_MASK,
                 "context-menu.activate",
             );
-            klass.add_binding_action(
+            class.add_binding_action(
                 gdk::Key::Menu,
                 gdk::ModifierType::empty(),
                 "context-menu.activate",

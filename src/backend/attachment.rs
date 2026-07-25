@@ -262,7 +262,7 @@ impl Attachment {
             let actual_width = Utility::resize_width(width);
             let actual_height = Utility::resize_height(width, height);
 
-            if let Ok(buffer) = blurhash::decode_pixbuf(
+            if let Ok(buffer) = crate::utils::blurhash_decode_pixbuf(
                 blur_hash.as_str(),
                 actual_width as u32,
                 actual_height as u32,

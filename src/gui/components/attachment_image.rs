@@ -22,7 +22,7 @@ pub mod imp {
     use crate::prelude::*;
 
     use adw::Clamp;
-use glib::subclass::InitializingObject;
+    use glib::subclass::InitializingObject;
     use gtk::{CompositeTemplate, Picture};
 
     use crate::gui::{attachment::Attachment, attachment::AttachmentImpl, utility::Utility};
