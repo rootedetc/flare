@@ -381,7 +381,7 @@ pub mod imp {
         #[template_child]
         pub reaction_grid: TemplateChild<gtk::Box>,
         #[template_child]
-        pub(super) message_bubble: TemplateChild<gtk::Grid>,
+        pub(super) message_bubble: TemplateChild<gtk::Box>,
         #[template_child]
         pub(super) timestamp: TemplateChild<MessageIndicators>,
 
@@ -546,7 +546,7 @@ pub mod imp {
                 None
             });
 
-            self.message_bubble.attach(&emoji_chooser, 0, 2, 1, 1);
+            self.message_bubble.append(&emoji_chooser);
 
             self.msg_menu.popdown();
             emoji_chooser.popup();

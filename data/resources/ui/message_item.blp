@@ -56,9 +56,9 @@ template $FlMessageItem: $ContextMenuBin {
     "message-item",
   ]
 
-  Grid {
-    column-spacing: 12;
-    row-spacing: 12;
+  Box {
+    spacing: 12;
+    orientation: horizontal;
     // Avatar (Not self)
     Adw.Avatar avatar {
       styles [
@@ -70,11 +70,6 @@ template $FlMessageItem: $ContextMenuBin {
       show-initials: true;
       valign: start;
       size: 32;
-
-      layout {
-        row: 0;
-        column: 0;
-      }
     }
 
     Gtk.Image {
@@ -82,25 +77,15 @@ template $FlMessageItem: $ContextMenuBin {
       tooltip-text: _("Sending this message failed");
       visible: bind template.message as <$FlMessage>.error;
       valign: center;
-
-      layout {
-        row: 0;
-        column: 0;
-      }
     }
 
     Adw.Clamp {
-      layout {
-        row: 0;
-        column: 1;
-      }
-
       maximum-size: 400;
 
       child: Box reaction_grid {
         orientation: vertical;
 
-        Grid message_bubble {
+        Box message_bubble {
           orientation: vertical;
           overflow: hidden;
 
@@ -135,24 +120,15 @@ template $FlMessageItem: $ContextMenuBin {
               ellipsize: end;
               margin-end: 6;
             }
-
-            layout {
-              row: 0;
-              column: 0;
-            }
           }
 
           // Quote
-          Grid {
-            layout {
-              row: 1;
-              column: 0;
-            }
-
+          Box {
             styles [
               "quote",
             ]
 
+            orientation: vertical;
             visible: bind $is_some(template.message as <$FlMessage>.quote) as <bool>;
 
             Box {
@@ -182,11 +158,6 @@ template $FlMessageItem: $ContextMenuBin {
                 halign: start;
                 margin-end: 6;
               }
-
-              layout {
-                row: 0;
-                column: 0;
-              }
             }
 
             Label {
@@ -205,27 +176,12 @@ template $FlMessageItem: $ContextMenuBin {
                 $markup_urls(template.message as <$FlMessage>.quote as <$FlMessage>.body) as <string>
               ) as <string>;
               attributes: bind template.message as <$FlMessage>.quote as <$FlMessage>.message-attributes;
-
-              layout {
-                row: 1;
-                column: 0;
-              }
             }
           }
 
-          Box box_attachments {
-            layout {
-              row: 2;
-              column: 0;
-            }
-          }
+          Box box_attachments {}
 
           Overlay media_overlay {
-            layout {
-              row: 3;
-              column: 0;
-            }
-
             styles [
               "media-overlay",
               "not-loaded",
