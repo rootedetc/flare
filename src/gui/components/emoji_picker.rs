@@ -51,7 +51,7 @@ pub mod imp {
     impl EmojiPicker {
         #[template_callback]
         pub(super) fn btn_emoji_clicked(&self) {
-            crate::trace!("Opening emoji dropdown",);
+            log::trace!("Opening emoji dropdown",);
             let obj = self.obj();
             obj.emit_by_name::<()>("btn-emoji-clicked", &[]);
         }

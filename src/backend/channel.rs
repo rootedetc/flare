@@ -68,7 +68,7 @@ impl Channel {
             .iter_forwards()
             .map(|m| m.timestamp())
             .next();
-        crate::trace!(
+        log::trace!(
             "Loading {} last messages for channel: {} (Thread: {:?}). Needed earlier then {:?}",
             number,
             self.title(),

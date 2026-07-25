@@ -543,7 +543,7 @@ impl Manager {
     }
 
     pub async fn message(&self, id: MessageId) -> Result<Option<Message>, ApplicationError> {
-        crate::trace!("Querying message by id: {id:?}",);
+        log::trace!("Querying message by id: {id:?}",);
         if let Some(message) = self.message_inner(id).await? {
             Ok(Message::from_ftypes(message, self).await?)
         } else {
@@ -573,7 +573,7 @@ impl Manager {
         use chrono::{TimeZone, Utc};
         use futures::StreamExt;
 
-        crate::trace!("Querying message by thread: {:?}, from {:?}", thread, from);
+        log::trace!("Querying message by thread: {:?}, from {:?}", thread, from);
         let thread = *thread;
         Ok(async_stream::stream! {
             let result = self

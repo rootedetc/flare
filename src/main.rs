@@ -10,7 +10,6 @@ use crate::prelude::*;
 mod backend;
 mod error;
 mod gui;
-mod hash_log;
 mod utils;
 
 mod prelude {
