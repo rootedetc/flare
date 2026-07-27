@@ -14,7 +14,8 @@ allow = [
     "ISC",
     "Unicode-3.0",
     "NCSA",
-    "MPL-2.0"
+    "MPL-2.0",
+    "CDLA-Permissive-2.0",
 ]
 
 [[licenses.clarify]]
@@ -53,7 +54,7 @@ license-files = []
 multiple-versions = "allow"
 
 [sources.allow-org]
-github = ["whisperfish", "signalapp", "Schmiddiii"]
+github = ["whisperfish", "signalapp"]
 gitlab = ["schmiddi-on-mobile"]
 
 [advisories]
@@ -62,7 +63,4 @@ ignore = [
     "RUSTSEC-2025-0141", # Unmaintained "bincode"; cannot do much about it, and we only (transitively) use an old version that is considered complete.
     "RUSTSEC-2023-0089", # Unmaintained "atomic-polyfill"; can't do much about it right now.
     "RUSTSEC-2026-0173", # Unmaintained "proc-macro-error2"; can't do much about it right now.
-    "RUSTSEC-2026-0208", # Panic in "libcrux-sha3"; can't do much as deep Signal dependency.
-    "RUSTSEC-2026-0207", # Panic in "libcrux-sha3"; can't do much as deep Signal dependency.
-    "RUSTSEC-2026-0212", # Panic in "libcrux-sha3"; can't do much as deep Signal dependency.
 ]
