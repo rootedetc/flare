@@ -241,11 +241,17 @@ impl Manager {
                                 .expect("Failed to set up config store");
 
                             log::trace!("Setting up the manager");
-                            let manager = fmanager::Manager::new(config_store, client_sender);
-                            manager.receive().await
+                            let manager =
+                                fmanager::Manager::new(config_store, client_sender.clone());
+                            if let Err(e) = manager.receive().await {
+                                log::error!(
+                                    "Got an error within the receive loop of the manager: {}",
+                                    e
+                                );
+                                client_sender.error(e).await;
+                            }
                         })
-                        .await
-                        .expect("Failed to spawn tokio local set");
+                        .await;
                 });
             });
 
@@ -263,7 +269,9 @@ impl Manager {
     }
 
     pub async fn shutdown(&self) {
-        self.internal().shutdown_receive().await
+        if let Some(man) = self.internal_opt() {
+            man.shutdown_receive().await
+        }
     }
 
     async fn on_message_maybe_pending(&self, message: ftypes::ReceivedMessage, pending: bool) {
