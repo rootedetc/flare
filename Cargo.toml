@@ -25,9 +25,9 @@ tokio = { version = "1.53.1", features = ["rt", "macros", "rt-multi-thread", "ti
 regex = "1.13.1"
 lazy_static = "1.5.0"
 
-ftypes = { package = "flare-types", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "cfe6023d93d194b8e9f580cbaf9ce8f9f6f6ab1c" }
-fmanager = { package = "flare-manager", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "cfe6023d93d194b8e9f580cbaf9ce8f9f6f6ab1c" }
-fstore = { package = "flare-store", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "cfe6023d93d194b8e9f580cbaf9ce8f9f6f6ab1c" }
+ftypes = { package = "flare-types", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "b06490121d13aff49e8d12c0429a19329e41fe3b" }
+fmanager = { package = "flare-manager", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "b06490121d13aff49e8d12c0429a19329e41fe3b" }
+fstore = { package = "flare-store", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "b06490121d13aff49e8d12c0429a19329e41fe3b" }
 
 oo7 = { version = "0.6.0", default-features = false, features = ["native_crypto", "tokio"] }
 rand = "0.10.2"
@@ -67,9 +67,6 @@ default = []
 screenshot = [ "dep:phonenumber" ]
 screenshot-setup = [ "screenshot" ]
 libspelling = [ "dep:libspelling" ]
-
-[patch.crates-io]
-curve25519-dalek = { git = 'https://github.com/signalapp/curve25519-dalek', tag = 'signal-curve25519-4.1.3' }
 
 # Uncomment the following section for local development.
 # [patch."https://github.com/whisperfish/presage.git"]
