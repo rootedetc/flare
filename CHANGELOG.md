@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - When opening the message info dialog using touch, the message menu also opened.
+- Infinite loading when reaching the start of a thread.
 
 ## [0.22.0] - 2026-07-22
 

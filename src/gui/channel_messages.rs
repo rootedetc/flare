@@ -236,10 +236,12 @@ pub mod imp {
                     async move {
                         if !obj.loading() {
                             obj.set_loading(true);
-                            channel.load_last(super::MESSAGES_REQUEST_LOAD).await;
+                            let loaded = channel.load_last(super::MESSAGES_REQUEST_LOAD).await;
                             obj.set_loading(false);
-                            glib::timeout_future(std::time::Duration::from_millis(100)).await;
-                            obj.load_if_screen_not_filled();
+                            if loaded {
+                                glib::timeout_future(std::time::Duration::from_millis(100)).await;
+                                obj.load_if_screen_not_filled();
+                            }
                         }
                     }
                 ));
