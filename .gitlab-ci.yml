@@ -156,3 +156,27 @@ release:
         - name: "${PROJ_NAME_VERSION}.tar.xz.sha256sum"
           url: "${UPLOAD_URL_BASE}/${PROJ_NAME_VERSION}.tar.xz.sha256sum"
           link_type: other
+
+release-aur:
+  stage: release
+  rules:
+    - if: $CI_COMMIT_TAG
+  needs:
+    - release
+  image:
+    name: archlinux:base-devel
+    # run scripts as user "build" because makepkg will not run as root
+    entrypoint:
+      [
+        "/bin/bash",
+        "-c",
+        'useradd -m -s /bin/bash build && echo "build ALL=NOPASSWD: ALL" >> /etc/sudoers && exec su build',
+      ]
+  before_script:
+    - sudo pacman -Sy --noconfirm git openssh
+    - mkdir -p ~/.ssh && chmod 700 ~/.ssh && touch ~/.ssh/id_ed25519 && chmod 700 ~/.ssh/id_ed25519 && echo "${AUR_SSH_PRIVATE_KEY}" > ~/.ssh/id_ed25519
+    - touch ~/.ssh/known_hosts && chmod 644 ~/.ssh/known_hosts && ssh-keyscan aur.archlinux.org >> ~/.ssh/known_hosts
+    - git config --global user.name "${AUR_USER_NAME}"
+    - git config --global user.email "${AUR_USER_EMAIL}"
+  script:
+    - bash "${CI_PROJECT_DIR}/build-aux/update-aur-package.sh" "${CI_COMMIT_TAG}"
