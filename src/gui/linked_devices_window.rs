@@ -190,7 +190,7 @@ pub mod imp {
                 let url = self.entry_device_url.text();
                 // Should never fail as response is only enabled on success.
                 if let Ok(url) = Url::parse(&url) {
-                    crate::trace!("User asked to add device link with URL {}.", url);
+                    log::trace!("User asked to add device link with URL {}.", url);
                     let manager = self.obj().manager();
                     gspawn!(clone!(
                         #[weak]

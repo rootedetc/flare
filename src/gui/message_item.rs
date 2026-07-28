@@ -381,7 +381,7 @@ pub mod imp {
         #[template_child]
         pub reaction_grid: TemplateChild<gtk::Box>,
         #[template_child]
-        pub(super) message_bubble: TemplateChild<gtk::Grid>,
+        pub(super) message_bubble: TemplateChild<gtk::Box>,
         #[template_child]
         pub(super) timestamp: TemplateChild<MessageIndicators>,
 
@@ -546,7 +546,7 @@ pub mod imp {
                 None
             });
 
-            self.message_bubble.attach(&emoji_chooser, 0, 2, 1, 1);
+            self.message_bubble.append(&emoji_chooser);
 
             self.msg_menu.popdown();
             emoji_chooser.popup();
@@ -556,10 +556,10 @@ pub mod imp {
         pub(super) fn handle_reply(&self) {
             let obj = self.obj();
             let msg = obj.message();
-            // crate::trace!(
-            //     "Replying to a message: {}",
-            //     msg.textual_description().unwrap_or("No Text".to_string())
-            // );
+            log::trace!(
+                "Replying to a message: {}",
+                msg.textual_description().unwrap_or("No Text".to_string())
+            );
             obj.emit_by_name::<()>("reply", &[&msg]);
         }
 
@@ -592,7 +592,7 @@ pub mod imp {
             let manager = obj.manager();
             let msg = obj.message();
 
-            crate::trace!(
+            log::trace!(
                 "Reacting to message {} with {}",
                 msg.body().unwrap_or_default(),
                 emoji

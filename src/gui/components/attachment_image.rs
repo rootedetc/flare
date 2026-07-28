@@ -21,6 +21,7 @@ impl AttachmentImage {
 pub mod imp {
     use crate::prelude::*;
 
+    use adw::Clamp;
     use glib::subclass::InitializingObject;
     use gtk::{CompositeTemplate, Picture};
 
@@ -29,6 +30,8 @@ pub mod imp {
     #[derive(CompositeTemplate, Default)]
     #[template(resource = "/ui/components/attachment_image.ui")]
     pub struct AttachmentImage {
+        #[template_child]
+        clamp: TemplateChild<Clamp>,
         #[template_child]
         picture: TemplateChild<Picture>,
     }
@@ -55,7 +58,7 @@ pub mod imp {
         }
 
         fn dispose(&self) {
-            self.picture.unparent()
+            self.clamp.unparent();
         }
     }
 

@@ -250,11 +250,15 @@ pub mod imp {
                 }
                 SetupResult::DisplayLinkQR(url) => {
                     let url = url.to_string();
-                    let bytes_vec = qrcode_generator::to_png_to_vec(
-                        url.clone(),
-                        qrcode_generator::QrCodeEcc::Low,
-                        200,
+                    let bytes_vec = qrcode_generator::Renderer::new(
+                        &qrcode_generator::qr::Encoder::new(
+                            qrcode_generator::qr::ErrorCorrection::Low,
+                        )
+                        .encode_text(&url)
+                        .expect("Failed to generate QR code"),
+                        512,
                     )
+                    .to_png_vec()
                     .expect("Failed to generate QR code");
                     let bytes_glib = Bytes::from_owned(bytes_vec);
                     let stream = MemoryInputStream::from_bytes(&bytes_glib);

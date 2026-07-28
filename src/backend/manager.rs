@@ -241,11 +241,17 @@ impl Manager {
                                 .expect("Failed to set up config store");
 
                             log::trace!("Setting up the manager");
-                            let manager = fmanager::Manager::new(config_store, client_sender);
-                            manager.receive().await
+                            let manager =
+                                fmanager::Manager::new(config_store, client_sender.clone());
+                            if let Err(e) = manager.receive().await {
+                                log::error!(
+                                    "Got an error within the receive loop of the manager: {}",
+                                    e
+                                );
+                                client_sender.error(e).await;
+                            }
                         })
-                        .await
-                        .expect("Failed to spawn tokio local set");
+                        .await;
                 });
             });
 
@@ -263,7 +269,9 @@ impl Manager {
     }
 
     pub async fn shutdown(&self) {
-        self.internal().shutdown_receive().await
+        if let Some(man) = self.internal_opt() {
+            man.shutdown_receive().await
+        }
     }
 
     async fn on_message_maybe_pending(&self, message: ftypes::ReceivedMessage, pending: bool) {
@@ -543,7 +551,7 @@ impl Manager {
     }
 
     pub async fn message(&self, id: MessageId) -> Result<Option<Message>, ApplicationError> {
-        crate::trace!("Querying message by id: {id:?}",);
+        log::trace!("Querying message by id: {id:?}",);
         if let Some(message) = self.message_inner(id).await? {
             Ok(Message::from_ftypes(message, self).await?)
         } else {
@@ -573,7 +581,7 @@ impl Manager {
         use chrono::{TimeZone, Utc};
         use futures::StreamExt;
 
-        crate::trace!("Querying message by thread: {:?}, from {:?}", thread, from);
+        log::trace!("Querying message by thread: {:?}, from {:?}", thread, from);
         let thread = *thread;
         Ok(async_stream::stream! {
             let result = self

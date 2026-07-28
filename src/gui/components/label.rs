@@ -183,7 +183,7 @@ mod imp {
                                         let display = gdk::Display::default()
                                             .expect("there should be a display");
                                         let clipboard = display.clipboard();
-                                        crate::trace!("Copying message to clipboard",);
+                                        log::trace!("Copying message to clipboard",);
                                         clipboard.set_text(&selected_text);
                                     };
                                     None

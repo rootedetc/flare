@@ -10,7 +10,6 @@ use crate::prelude::*;
 mod backend;
 mod error;
 mod gui;
-mod hash_log;
 mod utils;
 
 mod prelude {
@@ -69,7 +68,10 @@ fn main() {
         && let Some(xdg_runtime_dir) = glib::getenv("XDG_RUNTIME_DIR")
     {
         let path = Path::new(&xdg_runtime_dir).join("app").join(APP_ID);
-        let _ = glib::setenv("TMPDIR", path, true);
+        // Safety: Single-threaded (at this point).
+        unsafe {
+            let _ = glib::setenv("TMPDIR", path, true);
+        }
     }
 
     init_resources();

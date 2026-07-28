@@ -16,12 +16,12 @@ glib::wrapper! {
 
 impl ChannelList {
     pub fn add_channel(&self, channel: Channel) {
-        crate::trace!("`ChannelList` got new `Channel`: {}", channel.title());
+        log::trace!("`ChannelList` got new `Channel`: {}", channel.title());
         let obj = self.imp();
         let model = obj.model.borrow();
 
         if let Some(pos) = model.find(&channel) {
-            crate::trace!(
+            log::trace!(
                 "`ChannelList` got duplicated `Channel`: {}. Just setting as active channel",
                 channel.title()
             );

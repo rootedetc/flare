@@ -26,7 +26,7 @@ impl PreferencesWindow {
                 ))
                 .auto_start(true)
                 .identifier(identifier)
-                .command(&["flare", "--gapplication-service"])
+                .command(["flare", "--gapplication-service"])
                 .dbus_activatable(true)
                 .send()
                 .await

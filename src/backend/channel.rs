@@ -56,7 +56,9 @@ impl Channel {
     }
 
     /// Load the specified number of message from the end of the message queue.
-    pub async fn load_last(&self, number: usize) {
+    ///
+    /// Returns `true` if messages are loaded, `false` otherwise.
+    pub async fn load_last(&self, number: usize) -> bool {
         let thread = self.thread();
         let mut results = vec![];
         let manager = self.manager();
@@ -68,7 +70,7 @@ impl Channel {
             .iter_forwards()
             .map(|m| m.timestamp())
             .next();
-        crate::trace!(
+        log::trace!(
             "Loading {} last messages for channel: {} (Thread: {:?}). Needed earlier then {:?}",
             number,
             self.title(),
@@ -78,7 +80,7 @@ impl Channel {
         let iter = manager.messages(&thread, first_timestamp).await;
         if iter.is_err() {
             log::error!("Failed to load last messages: {}", iter.err().unwrap());
-            return;
+            return false;
         }
 
         let iter = iter.unwrap();
@@ -110,6 +112,8 @@ impl Channel {
             }
         }
 
+        let loaded = results.is_empty();
+
         self.imp().timeline.borrow().prepend(
             results
                 .into_iter()
@@ -120,6 +124,8 @@ impl Channel {
                 .collect(),
         );
         self.notify("last-message");
+
+        loaded
     }
 
     pub fn trim_old(&self) {

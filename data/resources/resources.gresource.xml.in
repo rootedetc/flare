@@ -40,8 +40,6 @@
   </gresource>
   <gresource prefix="/de/schmidhuberj/Flare/">
     <file compressed="true">style.css</file>
-    <file compressed="true">style-dark.css</file>
-    <file compressed="true">style-hc.css</file>
     <file preprocess="xml-stripblanks">@app-id@.metainfo.xml</file>
 
     <file preprocess="xml-stripblanks">icons/scalable/status/view-more-horizontal-symbolic.svg</file>

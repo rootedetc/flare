@@ -123,7 +123,7 @@ pub mod imp {
         fn reset_session(&self) {
             let obj = self.obj();
             let channel = obj.channel();
-            crate::trace!("Resetting session of channel {}", channel.title());
+            log::trace!("Resetting session of channel {}", channel.title());
             gspawn!(async move { channel.send_session_reset().await });
             obj.close();
         }
@@ -134,7 +134,8 @@ pub mod imp {
             let channel = self.channel.borrow();
             let phone_number = channel.as_ref().and_then(|c| c.phone_number());
 
-            if let Some(url) = phone_number.and_then(|p| url::Url::parse(&format!("tel:{p}")).ok())
+            if let Some(url) =
+                phone_number.and_then(|p| ashpd::Uri::parse(&format!("tel:{p}")).ok())
             {
                 gspawn!(clone!(
                     #[weak]
