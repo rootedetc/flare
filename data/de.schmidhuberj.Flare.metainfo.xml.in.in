@@ -39,6 +39,11 @@
   </description>
 
   <releases>
+    <release version="0.22.1" date="2026-07-28">
+      <description translate="no">
+        <p>Added</p> <ul> <li>Automatically heal conversations with broken sessions (i.e. failures to receive messages).</li> </ul> <p>Fixed</p> <ul> <li>When opening the message info dialog using touch, the message menu also opened.</li> <li>Infinite loading when reaching the start of a thread.</li> </ul>
+      </description>
+    </release>
     <release version="0.22.0" date="2026-07-22">
       <description translate="no">
         <p>Added</p> <ul> <li>Added a message info dialog, listing receipts, reactions and edits to messages.</li> </ul> <p>Fixed</p> <ul> <li>Registration should work again now.</li> </ul>

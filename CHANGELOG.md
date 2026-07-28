@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.1] - 2026-07-28
+
 ### Added
 
 - Automatically heal conversations with broken sessions (i.e. failures to receive messages).
@@ -971,7 +973,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed cargo clippy.
 - Updated presage to official repository.
 
-[Unreleased]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.0...master
+[Unreleased]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.1...master
+[0.22.1]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.0...0.22.1
 [0.22.0]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.21.0...0.22.0
 [0.21.0]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.20.6...0.21.0
 [0.20.6]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.20.5...0.20.6
