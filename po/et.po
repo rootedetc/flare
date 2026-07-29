@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-07-23 19:23+0200\n"
-"PO-Revision-Date: 2026-07-02 12:01+0000\n"
+"PO-Revision-Date: 2026-07-30 22:01+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/flare/et/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.7.dev0\n"
+"X-Generator: Weblate 2026.8.dev0\n"
 
 #: data/resources/ui/channel_info_dialog.blp:54
 #: data/resources/ui/setup_window.blp:381
@@ -226,36 +226,34 @@ msgstr "Lisa seade"
 
 #: data/resources/ui/message_info_dialog.blp:22
 msgid "Receipts"
-msgstr ""
+msgstr "Teatised"
 
 #. Translators: i.e. view a (single-view) message.
 #: data/resources/ui/message_info_dialog.blp:40
 msgid "Viewed"
-msgstr ""
+msgstr "Vaadatud"
 
 #. Translators: i.e. reading a message.
 #: data/resources/ui/message_info_dialog.blp:56
 msgid "Read"
-msgstr ""
+msgstr "Loetud"
 
 #. Translators: i.e. delivering a message.
 #: data/resources/ui/message_info_dialog.blp:72
 msgid "Delivered"
-msgstr ""
+msgstr "Kohaletoimetatud"
 
 #: data/resources/ui/message_info_dialog.blp:83
 msgid "No Receipts Yet"
-msgstr ""
+msgstr "Teatisi veel pole"
 
 #: data/resources/ui/message_info_dialog.blp:92
-#, fuzzy
 msgid "Reactions"
-msgstr "Kirjeldus"
+msgstr "Reageerimised"
 
 #: data/resources/ui/message_info_dialog.blp:112
-#, fuzzy
 msgid "Edits"
-msgstr "Muudetud"
+msgstr "Muudatused"
 
 #: data/resources/ui/message_item.blp:13
 msgid "Reply"
@@ -474,9 +472,8 @@ msgstr ""
 "põhiseadmega. Seda režiimi on põhjalikult testitud ja ta üldjoontes toimib."
 
 #: data/resources/ui/setup_window.blp:140
-#, fuzzy
 msgid "Primary Device (Experimental)"
-msgstr "Põhiseade (hetkel katki)"
+msgstr "Põhiseade (katseline)"
 
 #: data/resources/ui/setup_window.blp:146
 msgid ""
@@ -910,29 +907,24 @@ msgid "Draft"
 msgstr "Kavand"
 
 #: src/gui/components/indicators.rs:65
-#, fuzzy
 msgid "Error sending message"
-msgstr "Laadin sõnumeid"
+msgstr "Viga sõnumi saatmisel"
 
 #: src/gui/components/indicators.rs:71
-#, fuzzy
 msgid "Message pending"
-msgstr "Sõnumi koostamine"
+msgstr "Sõnum on ootel"
 
 #: src/gui/components/indicators.rs:77
-#, fuzzy
 msgid "Message read"
-msgstr "Sõnum"
+msgstr "Sõnum on loetud"
 
 #: src/gui/components/indicators.rs:83
-#, fuzzy
 msgid "Message delivered"
-msgstr "Sõnum on kustutatud"
+msgstr "Sõnum on kohaletoimetatud"
 
 #: src/gui/components/indicators.rs:89
-#, fuzzy
 msgid "Message sent"
-msgstr "Sõnumi koostamine"
+msgstr "Sõnum on saadetud"
 
 #: src/gui/device_info_item.rs:47
 msgid "Linked: {}"
