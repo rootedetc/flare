@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-07-23 19:23+0200\n"
-"PO-Revision-Date: 2026-07-08 11:01+0000\n"
-"Last-Translator: Richard Balzac <q00f71dx1@mozmail.com>\n"
+"PO-Revision-Date: 2026-08-11 09:59+0000\n"
+"Last-Translator: Fraxinus Acer <yasson2008@ya.ru>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/flare/ru/>\n"
 "Language: ru\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Weblate 2026.7.1.dev0\n"
+"X-Generator: Weblate 2026.9.dev0\n"
 
 #: data/resources/ui/channel_info_dialog.blp:54
 #: data/resources/ui/setup_window.blp:381
@@ -186,7 +186,7 @@ msgstr "Ошибка"
 
 #: data/resources/ui/error_dialog.blp:26
 msgid "Please consider reporting this error."
-msgstr "Пожалуйста, сообщите об этой ошибке."
+msgstr "Пожалуйста рассмотрите возможность сообщения об этой ошибке."
 
 #: data/resources/ui/error_dialog.blp:43 data/resources/ui/setup_window.blp:494
 #: data/resources/ui/submit_captcha_dialog.blp:30
@@ -541,7 +541,7 @@ msgstr "Сканировать код"
 #: data/resources/ui/setup_window.blp:252
 msgid "Scan this code with another Signal app logged into your account."
 msgstr ""
-"Просканируйте этот код с другого приложения Signal, где выполнен вход в ваш "
+"Сканируйте этот код с другого Signal приложения, где выполнен вход в ваш "
 "аккаунт."
 
 #: data/resources/ui/setup_window.blp:279
@@ -562,7 +562,7 @@ msgid ""
 "provided here"
 msgstr ""
 "Если ваше устройство не может сканировать QR-код, вы можете вручную ввести "
-"ссылку, представленную здесь"
+"ссылку представленную здесь"
 
 #: data/resources/ui/setup_window.blp:317
 msgid "Copy to clipboard"
@@ -960,7 +960,7 @@ msgstr "Фоновое разрешение"
 
 #: src/gui/preferences_window.rs:104
 msgid "Use settings to remove permissions"
-msgstr "Используйте настройки для удаления разрешений"
+msgstr "Используйте параметры для удаления разрешений"
 
 #: src/gui/setup_window.rs:34
 msgctxt "Signal Server"
