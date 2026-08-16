@@ -55,7 +55,9 @@ fn init_icons<P: IsA<gdk::Display>>(display: &P) {
 
 fn init_internationalization() -> Result<(), Box<dyn std::error::Error>> {
     // Safety: Single-threaded (at this point).
-    unsafe { gettextrs::setlocale(gettextrs::LocaleCategory::LcAll, ""); }
+    unsafe {
+        gettextrs::setlocale(gettextrs::LocaleCategory::LcAll, "");
+    }
     gettextrs::bindtextdomain(GETTEXT_PACKAGE, LOCALEDIR)?;
     gettextrs::textdomain(GETTEXT_PACKAGE)?;
     Ok(())
