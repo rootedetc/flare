@@ -8,23 +8,25 @@ msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-07-23 19:23+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-08-21 11:52+0000\n"
+"Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
+"Language-Team: Georgian <https://hosted.weblate.org/projects/schmiddi-on-"
+"mobile/flare/ka/>\n"
 "Language: ka\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.9.dev0\n"
 
 #: data/resources/ui/channel_info_dialog.blp:54
 #: data/resources/ui/setup_window.blp:381
 msgid "Phone Number"
-msgstr ""
+msgstr "ტელეფონის ნომერი"
 
 #: data/resources/ui/channel_info_dialog.blp:74
 msgid "Description"
-msgstr ""
+msgstr "აღწერა"
 
 #: data/resources/ui/channel_info_dialog.blp:86
 msgid "Disappearing Messages"
@@ -41,20 +43,20 @@ msgstr ""
 #: data/resources/ui/channel_list.blp:10
 #: data/resources/ui/channel_messages.blp:15
 msgid "Offline"
-msgstr ""
+msgstr "ინტერნეტგარეშე"
 
 #: data/resources/ui/channel_list.blp:23
 msgid "Search"
-msgstr ""
+msgstr "ძებნა"
 
 #: data/resources/ui/channel_list.blp:26 data/resources/ui/window.blp:98
 msgctxt "accessibility"
 msgid "Search"
-msgstr ""
+msgstr "ძებნა"
 
 #: data/resources/ui/channel_list.blp:50
 msgid "No Conversations"
-msgstr ""
+msgstr "საუბრების გარეშე"
 
 #: data/resources/ui/channel_list.blp:51
 msgid "Waiting for messages"
@@ -71,7 +73,7 @@ msgstr ""
 
 #: data/resources/ui/channel_messages.blp:30
 msgid "Select a channel"
-msgstr ""
+msgstr "აირჩიეთ არხი"
 
 #: data/resources/ui/channel_messages.blp:192
 msgctxt "accessibility"
@@ -91,17 +93,17 @@ msgstr ""
 #: data/resources/ui/channel_messages.blp:218
 msgctxt "tooltip"
 msgid "Remove attachment"
-msgstr ""
+msgstr "მიმაგრებული ფაილის წაშლა"
 
 #: data/resources/ui/channel_messages.blp:240
 msgctxt "accessibility"
 msgid "Add an attachment"
-msgstr ""
+msgstr "მიმაგრებული ფაილის დამატება"
 
 #: data/resources/ui/channel_messages.blp:248
 msgctxt "tooltip"
 msgid "Add attachment"
-msgstr ""
+msgstr "მიმაგრებული ფაილის დამატება"
 
 #: data/resources/ui/channel_messages.blp:265
 msgctxt "accessibility"
@@ -116,16 +118,16 @@ msgstr ""
 #: data/resources/ui/channel_messages.blp:286
 msgctxt "accessibility"
 msgid "Send"
-msgstr ""
+msgstr "გაგზავნა"
 
 #: data/resources/ui/channel_messages.blp:290
 msgctxt "tooltip"
 msgid "Send"
-msgstr ""
+msgstr "გაგზავნა"
 
 #: data/resources/ui/components/indicators.blp:21
 msgid "Edited"
-msgstr ""
+msgstr "ჩასწორებულია"
 
 #: data/resources/ui/device_info_item.blp:21
 msgid "Unlink Device"
@@ -147,16 +149,16 @@ msgstr ""
 #: data/resources/ui/linked_devices_window.blp:78
 #: src/gui/linked_devices_window.rs:139 src/gui/window.rs:455
 msgid "Cancel"
-msgstr ""
+msgstr "გაუქმება"
 
 #: data/resources/ui/dialog_clear_messages.blp:12
 msgid "Clear"
-msgstr ""
+msgstr "გასუფთავება"
 
 #: data/resources/ui/dialog_unlink.blp:5 data/resources/ui/window.blp:197
 #: data/resources/ui/window.blp:242 src/gui/linked_devices_window.rs:138
 msgid "Unlink"
-msgstr ""
+msgstr "მიბმის მოხსნა"
 
 #: data/resources/ui/dialog_unlink.blp:7
 msgid ""
@@ -175,7 +177,7 @@ msgstr ""
 
 #: data/resources/ui/error_dialog.blp:5
 msgid "Error"
-msgstr ""
+msgstr "შეცდომა"
 
 #: data/resources/ui/error_dialog.blp:26
 msgid "Please consider reporting this error."
@@ -184,11 +186,11 @@ msgstr ""
 #: data/resources/ui/error_dialog.blp:43 data/resources/ui/setup_window.blp:494
 #: data/resources/ui/submit_captcha_dialog.blp:30
 msgid "Close"
-msgstr ""
+msgstr "დახურვა"
 
 #: data/resources/ui/error_dialog.blp:44
 msgid "Report"
-msgstr ""
+msgstr "ანგარიში"
 
 #: data/resources/ui/linked_devices_window.blp:13
 #: data/resources/ui/window.blp:202
@@ -213,7 +215,7 @@ msgstr ""
 
 #: data/resources/ui/linked_devices_window.blp:79
 msgid "Add Device"
-msgstr ""
+msgstr "მოწყობილობის დამატება"
 
 #: data/resources/ui/message_info_dialog.blp:22
 msgid "Receipts"
@@ -222,17 +224,17 @@ msgstr ""
 #. Translators: i.e. view a (single-view) message.
 #: data/resources/ui/message_info_dialog.blp:40
 msgid "Viewed"
-msgstr ""
+msgstr "ნანახია"
 
 #. Translators: i.e. reading a message.
 #: data/resources/ui/message_info_dialog.blp:56
 msgid "Read"
-msgstr ""
+msgstr "წაკითხვა"
 
 #. Translators: i.e. delivering a message.
 #: data/resources/ui/message_info_dialog.blp:72
 msgid "Delivered"
-msgstr ""
+msgstr "მიწოდებულია"
 
 #: data/resources/ui/message_info_dialog.blp:83
 msgid "No Receipts Yet"
@@ -240,31 +242,31 @@ msgstr ""
 
 #: data/resources/ui/message_info_dialog.blp:92
 msgid "Reactions"
-msgstr ""
+msgstr "მოხსენებები"
 
 #: data/resources/ui/message_info_dialog.blp:112
 msgid "Edits"
-msgstr ""
+msgstr "ჩასწორებები"
 
 #: data/resources/ui/message_item.blp:13
 msgid "Reply"
-msgstr ""
+msgstr "პასუხი"
 
 #: data/resources/ui/message_item.blp:20
 msgid "Delete"
-msgstr ""
+msgstr "წაშლა"
 
 #: data/resources/ui/message_item.blp:28
 msgid "Copy"
-msgstr ""
+msgstr "კოპირება"
 
 #: data/resources/ui/message_item.blp:37
 msgid "Save as…"
-msgstr ""
+msgstr "შენახვა, როგორც…"
 
 #: data/resources/ui/message_item.blp:45
 msgid "Open with…"
-msgstr ""
+msgstr "გამხსნელი პროგრამა…"
 
 #: data/resources/ui/message_item.blp:82
 msgid "Sending this message failed"
@@ -280,13 +282,13 @@ msgstr ""
 
 #: data/resources/ui/new_channel_dialog.blp:13
 msgid "New Chat"
-msgstr ""
+msgstr "ახალი ჩატი"
 
 #: data/resources/ui/new_channel_dialog.blp:19 data/resources/ui/window.blp:32
 #: data/resources/ui/window.blp:86
 msgctxt "accessibility"
 msgid "Menu"
-msgstr ""
+msgstr "მენიუ"
 
 #: data/resources/ui/new_channel_dialog.blp:34
 msgid "Search Contacts"
@@ -294,19 +296,19 @@ msgstr ""
 
 #: data/resources/ui/new_channel_dialog.blp:70
 msgid "List Contacts By:"
-msgstr ""
+msgstr "კონტაქტების დალაგება:"
 
 #: data/resources/ui/new_channel_dialog.blp:73
 msgid "First Name"
-msgstr ""
+msgstr "სახელით"
 
 #: data/resources/ui/new_channel_dialog.blp:79
 msgid "Surname"
-msgstr ""
+msgstr "გვარი"
 
 #: data/resources/ui/preferences_window.blp:6
 msgid "General"
-msgstr ""
+msgstr "ზოგადი"
 
 #: data/resources/ui/preferences_window.blp:10
 msgid "Automatically Download Attachments"
@@ -318,15 +320,15 @@ msgstr ""
 
 #: data/resources/ui/preferences_window.blp:14
 msgid "Images"
-msgstr ""
+msgstr "გამოსახულებები"
 
 #: data/resources/ui/preferences_window.blp:18
 msgid "Videos"
-msgstr ""
+msgstr "ვიდეოები"
 
 #: data/resources/ui/preferences_window.blp:22
 msgid "Files"
-msgstr ""
+msgstr "ფაილები"
 
 #: data/resources/ui/preferences_window.blp:26
 msgid "Voice Messages"
@@ -334,7 +336,7 @@ msgstr ""
 
 #: data/resources/ui/preferences_window.blp:31
 msgid "Notifications"
-msgstr ""
+msgstr "გაფრთხილებები"
 
 #: data/resources/ui/preferences_window.blp:32
 msgid "Notifications for new messages"
@@ -350,7 +352,7 @@ msgstr ""
 
 #: data/resources/ui/preferences_window.blp:44
 msgid "Background Notifications"
-msgstr ""
+msgstr "ფონური შეტყობინებები"
 
 #: data/resources/ui/preferences_window.blp:45
 msgid "Fetch notifications while the app is closed"
@@ -465,12 +467,12 @@ msgstr ""
 
 #: data/resources/ui/setup_window.blp:210
 msgid "Device Name"
-msgstr ""
+msgstr "მოწყობილობის სახელი"
 
 #: data/resources/ui/setup_window.blp:214
 #: data/resources/ui/setup_window.blp:389
 msgid "Developer Options"
-msgstr ""
+msgstr "პროგრამისტის პარამეტრები"
 
 #: data/resources/ui/setup_window.blp:217
 #: data/resources/ui/setup_window.blp:392
@@ -489,11 +491,11 @@ msgstr ""
 #: data/resources/ui/setup_window.blp:246
 #: data/resources/ui/setup_window.blp:300
 msgid "Link device"
-msgstr ""
+msgstr "კავშირის მოწყობილობა"
 
 #: data/resources/ui/setup_window.blp:251
 msgid "Scan Code"
-msgstr ""
+msgstr "სკანირების კოდი"
 
 #: data/resources/ui/setup_window.blp:252
 msgid "Scan this code with another Signal app logged into your account."
@@ -519,11 +521,11 @@ msgstr ""
 
 #: data/resources/ui/setup_window.blp:317
 msgid "Copy to clipboard"
-msgstr ""
+msgstr "ბუფერში კოპირება"
 
 #: data/resources/ui/setup_window.blp:350
 msgid "Continue"
-msgstr ""
+msgstr "გაგრძელება"
 
 #: data/resources/ui/setup_window.blp:368
 msgid ""
@@ -552,7 +554,7 @@ msgstr ""
 #: data/resources/ui/setup_window.blp:435
 #: data/resources/ui/setup_window.blp:461
 msgid "Confirm"
-msgstr ""
+msgstr "დადასტურება"
 
 #: data/resources/ui/setup_window.blp:451
 msgid "Insert the verification code you received from Signal here."
@@ -561,7 +563,7 @@ msgstr ""
 #: data/resources/ui/setup_window.blp:469
 #: data/resources/ui/setup_window.blp:477
 msgid "Finished"
-msgstr ""
+msgstr "დასრულდა"
 
 #: data/resources/ui/setup_window.blp:511
 msgid ""
@@ -587,7 +589,7 @@ msgstr ""
 
 #: data/resources/ui/setup_window.blp:540
 msgid "Contact"
-msgstr ""
+msgstr "კონტაქტი"
 
 #: data/resources/ui/setup_window.blp:546
 msgid ""
@@ -599,17 +601,17 @@ msgstr ""
 #: data/resources/ui/shortcuts.blp:6
 msgctxt "shortcut window"
 msgid "General"
-msgstr ""
+msgstr "ზოგადი"
 
 #: data/resources/ui/shortcuts.blp:9
 msgctxt "shortcut window"
 msgid "Show shortcuts"
-msgstr ""
+msgstr "მალსახმობების ჩვენება"
 
 #: data/resources/ui/shortcuts.blp:14
 msgctxt "shortcut window"
 msgid "Go to settings"
-msgstr ""
+msgstr "პარამეტრებზე გადასვლა"
 
 #: data/resources/ui/shortcuts.blp:19
 msgctxt "shortcut window"
@@ -619,17 +621,17 @@ msgstr ""
 #: data/resources/ui/shortcuts.blp:24
 msgctxt "shortcut window"
 msgid "Open menu"
-msgstr ""
+msgstr "მენიუს გახსნა"
 
 #: data/resources/ui/shortcuts.blp:29
 msgctxt "shortcut window"
 msgid "Close window"
-msgstr ""
+msgstr "ფანჯრის დახურვა"
 
 #: data/resources/ui/shortcuts.blp:35
 msgctxt "shortcut window"
 msgid "Channels"
-msgstr ""
+msgstr "არხები"
 
 #: data/resources/ui/shortcuts.blp:38
 msgctxt "shortcut window"
@@ -672,15 +674,15 @@ msgstr ""
 
 #: data/resources/ui/submit_captcha_dialog.blp:18
 msgid "Token"
-msgstr ""
+msgstr "კოდი"
 
 #: data/resources/ui/submit_captcha_dialog.blp:31
 msgid "Submit"
-msgstr ""
+msgstr "გაგზავნა"
 
 #: data/resources/ui/text_entry.blp:13
 msgid "Message"
-msgstr ""
+msgstr "შეტყობინება"
 
 #: data/resources/ui/text_entry.blp:41
 msgctxt "accessibility"
@@ -707,11 +709,11 @@ msgstr ""
 
 #: data/resources/ui/window.blp:116
 msgid "Chat"
-msgstr ""
+msgstr "ჩატი"
 
 #: data/resources/ui/window.blp:192
 msgid "Settings"
-msgstr ""
+msgstr "მორგება"
 
 #: data/resources/ui/window.blp:218
 msgid "Synchronize Contacts"
@@ -719,15 +721,15 @@ msgstr ""
 
 #: data/resources/ui/window.blp:223
 msgid "Keybindings"
-msgstr ""
+msgstr "კლავიატურის მალსახმობები"
 
 #: data/resources/ui/window.blp:228 data/resources/ui/window.blp:247
 msgid "About"
-msgstr ""
+msgstr "შესახებ"
 
 #: data/resources/ui/window.blp:233 data/resources/ui/window.blp:252
 msgid "Quit"
-msgstr ""
+msgstr "გასვლა"
 
 #: src/backend/channel.rs:404
 msgid "is typing"
@@ -797,7 +799,7 @@ msgstr ""
 
 #: src/gui/channel_info_dialog.rs:167
 msgid "Never"
-msgstr ""
+msgstr "არასდროს"
 
 #: src/gui/channel_info_dialog.rs:172
 msgid "{} week"
@@ -808,30 +810,30 @@ msgstr[1] ""
 #: src/gui/channel_info_dialog.rs:182
 msgid "{} day"
 msgid_plural "{} days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} დღე"
+msgstr[1] "{} დღე"
 
 #: src/gui/channel_info_dialog.rs:192
 msgid "{} hour"
 msgid_plural "{} hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} საათი"
+msgstr[1] "{} საათი"
 
 #: src/gui/channel_info_dialog.rs:202
 msgid "{} minute"
 msgid_plural "{} minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} წუთი"
+msgstr[1] "{} წუთი"
 
 #: src/gui/channel_info_dialog.rs:212
 msgid "{} second"
 msgid_plural "{} seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} წამი"
+msgstr[1] "{} წამი"
 
 #: src/gui/channel_item.rs:62
 msgid "Draft"
-msgstr ""
+msgstr "მონახაზი"
 
 #: src/gui/components/indicators.rs:65
 msgid "Error sending message"
@@ -851,7 +853,7 @@ msgstr ""
 
 #: src/gui/components/indicators.rs:89
 msgid "Message sent"
-msgstr ""
+msgstr "შეტყობინება გაგზავნილია"
 
 #: src/gui/device_info_item.rs:47
 msgid "Linked: {}"
@@ -884,7 +886,7 @@ msgstr ""
 #: src/gui/setup_window.rs:34
 msgctxt "Signal Server"
 msgid "Production"
-msgstr ""
+msgstr "წარმოება"
 
 #: src/gui/setup_window.rs:38
 msgctxt "Signal Server"
@@ -893,33 +895,33 @@ msgstr ""
 
 #: src/gui/setup_window.rs:135
 msgid "Copied to clipboard"
-msgstr ""
+msgstr "დაკოპირდა გაცვლის ბაფერში"
 
 #. How to format time. Should probably be %H:%M (meaning print hours from 00-23, then a :,
 #. then minutes from 00-59). For a full list of supported identifiers, see <https://docs.gtk.org/glib/method.DateTime.format.html>
 #: src/gui/utility.rs:102 src/gui/utility.rs:126
 msgid "%H:%M"
-msgstr ""
+msgstr "%H:%M"
 
 #. How to format a date with time. Should probably be similar to %Y-%m-%d %H:%M (meaning print year, month from 01-12, day from 01-31 (each separated by -), hours from 00-23, then a :,
 #. then minutes from 00-59). For a full list of supported identifiers, see <https://docs.gtk.org/glib/method.DateTime.format.html>
 #: src/gui/utility.rs:105
 msgid "%Y-%m-%d %H:%M"
-msgstr ""
+msgstr "%Y-%m-%d %H:%M"
 
 #: src/gui/utility.rs:138
 msgid "Today"
-msgstr ""
+msgstr "დღეს"
 
 #: src/gui/utility.rs:141
 msgid "Yesterday"
-msgstr ""
+msgstr "გუშინ"
 
 #. How to format a human-readable date including the year. Should probably be similar to %Y-%m-%d (meaning print year, month from 01-12, day from 01-31 (each separated by -)).
 #. For a full list of supported identifiers, see <https://docs.gtk.org/glib/method.DateTime.format.html>
 #: src/gui/utility.rs:147
 msgid "%Y-%m-%d"
-msgstr ""
+msgstr "%Y-%m-%d"
 
 #. How to format a human-readable date excluding the year. Should probably be similar to "%a., %d. %b" (meaning print abbreviated weekday, day from 1-31 and abbreviated month name).
 #. For a full list of supported identifiers, see <https://docs.gtk.org/glib/method.DateTime.format.html>
@@ -930,16 +932,16 @@ msgstr ""
 
 #: src/gui/utility.rs:159
 msgid "Attachment"
-msgstr ""
+msgstr "მიმაგრებული ფაილი"
 
 #. translators: One per line: How you want to be credited as a, e.g. by the name you use, and optionally an email address ("Edgar Allan Poe <edgar@poe.com>")
 #: src/gui/window.rs:407
 msgid "translator-credits"
-msgstr ""
+msgstr "ეკატერინე პაპავა"
 
 #: src/gui/window.rs:448 src/gui/window.rs:457
 msgid "Remove Messages"
-msgstr ""
+msgstr "შეტყობინებების წაშლა"
 
 #: src/gui/window.rs:450
 msgid "This will remove all locally stored messages from this channel"
@@ -986,15 +988,15 @@ msgstr ""
 
 #: data/de.schmidhuberj.Flare.gschema.xml:6
 msgid "Window width"
-msgstr ""
+msgstr "ფანჯრის სიგანე"
 
 #: data/de.schmidhuberj.Flare.gschema.xml:10
 msgid "Window height"
-msgstr ""
+msgstr "ფანჯრის სიმაღლე"
 
 #: data/de.schmidhuberj.Flare.gschema.xml:14
 msgid "Window maximized state"
-msgstr ""
+msgstr "ფანჯრის სრულად გაშლილი მდგომარეობა"
 
 #: data/de.schmidhuberj.Flare.gschema.xml:19
 msgid ""
@@ -1020,7 +1022,7 @@ msgstr ""
 
 #: data/de.schmidhuberj.Flare.gschema.xml:41
 msgid "Send notifications"
-msgstr ""
+msgstr "გაფრთხილების გაგზავნა"
 
 #: data/de.schmidhuberj.Flare.gschema.xml:45
 msgid "Run in background when closed"
