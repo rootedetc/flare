@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Open image attachments externally on click.
+
 ### Fixed
 
 - Reduced CPU usage when a short conversation is open.
