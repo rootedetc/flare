@@ -112,7 +112,7 @@ impl Channel {
             }
         }
 
-        let loaded = results.is_empty();
+        let loaded = !results.is_empty();
 
         self.imp().timeline.borrow().prepend(
             results
