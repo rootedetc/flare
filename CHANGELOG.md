@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Reduced CPU usage when a short conversation is open.
+- Fixed copying selected text to the clipboard on new GTK versions.
 
 ## [0.22.1] - 2026-07-28
 
