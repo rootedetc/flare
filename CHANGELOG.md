@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.2] - 2026-08-26
+
 ### Added
 
 - Open image attachments externally on click.
@@ -982,7 +984,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed cargo clippy.
 - Updated presage to official repository.
 
-[Unreleased]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.1...master
+[Unreleased]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.2...master
+[0.22.2]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.1...0.22.2
 [0.22.1]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.0...0.22.1
 [0.22.0]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.21.0...0.22.0
 [0.21.0]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.20.6...0.21.0
