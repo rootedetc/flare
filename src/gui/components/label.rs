@@ -165,7 +165,7 @@ mod imp {
                         let label = &obj.imp().label;
                         label.connect_local(
                             "copy-clipboard",
-                            true,
+                            false,
                             glib::clone!(
                                 #[weak]
                                 obj,
@@ -180,12 +180,11 @@ mod imp {
                                             .skip(start as usize)
                                             .take((end - start) as usize)
                                             .collect();
-                                        let display = gdk::Display::default()
-                                            .expect("there should be a display");
-                                        let clipboard = display.clipboard();
                                         log::trace!("Copying message to clipboard",);
-                                        clipboard.set_text(&selected_text);
+                                        label.clipboard().set_text(&selected_text);
                                     };
+
+                                    label.stop_signal_emission_by_name("copy-clipboard");
                                     None
                                 }
                             ),
