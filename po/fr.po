@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-07-23 19:23+0200\n"
-"PO-Revision-Date: 2026-05-23 10:11+0000\n"
-"Last-Translator: Raphael GREGORI <raphael.gregori@posteo.com>\n"
+"PO-Revision-Date: 2026-09-05 05:51+0000\n"
+"Last-Translator: Jef Roelandt <roelandt.jef@plaws.fr>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/flare/fr/>\n"
 "Language: fr\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.6.dev0\n"
+"X-Generator: Weblate 2026.9.1.dev0\n"
 
 #: data/resources/ui/channel_info_dialog.blp:54
 #: data/resources/ui/setup_window.blp:381
@@ -70,11 +70,11 @@ msgstr ""
 
 #: data/resources/ui/channel_messages.blp:29
 msgid "No Channel Selected"
-msgstr "Aucune chaîne sélectionnée"
+msgstr "Aucun canal sélectionné"
 
 #: data/resources/ui/channel_messages.blp:30
 msgid "Select a channel"
-msgstr "Sélectionnez une chaîne"
+msgstr "Sélectionnez un canal"
 
 #: data/resources/ui/channel_messages.blp:192
 msgctxt "accessibility"
@@ -128,11 +128,11 @@ msgstr "Envoyer"
 
 #: data/resources/ui/components/indicators.blp:21
 msgid "Edited"
-msgstr ""
+msgstr "Modifié"
 
 #: data/resources/ui/device_info_item.blp:21
 msgid "Unlink Device"
-msgstr "Délier l’appareil"
+msgstr "Déconnecter l’appareil"
 
 #: data/resources/ui/dialog_clear_messages.blp:5
 #: data/resources/ui/window.blp:208
@@ -160,7 +160,7 @@ msgstr "Effacer"
 #: data/resources/ui/dialog_unlink.blp:5 data/resources/ui/window.blp:197
 #: data/resources/ui/window.blp:242 src/gui/linked_devices_window.rs:138
 msgid "Unlink"
-msgstr "Délier"
+msgstr "Déconnecter"
 
 #: data/resources/ui/dialog_unlink.blp:7
 msgid ""
@@ -174,11 +174,11 @@ msgstr ""
 
 #: data/resources/ui/dialog_unlink.blp:14
 msgid "Unlink and delete all messages"
-msgstr "Délier et supprimer tous les messages"
+msgstr "Déconnecter l'appareil et supprimer tous les messages"
 
 #: data/resources/ui/dialog_unlink.blp:15
 msgid "Unlink but keep messages"
-msgstr "Délier mais conserver les messages"
+msgstr "Déconnecter l'appareil mais conserver les messages"
 
 #: data/resources/ui/error_dialog.blp:5
 msgid "Error"
@@ -204,15 +204,15 @@ msgstr "Appareils liés"
 
 #: data/resources/ui/linked_devices_window.blp:36
 msgid "Link New Device"
-msgstr "Lier un nouvel appareil"
+msgstr "Connecter un nouvel appareil"
 
 #: data/resources/ui/linked_devices_window.blp:59
 msgid "Add Linked Device"
-msgstr "Relier un appareil"
+msgstr "Connecter un appareil"
 
 #: data/resources/ui/linked_devices_window.blp:60
 msgid "Please insert the URL of the device to link."
-msgstr "Veuillez insérer l’URL de l’appareil à lier."
+msgstr "Veuillez insérer l’URL de l’appareil à connecter."
 
 #: data/resources/ui/linked_devices_window.blp:70
 msgid "Device URL"
@@ -224,22 +224,22 @@ msgstr "Ajouter l’appareil"
 
 #: data/resources/ui/message_info_dialog.blp:22
 msgid "Receipts"
-msgstr ""
+msgstr "Reçus"
 
 #. Translators: i.e. view a (single-view) message.
 #: data/resources/ui/message_info_dialog.blp:40
 msgid "Viewed"
-msgstr ""
+msgstr "Vu"
 
 #. Translators: i.e. reading a message.
 #: data/resources/ui/message_info_dialog.blp:56
 msgid "Read"
-msgstr ""
+msgstr "Lu"
 
 #. Translators: i.e. delivering a message.
 #: data/resources/ui/message_info_dialog.blp:72
 msgid "Delivered"
-msgstr ""
+msgstr "Reçu"
 
 #: data/resources/ui/message_info_dialog.blp:83
 msgid "No Receipts Yet"
@@ -252,7 +252,7 @@ msgstr "Réagir"
 
 #: data/resources/ui/message_info_dialog.blp:112
 msgid "Edits"
-msgstr ""
+msgstr "Modifications"
 
 #: data/resources/ui/message_item.blp:13
 msgid "Reply"
@@ -275,18 +275,16 @@ msgid "Open with…"
 msgstr "Ouvrir avec…"
 
 #: data/resources/ui/message_item.blp:82
-#, fuzzy
 msgid "Sending this message failed"
-msgstr "Échec de l’envoi d’un message."
+msgstr "Échec lors de l'envoi du message."
 
 #: data/resources/ui/message_item.blp:291
 msgid "Sent a message type that is currently not supported by Flare"
-msgstr ""
+msgstr "Ce type de message n'est actuellement pas géré par Flare"
 
 #: data/resources/ui/message_item.blp:306
-#, fuzzy
 msgid "Message was deleted"
-msgstr "Sélection des messages possible"
+msgstr "Le message a été supprimé"
 
 #: data/resources/ui/new_channel_dialog.blp:13
 msgid "New Chat"
@@ -443,7 +441,7 @@ msgstr ""
 
 #: data/resources/ui/setup_window.blp:65 data/resources/ui/setup_window.blp:72
 msgid "Setup Primary Device or Link Device?"
-msgstr "Configurer comme appareil primaire ou lier l’appareil ?"
+msgstr "Configurer comme appareil primaire ou connecter l’appareil ?"
 
 #: data/resources/ui/setup_window.blp:87 data/resources/ui/setup_window.blp:326
 #: data/resources/ui/setup_window.blp:333
@@ -454,7 +452,7 @@ msgstr "Appareil primaire"
 #: data/resources/ui/setup_window.blp:163
 #: data/resources/ui/setup_window.blp:180
 msgid "Link Device"
-msgstr "Lier l’appareil"
+msgstr "Connecter l’appareil"
 
 #: data/resources/ui/setup_window.blp:113
 msgid "You can use Flare either as a primary or secondary device."
@@ -462,7 +460,7 @@ msgstr "Vous pouvez utiliser Flare comme appareil primaire ou secondaire."
 
 #: data/resources/ui/setup_window.blp:123
 msgid "Linked Device (Recommended)"
-msgstr "Lier l’appareil (recommandé)"
+msgstr "Appareil connecté (recommandé)"
 
 #: data/resources/ui/setup_window.blp:129
 msgid ""
@@ -475,12 +473,10 @@ msgstr ""
 "et fonctionnera dans la plupart des cas."
 
 #: data/resources/ui/setup_window.blp:140
-#, fuzzy
 msgid "Primary Device (Experimental)"
-msgstr "Appareil primaire (désactivé)"
+msgstr "Appareil primaire (expérimental)"
 
 #: data/resources/ui/setup_window.blp:146
-#, fuzzy
 msgid ""
 "Flare can act as a primary device, similar to the official Signal "
 "applications on Android or IOS. This mode is currently experimental in "
@@ -490,11 +486,11 @@ msgid ""
 "which cannot yet be done in Flare)."
 msgstr ""
 "Flare peut être configuré comme appareil principal, comme les applications "
-"officielles Signal sur Android ou IOS. Ce mode n’est actuellement pas pris "
-"en charge par Flare, même si les premiers tests semblent indiquer qu’il "
-"fonctionne. Si vous êtes prêt à le tester, vous pouvez activer le bouton ci-"
-"dessous (et si vous ne savez pas comment faire, vous ne devriez pas penser à "
-"tester la prise en charge d’appareil principal)."
+"officielles Signal sur Android ou IOS. Ce mode est actuellement "
+"expérimental. Il est fortement recommandé de se connecter à l'application de "
+"bureau officielle de Signal après avoir configuré Flare comme client "
+"principal pour récupérer votre nom de profil ainsi que votre avatar et pour "
+"initialiser vos conversations (ce qui ne peut pas être fait par Flare)."
 
 #: data/resources/ui/setup_window.blp:198
 msgid ""
@@ -534,7 +530,7 @@ msgstr ""
 #: data/resources/ui/setup_window.blp:246
 #: data/resources/ui/setup_window.blp:300
 msgid "Link device"
-msgstr "Lier l’appareil"
+msgstr "Connecter l’appareil"
 
 #: data/resources/ui/setup_window.blp:251
 msgid "Scan Code"
@@ -547,7 +543,7 @@ msgstr ""
 
 #: data/resources/ui/setup_window.blp:279
 msgid "Link without scanning"
-msgstr "Lier sans scan"
+msgstr "Connecter sans scanner"
 
 #: data/resources/ui/setup_window.blp:289
 msgid "Manual linking"
@@ -622,15 +618,12 @@ msgid "Finished"
 msgstr "Terminé"
 
 #: data/resources/ui/setup_window.blp:511
-#, fuzzy
 msgid ""
 "Flare is almost ready, it will now attempt to sync your contacts. A few "
 "final notes before you start using Flare:"
 msgstr ""
-"L’application est presque prête, elle est en attente de la synchronisation "
-"de vos contacts. Cela pourrait prendre quelques instants, vous pourrez "
-"commencer à utiliser Flare une fois la synchronisation achevée. Quelques "
-"remarques pour finir avant que vous ne commenciez à utiliser Flare :"
+"Flare est presque prêt, l'application va maintenant tenter de synchroniser "
+"vos contacts. Quelques remarque avant de commencer à utiliser Flare :"
 
 #: data/resources/ui/setup_window.blp:522
 msgid "Known Bugs"
@@ -774,9 +767,8 @@ msgid "Insert emoji"
 msgstr "Insérer émoji"
 
 #: data/resources/ui/window.blp:47
-#, fuzzy
 msgid "Loading Messages"
-msgstr "Envoi des messages"
+msgstr "Chargement des messages"
 
 #: data/resources/ui/window.blp:62
 msgid "Channel list"
@@ -816,16 +808,14 @@ msgid "is typing"
 msgstr "est en train d’écrire"
 
 #: src/backend/channel.rs:414
-#, fuzzy
 msgid "{} is typing"
 msgid_plural "{} are typing"
-msgstr[0] "est en train d’écrire"
-msgstr[1] "est en train d’écrire"
+msgstr[0] "{} est en train d’écrire"
+msgstr[1] "{} sont en train d’écrire"
 
 #: src/backend/message.rs:116
-#, fuzzy
 msgid "Reacted {} to a message"
-msgstr "A réagi par {emoji} à un message."
+msgstr "A réagi par {} à un message."
 
 #: src/backend/message.rs:456
 msgid "Sent an image"
@@ -869,16 +859,17 @@ msgstr "L’application semble être mal configurée."
 
 #: src/error.rs:83
 msgid "Backend error"
-msgstr ""
+msgstr "Erreur côté serveur"
 
 #: src/error.rs:97
 msgid "The database path at {} is no folder."
 msgstr "Le chemin de base de données à {} n’est pas un dossier."
 
 #: src/error.rs:102
-#, fuzzy
 msgid "The database path at {path} is cannot be created due to error {error}."
-msgstr "Le chemin de base de données à {} n’est pas un dossier."
+msgstr ""
+"Le chemin de la base de données {path} n'a pas pu être créé à cause d'une "
+"erreur {error}."
 
 #: src/gui/channel_info_dialog.rs:167
 msgid "Never"
@@ -919,29 +910,24 @@ msgid "Draft"
 msgstr "Brouillon"
 
 #: src/gui/components/indicators.rs:65
-#, fuzzy
 msgid "Error sending message"
-msgstr "Envoi des messages"
+msgstr "Erreur lors de l'envoi du message"
 
 #: src/gui/components/indicators.rs:71
-#, fuzzy
 msgid "Message pending"
-msgstr "Saisie du message"
+msgstr "Envoi en cours"
 
 #: src/gui/components/indicators.rs:77
-#, fuzzy
 msgid "Message read"
-msgstr "Stockage des messages"
+msgstr "Message lu"
 
 #: src/gui/components/indicators.rs:83
-#, fuzzy
 msgid "Message delivered"
-msgstr "Sélection des messages possible"
+msgstr "Message reçu"
 
 #: src/gui/components/indicators.rs:89
-#, fuzzy
 msgid "Message sent"
-msgstr "Saisie du message"
+msgstr "Message envoyé"
 
 #: src/gui/device_info_item.rs:47
 msgid "Linked: {}"
@@ -953,11 +939,11 @@ msgstr "Dernière connexion: {}"
 
 #: src/gui/linked_devices_window.rs:131
 msgid "Unlink Device?"
-msgstr "Délier l’appareil ?"
+msgstr "Déconnecter l’appareil ?"
 
 #: src/gui/linked_devices_window.rs:133
 msgid "Are you sure you want to unlink {}?"
-msgstr "Êtes vous sûr de vouloir délier ?"
+msgstr "Êtes-vous sûr·e de vouloir déconnecter {} ?"
 
 #: src/gui/preferences_window.rs:25
 msgid "Watch for new messages while closed"
@@ -1038,12 +1024,11 @@ msgstr ""
 
 #: src/gui/window.rs:783
 msgid "Loading messages from: {date}"
-msgstr ""
+msgstr "Chargement des messages depuis : {date}"
 
 #: src/gui/window.rs:788
-#, fuzzy
 msgid "Preparing to receive messages"
-msgstr "Réponse à un message"
+msgstr ""
 
 #. Translators: Flare summary in metainfo.
 #: data/de.schmidhuberj.Flare.desktop.in.in:5
