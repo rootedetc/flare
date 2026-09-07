@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-07-23 19:23+0200\n"
-"PO-Revision-Date: 2026-06-29 08:01+0000\n"
-"Last-Translator: ssantos <ssantos@web.de>\n"
+"PO-Revision-Date: 2026-09-08 18:51+0000\n"
+"Last-Translator: José Afonso da Cruz Alves <j.afonso.alves@proton.me>\n"
 "Language-Team: Portuguese <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/flare/pt/>\n"
 "Language: pt\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.7.dev0\n"
+"X-Generator: Weblate 2026.9.1\n"
 
 #: data/resources/ui/channel_info_dialog.blp:54
 #: data/resources/ui/setup_window.blp:381
@@ -55,19 +55,19 @@ msgid "Search"
 msgstr "Procurar"
 
 #: data/resources/ui/channel_list.blp:50
-#, fuzzy
 msgid "No Conversations"
-msgstr "Adicionar conversa"
+msgstr "Sem Conversas"
 
 #: data/resources/ui/channel_list.blp:51
-#, fuzzy
 msgid "Waiting for messages"
-msgstr "Carregar mais mensagens"
+msgstr "Esperando por mensagens"
 
 #: data/resources/ui/channel_list.blp:87
 msgid ""
 "Conversations you start or receive after linking this device will appear here"
 msgstr ""
+"Conversas que você iniciar ou receber após vincular este dispositivo "
+"aparecerão aqui"
 
 #: data/resources/ui/channel_messages.blp:29
 msgid "No Channel Selected"
@@ -129,7 +129,7 @@ msgstr "Enviar"
 
 #: data/resources/ui/components/indicators.blp:21
 msgid "Edited"
-msgstr ""
+msgstr "Editado"
 
 #: data/resources/ui/device_info_item.blp:21
 msgid "Unlink Device"
@@ -226,35 +226,34 @@ msgstr "Adicionar Dispositivo"
 
 #: data/resources/ui/message_info_dialog.blp:22
 msgid "Receipts"
-msgstr ""
+msgstr "Recibos"
 
 #. Translators: i.e. view a (single-view) message.
 #: data/resources/ui/message_info_dialog.blp:40
 msgid "Viewed"
-msgstr ""
+msgstr "Visualizado"
 
 #. Translators: i.e. reading a message.
 #: data/resources/ui/message_info_dialog.blp:56
 msgid "Read"
-msgstr ""
+msgstr "Lido"
 
 #. Translators: i.e. delivering a message.
 #: data/resources/ui/message_info_dialog.blp:72
 msgid "Delivered"
-msgstr ""
+msgstr "Enviado"
 
 #: data/resources/ui/message_info_dialog.blp:83
 msgid "No Receipts Yet"
-msgstr ""
+msgstr "Não há recibos ainda"
 
 #: data/resources/ui/message_info_dialog.blp:92
-#, fuzzy
 msgid "Reactions"
-msgstr "Descrição"
+msgstr "Reações"
 
 #: data/resources/ui/message_info_dialog.blp:112
 msgid "Edits"
-msgstr ""
+msgstr "Edições"
 
 #: data/resources/ui/message_item.blp:13
 msgid "Reply"
@@ -277,22 +276,21 @@ msgid "Open with…"
 msgstr "Abrir com…"
 
 #: data/resources/ui/message_item.blp:82
-#, fuzzy
 msgid "Sending this message failed"
-msgstr "Falha ao enviar uma mensagem."
+msgstr "Falha ao enviar esta mensagem"
 
 #: data/resources/ui/message_item.blp:291
 msgid "Sent a message type that is currently not supported by Flare"
 msgstr ""
+"Enviado um tipo de mensagem que atualmente ainda não é suportado pelo Flare"
 
 #: data/resources/ui/message_item.blp:306
-#, fuzzy
 msgid "Message was deleted"
-msgstr "As mensagens podem ser selecionadas"
+msgstr "A mensagem foi apagada"
 
 #: data/resources/ui/new_channel_dialog.blp:13
 msgid "New Chat"
-msgstr "Nova conversa"
+msgstr "Nova Conversa"
 
 #: data/resources/ui/new_channel_dialog.blp:19 data/resources/ui/window.blp:32
 #: data/resources/ui/window.blp:86
@@ -302,15 +300,15 @@ msgstr "Menu"
 
 #: data/resources/ui/new_channel_dialog.blp:34
 msgid "Search Contacts"
-msgstr "Pesquisar contatos"
+msgstr "Pesquisar Contatos"
 
 #: data/resources/ui/new_channel_dialog.blp:70
 msgid "List Contacts By:"
-msgstr "Listar contatos por:"
+msgstr "Listar Contatos Por:"
 
 #: data/resources/ui/new_channel_dialog.blp:73
 msgid "First Name"
-msgstr "Primeiro nome"
+msgstr "Primeiro Nome"
 
 #: data/resources/ui/new_channel_dialog.blp:79
 msgid "Surname"
@@ -476,12 +474,10 @@ msgstr ""
 "em geral funciona bem."
 
 #: data/resources/ui/setup_window.blp:140
-#, fuzzy
 msgid "Primary Device (Experimental)"
-msgstr "Dispositivo primário (desativado)"
+msgstr "Dispositivo primário (Experimental)"
 
 #: data/resources/ui/setup_window.blp:146
-#, fuzzy
 msgid ""
 "Flare can act as a primary device, similar to the official Signal "
 "applications on Android or IOS. This mode is currently experimental in "
@@ -490,11 +486,12 @@ msgid ""
 "profile name and avatar, and to initialize chats with other people (both of "
 "which cannot yet be done in Flare)."
 msgstr ""
-"Flare pode funcionar como um dispositivo primário, assim como as aplicações "
-"oficiais do Signal no Android ou iOS. Este modo não é atualmente suportado "
-"pelo Flare, mesmo que testes iniciais pareçam indicar que ele funciona. Se "
-"desejar testá-lo, pode ativar o botão abaixo (e se não sabe como fazê-lo, "
-"não deveria considerar testar o suporte a dispositivo primário)."
+"Flare pode atuar como um dispositivo primário, semelhante às aplicações "
+"oficiais do Signal no Android ou iOS. Este modo é atualmente experimental no "
+"Flare. É fortemente recomendado vincular a aplicação oficial do Signal "
+"Desktop depois de configurar o Flare como dispositivo primário para "
+"configurar o seu nome de perfil e avatar, e para inicializar conversas com "
+"outras pessoas (ambos ainda não podem ser feitos no Flare)."
 
 #: data/resources/ui/setup_window.blp:198
 msgid ""
@@ -621,15 +618,12 @@ msgid "Finished"
 msgstr "Concluído"
 
 #: data/resources/ui/setup_window.blp:511
-#, fuzzy
 msgid ""
 "Flare is almost ready, it will now attempt to sync your contacts. A few "
 "final notes before you start using Flare:"
 msgstr ""
-"O Flare está quase pronto, só aguardando a sincronização dos seus contatos "
-"terminar. Isto pode levar alguns segundos, Pode começar a usar o Flare assim "
-"que os seus contatos forem sincronizados. Algumas considerações finais antes "
-"de começar a usar o Flare:"
+"O Flare está quase pronto, irá agora tentar sincronizar os seus contactos. "
+"Algumas considerações finais antes de começar a usar o Flare:"
 
 #: data/resources/ui/setup_window.blp:522
 msgid "Known Bugs"
@@ -773,9 +767,8 @@ msgid "Insert emoji"
 msgstr "Inserir emoji"
 
 #: data/resources/ui/window.blp:47
-#, fuzzy
 msgid "Loading Messages"
-msgstr "Mensagens de Voz"
+msgstr "Carregando Mensagens"
 
 #: data/resources/ui/window.blp:62
 msgid "Channel list"
@@ -815,16 +808,14 @@ msgid "is typing"
 msgstr "está a digitar"
 
 #: src/backend/channel.rs:414
-#, fuzzy
 msgid "{} is typing"
 msgid_plural "{} are typing"
-msgstr[0] "está a digitar"
-msgstr[1] "está a digitar"
+msgstr[0] "{} está a digitar"
+msgstr[1] "{} estão a digitar"
 
 #: src/backend/message.rs:116
-#, fuzzy
 msgid "Reacted {} to a message"
-msgstr "Reagiu com {emoji} a uma mensagem."
+msgstr "Reagiu {} a uma mensagem"
 
 #: src/backend/message.rs:456
 msgid "Sent an image"
@@ -868,7 +859,7 @@ msgstr "A aplicação parece estar mal configurado."
 
 #: src/error.rs:83
 msgid "Backend error"
-msgstr ""
+msgstr "Erro no backend"
 
 #: src/error.rs:97
 msgid "The database path at {} is no folder."
@@ -919,29 +910,24 @@ msgid "Draft"
 msgstr "Rascunho"
 
 #: src/gui/components/indicators.rs:65
-#, fuzzy
 msgid "Error sending message"
-msgstr "Mensagens de Voz"
+msgstr "Erro ao enviar a mensagem"
 
 #: src/gui/components/indicators.rs:71
-#, fuzzy
 msgid "Message pending"
-msgstr "Entrada de mensagem"
+msgstr "Mensagem pendente"
 
 #: src/gui/components/indicators.rs:77
-#, fuzzy
 msgid "Message read"
-msgstr "Mensagem"
+msgstr "Mensagem lida"
 
 #: src/gui/components/indicators.rs:83
-#, fuzzy
 msgid "Message delivered"
-msgstr "As mensagens podem ser selecionadas"
+msgstr "Mensagem entregue"
 
 #: src/gui/components/indicators.rs:89
-#, fuzzy
 msgid "Message sent"
-msgstr "Entrada de mensagem"
+msgstr "Mensagem enviada"
 
 #: src/gui/device_info_item.rs:47
 msgid "Linked: {}"
@@ -1039,12 +1025,11 @@ msgstr "Isto removerá todas as mensagens deste canal armazenadas localmente"
 
 #: src/gui/window.rs:783
 msgid "Loading messages from: {date}"
-msgstr ""
+msgstr "Carregando mensagens de: {date}"
 
 #: src/gui/window.rs:788
-#, fuzzy
 msgid "Preparing to receive messages"
-msgstr "Desvincular, mas manter as mensagens"
+msgstr "Preparando para receber mensagens"
 
 #. Translators: Flare summary in metainfo.
 #: data/de.schmidhuberj.Flare.desktop.in.in:5
