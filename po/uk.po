@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-07-23 19:23+0200\n"
-"PO-Revision-Date: 2026-04-16 15:09+0000\n"
+"PO-Revision-Date: 2026-09-23 15:51+0000\n"
 "Last-Translator: Roma <roma.shulha@gmail.com>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/flare/uk/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 5.17.1-dev\n"
+"X-Generator: Weblate 2026.10.dev0\n"
 
 #: data/resources/ui/channel_info_dialog.blp:54
 #: data/resources/ui/setup_window.blp:381
@@ -130,7 +130,7 @@ msgstr "Надіслати"
 
 #: data/resources/ui/components/indicators.blp:21
 msgid "Edited"
-msgstr ""
+msgstr "Відредаговано"
 
 #: data/resources/ui/device_info_item.blp:21
 msgid "Unlink Device"
@@ -226,35 +226,34 @@ msgstr "Додати пристрій"
 
 #: data/resources/ui/message_info_dialog.blp:22
 msgid "Receipts"
-msgstr ""
+msgstr "Квитанції"
 
 #. Translators: i.e. view a (single-view) message.
 #: data/resources/ui/message_info_dialog.blp:40
 msgid "Viewed"
-msgstr ""
+msgstr "Переглянуто"
 
 #. Translators: i.e. reading a message.
 #: data/resources/ui/message_info_dialog.blp:56
 msgid "Read"
-msgstr ""
+msgstr "Прочитано"
 
 #. Translators: i.e. delivering a message.
 #: data/resources/ui/message_info_dialog.blp:72
 msgid "Delivered"
-msgstr ""
+msgstr "Доставлено"
 
 #: data/resources/ui/message_info_dialog.blp:83
 msgid "No Receipts Yet"
-msgstr ""
+msgstr "Поки що немає квитанцій"
 
 #: data/resources/ui/message_info_dialog.blp:92
-#, fuzzy
 msgid "Reactions"
-msgstr "Опис"
+msgstr "Реакції"
 
 #: data/resources/ui/message_info_dialog.blp:112
 msgid "Edits"
-msgstr ""
+msgstr "Редагування"
 
 #: data/resources/ui/message_item.blp:13
 msgid "Reply"
@@ -282,12 +281,11 @@ msgstr "Не вдалося надіслати це повідомлення"
 
 #: data/resources/ui/message_item.blp:291
 msgid "Sent a message type that is currently not supported by Flare"
-msgstr ""
+msgstr "Надіслано тип повідомлення, який наразі не підтримується Flare"
 
 #: data/resources/ui/message_item.blp:306
-#, fuzzy
 msgid "Message was deleted"
-msgstr "Чи можна вибирати повідомлення"
+msgstr "Повідомлення видалено"
 
 #: data/resources/ui/new_channel_dialog.blp:13
 msgid "New Chat"
@@ -473,9 +471,8 @@ msgstr ""
 "здебільшого працює."
 
 #: data/resources/ui/setup_window.blp:140
-#, fuzzy
 msgid "Primary Device (Experimental)"
-msgstr "Основний пристрій (наразі не працює)"
+msgstr "Основний пристрій (експериментальний)"
 
 #: data/resources/ui/setup_window.blp:146
 msgid ""
@@ -741,7 +738,7 @@ msgid ""
 msgstr ""
 "Вирішіть капчу. Токен можна отримати з повідомлення про помилку, що "
 "відображається у Flare. Капчу необхідно розв'язати <a href=\"https://"
-"signalcaptchas.org/challenge/generate.html\"> на цьому вебсайті</a> і "
+"signalcaptchas.org/challenge/generate.html\"> на цьому вебсайті</a> "
 "посилання для відкриття Signal необхідно вставити у відповідний запис. "
 "Зверніть увагу, що капча дійсна тільки близько однієї хвилини."
 
@@ -816,9 +813,8 @@ msgstr[1] "друкують"
 msgstr[2] "друкує"
 
 #: src/backend/message.rs:116
-#, fuzzy
 msgid "Reacted {} to a message"
-msgstr "Відреагував {emoji} на повідомлення."
+msgstr "Відреагував {} на повідомлення"
 
 #: src/backend/message.rs:456
 msgid "Sent an image"
@@ -866,7 +862,7 @@ msgstr "Здається, програма неправильно налашто
 
 #: src/error.rs:83
 msgid "Backend error"
-msgstr ""
+msgstr "Помилка серверної частини"
 
 #: src/error.rs:97
 msgid "The database path at {} is no folder."
@@ -921,29 +917,24 @@ msgid "Draft"
 msgstr "Чернетка"
 
 #: src/gui/components/indicators.rs:65
-#, fuzzy
 msgid "Error sending message"
-msgstr "Завантаження повідомлень"
+msgstr "Помилка під час надсилання повідомлення"
 
 #: src/gui/components/indicators.rs:71
-#, fuzzy
 msgid "Message pending"
-msgstr "Введення повідомлення"
+msgstr "Повідомлення очікує на обробку"
 
 #: src/gui/components/indicators.rs:77
-#, fuzzy
 msgid "Message read"
-msgstr "Повідомлення"
+msgstr "Повідомлення прочитано"
 
 #: src/gui/components/indicators.rs:83
-#, fuzzy
 msgid "Message delivered"
-msgstr "Чи можна вибирати повідомлення"
+msgstr "Повідомлення надіслано"
 
 #: src/gui/components/indicators.rs:89
-#, fuzzy
 msgid "Message sent"
-msgstr "Введення повідомлення"
+msgstr "Повідомлення надіслано"
 
 #: src/gui/device_info_item.rs:47
 msgid "Linked: {}"
