@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-07-23 19:23+0200\n"
-"PO-Revision-Date: 2026-08-01 14:01+0000\n"
+"PO-Revision-Date: 2026-10-04 12:51+0000\n"
 "Last-Translator: H2Oufoe <regularwater@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "schmiddi-on-mobile/flare/pt_BR/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.8.dev0\n"
+"X-Generator: Weblate 2026.10.1.dev0\n"
 
 #: data/resources/ui/channel_info_dialog.blp:54
 #: data/resources/ui/setup_window.blp:381
@@ -813,7 +813,7 @@ msgstr[1] "{} estão digitando"
 
 #: src/backend/message.rs:116
 msgid "Reacted {} to a message"
-msgstr "Reagiu com {} a uma mensagem."
+msgstr "Reagiu com {} a uma mensagem"
 
 #: src/backend/message.rs:456
 msgid "Sent an image"
@@ -1014,7 +1014,8 @@ msgid "translator-credits"
 msgstr ""
 "Filipe Motta <luizfilipemotta@gmail.com>\n"
 "Ronaldo V. Lobato <contact@rvlobato.com>\n"
-"John Peter Sa <johnppetersa@gmail.com>"
+"John Peter Sa <johnppetersa@gmail.com>\n"
+"H20ufoe"
 
 #: src/gui/window.rs:448 src/gui/window.rs:457
 msgid "Remove Messages"
