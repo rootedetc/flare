@@ -33,7 +33,7 @@ impl std::error::Error for ConfigurationError {}
 pub enum ApplicationError {
     IOError(std::io::Error),
     Glib(glib::Error),
-    Libsecret(oo7::Error),
+    Libsecret(Box<oo7::Error>),
     ConfigurationError(ConfigurationError),
     Backend(ftypes::Error),
 }
@@ -52,7 +52,7 @@ impl From<std::io::Error> for ApplicationError {
 
 impl From<oo7::Error> for ApplicationError {
     fn from(e: oo7::Error) -> Self {
-        ApplicationError::Libsecret(e)
+        ApplicationError::Libsecret(Box::new(e))
     }
 }
 
