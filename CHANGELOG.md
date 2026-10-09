@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- Support for playing MP3 files, due to a crash in gstreamer.
+
+### Fixed
+
+- Crash when attaching MP3 files.
+
 ## [0.22.2] - 2026-08-26
 
 ### Added

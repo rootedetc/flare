@@ -49,7 +49,11 @@ impl From<u32> for Flags {
 impl AttachmentType {
     fn from_content_type<S: AsRef<str>>(content: S) -> Self {
         let content = content.as_ref();
-        if content.starts_with("image/gif") {
+        // Gstreamer crashes with MP3 files; interpret those as normal files temporarily.
+        // See https://gitlab.freedesktop.org/gstreamer/gstreamer/-/work_items/4972.
+        if content.starts_with("audio/mpeg") {
+            Self::File
+        } else if content.starts_with("image/gif") {
             Self::Gif
         } else if content.starts_with("image/") {
             Self::Image
@@ -141,7 +145,9 @@ impl Attachment {
             );
         }
 
-        if mime.starts_with("audio/") {
+        // Gstreamer crashes with MP3 files; interpret those as normal files temporarily.
+        // See https://gitlab.freedesktop.org/gstreamer/gstreamer/-/work_items/4972.
+        if mime.starts_with("audio/") && !mime.starts_with("audio/mpeg") {
             obj.set_property("audio", Some(MediaFile::for_file(&file)));
         }
         obj
