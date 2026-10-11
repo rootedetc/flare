@@ -173,7 +173,7 @@ release-aur:
         'useradd -m -s /bin/bash build && echo "build ALL=NOPASSWD: ALL" >> /etc/sudoers && exec su build',
       ]
   before_script:
-    - sudo pacman -Sy --noconfirm git openssh
+    - sudo pacman -Syu --noconfirm git openssh blueprint-compiler
     - mkdir -p ~/.ssh && chmod 700 ~/.ssh && touch ~/.ssh/id_ed25519 && chmod 700 ~/.ssh/id_ed25519 && echo "${AUR_SSH_PRIVATE_KEY}" > ~/.ssh/id_ed25519
     - touch ~/.ssh/known_hosts && chmod 644 ~/.ssh/known_hosts && ssh-keyscan aur.archlinux.org >> ~/.ssh/known_hosts
     - git config --global user.name "${AUR_USER_NAME}"
