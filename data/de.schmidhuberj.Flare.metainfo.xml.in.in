@@ -39,6 +39,11 @@
   </description>
 
   <releases>
+    <release version="0.22.4" date="2026-10-12">
+      <description translate="no">
+        <p>Security</p> <ul> <li>Updated libsignal-service-rs to fix an impersonation vulnerability.</li> </ul>
+      </description>
+    </release>
     <release version="0.22.3" date="2026-10-10">
       <description translate="no">
         <p>Removed</p> <ul> <li>Support for playing MP3 files, due to a crash in gstreamer.</li> </ul> <p>Fixed</p> <ul> <li>Crash when attaching MP3 files.</li> </ul>
