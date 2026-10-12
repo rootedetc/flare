@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Updated libsignal-service-rs to fix an impersonation vulnerability.
+
 ## [0.22.3] - 2026-10-10
 
 ### Removed
