@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### HOTFIX
+
+- Fixed sending messages failing due to websocket errors. This also includes starting Flare sometimes failing.
+
 ## [0.22.4] - 2026-10-12
 
 ### Security
