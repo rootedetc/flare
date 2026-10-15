@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.5] - 2026-10-15
+
 ### HOTFIX
 
 - Fixed sending messages failing due to websocket errors. This also includes starting Flare sometimes failing.
@@ -1004,7 +1006,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed cargo clippy.
 - Updated presage to official repository.
 
-[Unreleased]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.4...master
+[Unreleased]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.5...master
+[0.22.5]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.4...0.22.5
 [0.22.4]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.3...0.22.4
 [0.22.3]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.2...0.22.3
 [0.22.2]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.1...0.22.2

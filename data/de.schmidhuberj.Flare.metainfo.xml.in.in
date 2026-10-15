@@ -39,6 +39,11 @@
   </description>
 
   <releases>
+    <release version="0.22.5" date="2026-10-15">
+      <description translate="no">
+        <p>HOTFIX</p> <ul> <li>Fixed sending messages failing due to websocket errors. This also includes starting Flare sometimes failing.</li> </ul>
+      </description>
+    </release>
     <release version="0.22.4" date="2026-10-12">
       <description translate="no">
         <p>Security</p> <ul> <li>Updated libsignal-service-rs to fix an impersonation vulnerability.</li> </ul>
