@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Suggest to relink on certain errors (e.g. the device was unlinked by Signal due to no usage).
+
 ## [0.22.6] - 2026-10-15
 
 ### HOTFIX

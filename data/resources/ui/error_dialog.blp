@@ -34,6 +34,19 @@ template $FlErrorDialog: Adw.AlertDialog {
       hexpand: true;
       halign: start;
     }
+
+    Label label_relink {
+      label: _("Please unlink the device and restart Flare.");
+      visible: bind template.should-relink;
+      wrap: true;
+      xalign: 0;
+      wrap-mode: word;
+      justify: left;
+      vexpand: false;
+      valign: start;
+      hexpand: true;
+      halign: start;
+    }
   };
 
   default-response: "close";
@@ -42,5 +55,6 @@ template $FlErrorDialog: Adw.AlertDialog {
   responses [
     close: _("Close"),
     report: _("Report") suggested,
+    relink: _("Relink") suggested,
   ]
 }
