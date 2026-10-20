@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Don't panic when setting up the database failed.
+- Channels were not listed in the channel list after their first message was received, until Flare was restarted.
 
 ## [0.22.6] - 2026-10-15
 
