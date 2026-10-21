@@ -63,22 +63,7 @@ This project follows [GNOME's Code of Conduct](https://conduct.gnome.org/).
 
 ## Security
 
-To my knowledge, most data (see below) this application uses (contacts, linking credentials, ...) are stored encrypted in `~/.local/share/flare` (path will be different in Flatpaks). Messages sent and received by this application are stored equivalently.
+To my knowledge, all data this application uses (messages, contacts, linking credentials, ...) are stored encrypted in `~/.local/share/flare/` (for Flatpak, this is `~/.var/app/de.schmidhuberj.Flare/`; may be different depending on the distribution and your settings).
+This application stores data using sqlite3 together with sqlcipher. The passphrase for the encryption is stored and retrieved using [libsecret](https://crates.io/crates/libsecret).
 
 Even though things are encrypted, I do not guarantee for the security of your data. This application will probably worsen the security compared to official Signal products. Use this application with care when handling sensitive data.
-
-### Encrypted
-
-- Linking credentials
-- Contact and group details
-- Message contents
-
-### Not Encrypted
-
-- Number of contacts and groups
-- Number of messages in a chat (but without information on what specific chat; does not only include "visible" messages but also messages to synchronize between clients)
-- Message timestamps
-
-### More detailed notes on encryption
-
-This application stores data using [sled](https://crates.io/crates/sled) using [matrix-sdk-store-encryption](https://crates.io/crates/matrix-sdk-store-encryption) encryption. The passphrase for the encryption is stored and retrieved using [libsecret](https://crates.io/crates/libsecret).
