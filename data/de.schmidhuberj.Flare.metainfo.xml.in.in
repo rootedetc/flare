@@ -39,6 +39,11 @@
   </description>
 
   <releases>
+    <release version="0.22.7" date="2026-10-21">
+      <description translate="no">
+        <p>Added</p> <ul> <li>Suggest to relink on certain errors (e.g. the device was unlinked by Signal due to no usage).</li> </ul> <p>Fixed</p> <ul> <li>Don't panic when setting up the database failed.</li> <li>Channels were not listed in the channel list after their first message was received, until Flare was restarted.</li> <li>Potentially fixed touch-scrolling over pictures opening the picture.</li> </ul>
+      </description>
+    </release>
     <release version="0.22.6" date="2026-10-15">
       <description translate="no">
         <p>HOTFIX</p> <ul> <li>Fixed sending messages failing due to websocket errors. This also includes starting Flare sometimes failing.</li> </ul>

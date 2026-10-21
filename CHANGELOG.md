@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.7] - 2026-10-21
+
 ### Added
 
 - Suggest to relink on certain errors (e.g. the device was unlinked by Signal due to no usage).
@@ -1024,7 +1026,8 @@ Note: The release process for this release failed; this version was re-released 
 - Fixed cargo clippy.
 - Updated presage to official repository.
 
-[Unreleased]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.6...master
+[Unreleased]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.7...master
+[0.22.7]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.6...0.22.7
 [0.22.6]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.5...0.22.6
 [0.22.5]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.4...0.22.5
 [0.22.4]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.3...0.22.4
