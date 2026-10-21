@@ -3,6 +3,7 @@ use crate::prelude::*;
 use crate::ApplicationError;
 
 const REPORT: &str = "report";
+const RELINK: &str = "relink";
 
 glib::wrapper! {
     /// The dialog that shows that an error happened.
@@ -20,9 +21,15 @@ impl ErrorDialog {
             .property("body", error.to_string())
             .property("secondary-error", error.more_information())
             .property("should-report", error.should_report())
+            .property("should-relink", error.should_relink())
             .property("window", parent)
             .build();
-        s.set_response_enabled(REPORT, error.should_report());
+        if !error.should_report() {
+            s.remove_response(REPORT);
+        }
+        if !error.should_relink() {
+            s.remove_response(RELINK);
+        }
         s
     }
 }
@@ -43,6 +50,8 @@ pub mod imp {
         secondary_error: RefCell<Option<String>>,
         #[property(get, construct_only, set)]
         should_report: Cell<bool>,
+        #[property(get, construct_only, set)]
+        should_relink: Cell<bool>,
         #[property(get, set, construct_only, type = Window)]
         window: RefCell<Option<Window>>,
     }
@@ -60,6 +69,8 @@ pub mod imp {
                     None::<&gio::Cancellable>,
                     |_| {},
                 );
+            } else if response == super::RELINK {
+                let _ = WidgetExt::activate_action(&self.obj().window(), "win.unlink", None);
             }
         }
     }

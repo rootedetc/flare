@@ -236,20 +236,26 @@ impl Manager {
                     local
                         .run_until(async move {
                             log::trace!("Setting up the config store");
-                            let config_store = config_store(&p)
-                                .await
-                                .expect("Failed to set up config store");
-
-                            log::trace!("Setting up the manager");
-                            let manager =
-                                fmanager::Manager::new(config_store, client_sender.clone());
-                            if let Err(e) = manager.receive().await {
-                                log::error!(
-                                    "Got an error within the receive loop of the manager: {}",
-                                    e
-                                );
-                                client_sender.error(e).await;
+                            match config_store(&p).await {
+                                Ok(config_store) => {
+                                    log::trace!("Setting up the manager");
+                                    let manager =
+                                        fmanager::Manager::new(config_store, client_sender.clone());
+                                    if let Err(e) = manager.receive().await {
+                                        log::error!(
+                                            "Got an error within the receive loop of the manager: {}",
+                                            e
+                                        );
+                                        client_sender.error(e).await;
+                                    }
+                                }
+                                Err(e) => {
+                                    log::error!("Got an error setting up the config store: {}", e);
+                                    // XXX: Ugly wrapping the ApplicationError into a ftypes::Error, just to be wrapped in an ApplicationError later on.
+                                    client_sender.error(ftypes::Error::new_with_source(ftypes::ErrorKind::Database, Box::new(e))).await;
+                                }
                             }
+
                         })
                         .await;
                 });

@@ -120,4 +120,13 @@ impl ApplicationError {
             ApplicationError::Backend(e) => e.action_required() == ErrorActionRequired::Report,
         }
     }
+
+    pub fn should_relink(&self) -> bool {
+        match self {
+            ApplicationError::Backend(e) => e.action_required() == ErrorActionRequired::Relink,
+            _ => false,
+        }
+    }
 }
+
+impl std::error::Error for ApplicationError {}
