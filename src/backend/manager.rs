@@ -683,11 +683,17 @@ impl Manager {
         // TODO: Error handling.
         let threads = self.channels().await.expect("Failed to query threads");
 
-        let channels: HashMap<_, _> = threads
+        // Note: Some channels may already been known, if messages
+        // are received from them before channels are initialized
+        // (before the queue-empty signal).
+        let unknown_threads = threads
             .into_iter()
+            .filter(|t| !self.imp().channels.borrow().contains_key(&t.id()));
+
+        let channels: HashMap<_, _> = unknown_threads
             .map(|t| (t.id(), Channel::from_ftypes(t, self)))
             .collect();
-        *self.imp().channels.borrow_mut() = channels.clone();
+        self.imp().channels.borrow_mut().extend(channels.clone());
 
         let mut fut = vec![];
 
