@@ -16,7 +16,7 @@ template $FlAttachmentImage: $FlAttachmentBase {
       };
 
       GestureClick {
-        pressed => $open() swapped;
+        released => $open() swapped;
       }
 
       height-request: bind $resize_height(

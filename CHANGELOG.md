@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Don't panic when setting up the database failed.
 - Channels were not listed in the channel list after their first message was received, until Flare was restarted.
+- Potentially fixed touch-scrolling over pictures opening the picture.
 
 ## [0.22.6] - 2026-10-15
 
