@@ -63,4 +63,7 @@ ignore = [
     "RUSTSEC-2025-0141", # Unmaintained "bincode"; cannot do much about it, and we only (transitively) use an old version that is considered complete.
     "RUSTSEC-2023-0089", # Unmaintained "atomic-polyfill"; can't do much about it right now.
     "RUSTSEC-2026-0173", # Unmaintained "proc-macro-error2"; can't do much about it right now.
+    "RUSTSEC-2026-0370", # Unmaintained "zvariant_derive", but used by oo7.
+    "RUSTSEC-2026-0371", # Unmaintained "zbus_names", but used by oo7.
+    "RUSTSEC-2026-0372", # Unmaintained "zvariant", but used by oo7.
 ]
