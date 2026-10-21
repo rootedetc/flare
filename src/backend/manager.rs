@@ -297,10 +297,17 @@ impl Manager {
             message.set_pending(pending);
 
             let channel = message.channel();
+
             channel
                 .new_message(message)
                 .await
                 .expect("Failed to add message to the channel");
+
+            // Emit channels if this is the first message (channels that already had messages were already emitted when initialized or earlier on their first message).
+            let first_message_in_timeline = channel.timeline().n_items() == 1;
+            if first_message_in_timeline {
+                self.emit_by_name::<()>("channel", &[&channel]);
+            }
         } else if let Some(msg) = message.as_amendment_message() {
             log::trace!("Message is an amendment message");
             // TODO: Error?
