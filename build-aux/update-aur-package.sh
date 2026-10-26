@@ -26,8 +26,8 @@ echo "Updating AUR to version ${version}..."
 # update version
 sed -i "s/pkgver=.*/pkgver=${version}/" ./PKGBUILD
 
-# new version: reset pkgrel to 0
-sed -i "s/pkgrel=.*/pkgrel=0/" ./PKGBUILD
+# new version: reset pkgrel to 1
+sed -i "s/pkgrel=.*/pkgrel=1/" ./PKGBUILD
 
 # update shasums
 sha256sum="$(curl -s -L "https://gitlab.com/schmiddi-on-mobile/flare/-/archive/${version}/flare-${version}.tar.gz" -o "flare-${version}.tar.gz" && sha256sum "flare-${version}.tar.gz" | sed 's/\ .*//' && rm "flare-${version}.tar.gz")"
