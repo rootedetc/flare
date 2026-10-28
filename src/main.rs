@@ -110,12 +110,17 @@ fn main() {
 fn build_ui(app: &adw::Application) {
     let settings = Settings::new(BASE_ID);
     let window = crate::gui::Window::new(app);
+    let run_in_background = settings.boolean("run-in-background");
+    let is_service = app.flags() & ApplicationFlags::IS_SERVICE == ApplicationFlags::IS_SERVICE;
     settings
         .bind("run-in-background", &window, "hide-on-close")
         .flags(SettingsBindFlags::GET)
         .build();
     init_icons(&<crate::gui::Window as RootExt>::display(&window));
     app.connect_activate(move |_| {
+        if is_service && run_in_background {
+            return;
+        }
         window.present();
     });
 }
