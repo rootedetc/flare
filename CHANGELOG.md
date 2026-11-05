@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### HOTFIX
+
+- Fixed attachment uploading failing.
+
+### Fixed
+
+- Fixed automatic startup on boot opening the window instead of running in the background, for some systems.
+
 ## [0.22.7] - 2026-10-21
 
 ### Added
