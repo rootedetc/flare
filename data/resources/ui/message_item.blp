@@ -248,6 +248,20 @@ template $FlMessageItem: $ContextMenuBin {
             visible: bind template.message as <$FlMessage>.is-unsupported;
           }
 
+          Box {
+            spacing: 6;
+            halign: start;
+            visible: bind template.message as <$FlMessage>.is-call;
+
+            Image {
+              icon-name: bind template.message as <$FlMessage>.call-icon;
+            }
+
+            Label {
+              label: bind template.message as <$FlMessage>.call-label;
+            }
+          }
+
           Label {
             ellipsize: end;
             lines: 2;

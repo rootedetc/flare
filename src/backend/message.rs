@@ -382,6 +382,9 @@ mod imp {
         #[property(name = "reactions", get = Self::reactions, type = String, default = Some(""))]
         #[property(name = "has-reactions", get = Self::has_reactions, type = bool)]
         #[property(name = "is-unsupported", get = Self::is_unsupported, type = bool)]
+        #[property(name = "is-call", get = |s: &Self| s.call_label().is_some(), type = bool)]
+        #[property(name = "call-label", get = |s: &Self| s.call_label().unwrap_or_default(), type = String)]
+        #[property(name = "call-icon", get = Self::call_icon, type = String)]
         #[property(name = "is-deleted", get = Self::is_deleted, type = bool)]
         #[property(name = "is-edited", get = Self::is_edited, type = bool)]
         #[property(name = "has-delivery-receipt", get = |s: &Self| s.obj().inner().has_delivery_receipt(), type = bool)]
@@ -431,8 +434,55 @@ mod imp {
         fn is_unsupported(&self) -> bool {
             !matches!(
                 self.obj().inner().content.inner,
-                ftypes::MainMessageContent::Text(_) | ftypes::MainMessageContent::Deleted
+                ftypes::MainMessageContent::Text(_)
+                    | ftypes::MainMessageContent::Deleted
+                    | ftypes::MainMessageContent::Call(_)
             )
+        }
+
+        fn call(&self) -> Option<ftypes::CallMessage> {
+            match self.obj().inner().content.inner {
+                ftypes::MainMessageContent::Call(call) => Some(call),
+                _ => None,
+            }
+        }
+
+        fn call_label(&self) -> Option<String> {
+            use ftypes::CallDirection::{Incoming, Outgoing};
+            use ftypes::CallOutcome::{Accepted, NotAccepted};
+            use ftypes::CallType::{Audio, Video};
+            let call = self.call()?;
+            let label = match (call.direction, call.outcome, call.call_type) {
+                (Incoming, Some(Accepted) | None, Audio) => {
+                    gettextrs::gettext("Incoming voice call")
+                }
+                (Incoming, Some(Accepted) | None, Video) => {
+                    gettextrs::gettext("Incoming video call")
+                }
+                (Incoming, Some(NotAccepted), Audio) => gettextrs::gettext("Missed voice call"),
+                (Incoming, Some(NotAccepted), Video) => gettextrs::gettext("Missed video call"),
+                (Outgoing, Some(Accepted) | None, Audio) => {
+                    gettextrs::gettext("Outgoing voice call")
+                }
+                (Outgoing, Some(Accepted) | None, Video) => {
+                    gettextrs::gettext("Outgoing video call")
+                }
+                (Outgoing, Some(NotAccepted), Audio) => gettextrs::gettext("Unanswered voice call"),
+                (Outgoing, Some(NotAccepted), Video) => gettextrs::gettext("Unanswered video call"),
+            };
+            Some(label)
+        }
+
+        fn call_icon(&self) -> String {
+            use ftypes::{CallDirection, CallOutcome};
+            match self.call().map(|call| (call.direction, call.outcome)) {
+                Some((CallDirection::Incoming, Some(CallOutcome::NotAccepted))) => {
+                    "call-missed-symbolic"
+                }
+                Some((CallDirection::Incoming, _)) => "call-incoming-symbolic",
+                _ => "call-outgoing-symbolic",
+            }
+            .to_owned()
         }
 
         fn is_deleted(&self) -> bool {
@@ -445,7 +495,9 @@ mod imp {
 
         fn textual_description(&self) -> Option<String> {
             let obj = self.obj();
-            if let Some(body) = obj.body()
+            if let Some(label) = self.call_label() {
+                Some(label)
+            } else if let Some(body) = obj.body()
                 && !body.is_empty()
             {
                 body.lines().next().map(|s| s.to_owned())

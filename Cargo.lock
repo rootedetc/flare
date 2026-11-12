@@ -1442,7 +1442,7 @@ dependencies = [
 [[package]]
 name = "flare-manager"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/flare-backend.git?rev=437792054ed729082fe2b45c0920f19ec35a541c#437792054ed729082fe2b45c0920f19ec35a541c"
+source = "git+https://gitlab.com/schmiddi-on-mobile/flare-backend.git?rev=93a6331dd6a488ae9c4f1af3f08a5402d110dee6#93a6331dd6a488ae9c4f1af3f08a5402d110dee6"
 dependencies = [
  "chrono",
  "flare-types",
@@ -1459,7 +1459,7 @@ dependencies = [
 [[package]]
 name = "flare-store"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/flare-backend.git?rev=437792054ed729082fe2b45c0920f19ec35a541c#437792054ed729082fe2b45c0920f19ec35a541c"
+source = "git+https://gitlab.com/schmiddi-on-mobile/flare-backend.git?rev=93a6331dd6a488ae9c4f1af3f08a5402d110dee6#93a6331dd6a488ae9c4f1af3f08a5402d110dee6"
 dependencies = [
  "async-stream",
  "chrono",
@@ -1474,7 +1474,7 @@ dependencies = [
 [[package]]
 name = "flare-types"
 version = "0.1.0"
-source = "git+https://gitlab.com/schmiddi-on-mobile/flare-backend.git?rev=437792054ed729082fe2b45c0920f19ec35a541c#437792054ed729082fe2b45c0920f19ec35a541c"
+source = "git+https://gitlab.com/schmiddi-on-mobile/flare-backend.git?rev=93a6331dd6a488ae9c4f1af3f08a5402d110dee6#93a6331dd6a488ae9c4f1af3f08a5402d110dee6"
 dependencies = [
  "chrono",
  "futures",
@@ -3910,7 +3910,7 @@ checksum = "925383efa346730478fb4838dbe9137d2a47675ad789c546d150a6e1dd4ab31c"
 [[package]]
 name = "presage"
 version = "0.8.0-dev"
-source = "git+https://github.com/whisperfish/presage?rev=4b81740610c301cbd54d95f4dbd4cadd692af95e#4b81740610c301cbd54d95f4dbd4cadd692af95e"
+source = "git+https://github.com/whisperfish/presage?rev=290effe47721332357ba5ec143e1a3630b07c3fe#290effe47721332357ba5ec143e1a3630b07c3fe"
 dependencies = [
  "base64 0.22.1",
  "bytes",
@@ -3937,7 +3937,7 @@ dependencies = [
 [[package]]
 name = "presage-store-sqlite"
 version = "0.8.0-dev"
-source = "git+https://github.com/whisperfish/presage?rev=4b81740610c301cbd54d95f4dbd4cadd692af95e#4b81740610c301cbd54d95f4dbd4cadd692af95e"
+source = "git+https://github.com/whisperfish/presage?rev=290effe47721332357ba5ec143e1a3630b07c3fe#290effe47721332357ba5ec143e1a3630b07c3fe"
 dependencies = [
  "async-trait",
  "bytes",
