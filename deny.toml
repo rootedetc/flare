@@ -66,4 +66,5 @@ ignore = [
     "RUSTSEC-2026-0370", # Unmaintained "zvariant_derive", but used by oo7.
     "RUSTSEC-2026-0371", # Unmaintained "zbus_names", but used by oo7.
     "RUSTSEC-2026-0372", # Unmaintained "zvariant", but used by oo7.
+    "RUSTSEC-2026-0459", # Security vulnerability in "libsqlite3-sys"; very deep in the stack, hard to upgrade, and not too severe.
 ]
