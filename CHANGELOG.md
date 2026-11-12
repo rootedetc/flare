@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Call messages are now displayed in the timeline.
+
 ## [0.22.8] - 2026-11-05
 
 ### HOTFIX
