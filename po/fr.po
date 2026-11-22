@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-07-23 19:23+0200\n"
-"PO-Revision-Date: 2026-09-05 05:51+0000\n"
-"Last-Translator: Jef Roelandt <roelandt.jef@plaws.fr>\n"
+"PO-Revision-Date: 2026-11-23 21:51+0000\n"
+"Last-Translator: Ivaylo Vasilev <olyavi@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/flare/fr/>\n"
 "Language: fr\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.9.1.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 #: data/resources/ui/channel_info_dialog.blp:54
 #: data/resources/ui/setup_window.blp:381
@@ -243,7 +243,7 @@ msgstr "Reçu"
 
 #: data/resources/ui/message_info_dialog.blp:83
 msgid "No Receipts Yet"
-msgstr ""
+msgstr "Pas encore de reçus"
 
 #: data/resources/ui/message_info_dialog.blp:92
 #, fuzzy
@@ -641,14 +641,18 @@ msgid ""
 "many. For a full list of bugs, visit the <a href=\"https://gitlab.com/"
 "schmiddi-on-mobile/flare/-/issues/?label_name%5B%5D=bug\">issue tracker</a>."
 msgstr ""
-"Assurez-vous de ne pas envoyer de messages pendant que d’autres sont en "
-"cours de réception par Flare, pour que toutes les informations requises "
-"soient reçues (cet inconvénient est en cours de résolution). En outre, "
-"écrire à des contacts desquels vous n’avez pas encore reçu de messages peut "
-"créer des limitations. Assurez-vous de recevoir un message d’un contact "
-"avant d’en envoyer trop. Pour une liste complète des bogues, référez-vous au "
-"<a href=\"https://gitlab.com/schmiddi-on-mobile/flare/-/issues/ ?"
-"label_name%5B%5D=bug\">fil des signalements</a>."
+"À cause d’un bug, la plupart des contacts synchronisés s’affichent sous le "
+"nom « Contact inconnu » ou uniquement avec leur numéro de téléphone. Après "
+"avoir reçu des messages de ces contacts et redémarré l’application, leur nom "
+"devrait apparaître. Toutefois, leur nom risque de disparaître avec le temps "
+"si vous n’échangez pas régulièrement de messages avec eux. Par ailleurs, "
+"envoyer des messages à des contacts dont vous n’avez encore reçu aucun "
+"message peut entraîner une limitation du débit. Veillez recevoir au moins un "
+"message d’un contact avant de lui en envoyer trop. Pour consulter la liste "
+"complète des bugs, rendez-vous sur le <a href=\"https://gitlab.com/schmiddi-"
+"on-mobile/flare/-/issues/?label_name%5B%5D=bug\">suivi des problèmes</a>. <a "
+"href=\"https://gitlab.com/schmiddi-on-mobile/flare/-/issues/"
+"?label_name%5B%5D=bug\">fil des signalements</a>."
 
 #: data/resources/ui/setup_window.blp:540
 msgid "Contact"
@@ -1028,7 +1032,7 @@ msgstr "Chargement des messages depuis : {date}"
 
 #: src/gui/window.rs:788
 msgid "Preparing to receive messages"
-msgstr ""
+msgstr "Préparation à la réception des messages"
 
 #. Translators: Flare summary in metainfo.
 #: data/de.schmidhuberj.Flare.desktop.in.in:5
