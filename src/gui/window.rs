@@ -808,7 +808,7 @@ pub mod imp {
             }
 
             if !self.obj().hides_on_close() {
-                gspawn!(clone!(
+                glib::MainContext::default().block_on(clone!(
                     #[strong(rename_to = manager)]
                     self.obj().manager(),
                     async move {
