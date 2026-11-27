@@ -889,15 +889,6 @@ impl Manager {
         self.internal().own_account_id()
     }
 
-    pub async fn request_contacts_sync(&self) -> Result<(), ApplicationError> {
-        log::trace!("Requesting contacts sync",);
-        let internal = self.internal();
-        tspawn!(async move { internal.request_contacts_sync().await })
-            .await
-            .expect("Failed to spawn tokio");
-        Ok(())
-    }
-
     pub async fn link_secondary(&self, url: Url) -> Result<(), ftypes::Error> {
         log::trace!("`Manager::link_secondary` start");
         let internal = self.internal();

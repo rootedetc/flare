@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Threads not showing up if their last message was a reaction, receipt, or similar.
 - Rare segfaults on shutdown.
 
+### Removed
+
+- Menu option to synchronize contacts; this should now be synchronized on demand.
+
 ## [0.22.8] - 2026-11-05
 
 ### HOTFIX
