@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Call messages are now displayed in the timeline.
 
+### Fixed
+
+- Threads not showing up if their last message was a reaction, receipt, or similar.
+- Rare segfaults on shutdown.
+
 ## [0.22.8] - 2026-11-05
 
 ### HOTFIX

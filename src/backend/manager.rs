@@ -686,9 +686,13 @@ impl Manager {
         // Note: Some channels may already been known, if messages
         // are received from them before channels are initialized
         // (before the queue-empty signal).
-        let unknown_threads = threads
-            .into_iter()
-            .filter(|t| !self.imp().channels.borrow().contains_key(&t.id()));
+        let unknown_threads = threads.into_iter().filter(|t| {
+            self.imp()
+                .channels
+                .borrow()
+                .get(&t.id())
+                .is_none_or(|c| c.timeline().n_items() == 0)
+        });
 
         let channels: HashMap<_, _> = unknown_threads
             .map(|t| (t.id(), Channel::from_ftypes(t, self)))
