@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Threads not showing up if their last message was a reaction, receipt, or similar.
 - Rare segfaults on shutdown.
+- Bug where the message list did not scroll down when sending a longer message.
 
 ### Removed
 

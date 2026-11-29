@@ -58,6 +58,15 @@ impl ChannelMessages {
                 }
             }
         ));
+        adj.connect_page_size_notify(clone!(
+            #[weak(rename_to = s)]
+            self,
+            move |_adj| {
+                if s.sticky() {
+                    s.scroll_down();
+                }
+            }
+        ));
         adj.connect_changed(clone!(
             #[weak(rename_to = s)]
             self,
