@@ -552,6 +552,54 @@ template $FlSetupWindow: Adw.Dialog {
             }
           };
         }
+
+        Adw.NavigationPage page_error {
+          title: _("Error");
+          tag: "error";
+          can-pop: false;
+
+          child: Adw.ToolbarView {
+            [top]
+            Adw.HeaderBar {
+              title-widget: Adw.WindowTitle {
+                title: _("Error");
+              };
+            }
+
+            [bottom]
+            Adw.Bin {
+              styles [
+                "toolbar",
+              ]
+
+              hexpand: true;
+
+              Gtk.Button {
+                styles [
+                  "suggested-action",
+                ]
+
+                label: _("Close");
+                hexpand: true;
+                halign: end;
+                clicked => $handle_finished_close() swapped;
+              }
+            }
+
+            Adw.Bin {
+              margin-top: 12;
+              margin-bottom: 12;
+              margin-start: 12;
+              margin-end: 12;
+
+              Gtk.Label {
+                label: _("Flare failed to set up this device. Please report this issue and try again.");
+                wrap: true;
+                xalign: 0;
+              }
+            }
+          };
+        }
       }
     };
   }
