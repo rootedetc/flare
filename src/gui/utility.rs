@@ -63,6 +63,12 @@ impl Utility {
     }
 
     #[template_callback]
+    fn is_signal_captcha(s: Option<String>) -> bool {
+        s.map(|s| s.starts_with("signalcaptcha://"))
+            .unwrap_or_default()
+    }
+
+    #[template_callback]
     pub(crate) fn single_line(s: Option<String>) -> Option<String> {
         s.and_then(|s| s.lines().next().map(|s| s.to_owned()))
     }

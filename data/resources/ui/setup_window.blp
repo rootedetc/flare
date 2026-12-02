@@ -350,7 +350,10 @@ template $FlSetupWindow: Adw.Dialog {
                 label: _("Continue");
                 hexpand: true;
                 halign: end;
-                sensitive: bind $is_phone_number(entry_phone_number.text) as <bool>;
+                sensitive: bind $and(
+                  $is_phone_number(entry_phone_number.text) as <bool>,
+                  $is_signal_captcha(entry_captch.text) as <bool>
+                ) as <bool>;
                 clicked => $handle_primary_decision_confirm() swapped;
               }
             }
@@ -365,7 +368,7 @@ template $FlSetupWindow: Adw.Dialog {
 
               Gtk.Label {
                 label: _(
-                  "For registering as a primary device, Flare will need your phone number and a completion of the captcha. Please give the phone number in international E.164-format, including the leading \"+\" and country code. The captcha can be completed <a href=\"https://signalcaptchas.org/registration/generate.html\">here</a>, afterwards copy the \"Open Signal\" link and paste it into the below field. Note that this captcha is only valid for about one minute, so please proceed fast."
+                  "For registering as a primary device, Flare will need your phone number and a completion of the captcha. Please give the phone number in international E.164-format, including the leading \"+\" and country code. The captcha can be completed <a href=\"https://signalcaptchas.org/registration/generate.html\">here</a>, afterwards copy the \"Open Signal\" link (starting with \"signalcaptcha://\") and paste it into the below field. Note that this captcha is only valid for about one minute, so please proceed fast."
                 );
                 wrap: true;
                 xalign: 0;
