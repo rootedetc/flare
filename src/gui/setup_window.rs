@@ -26,6 +26,10 @@ impl SetupWindow {
     pub fn handle_setup_result(&self, result: &mut SetupResult) {
         self.imp().handle_setup_result(result)
     }
+
+    pub fn abort(&self) {
+        self.imp().abort()
+    }
 }
 
 fn servers() -> Vec<Server> {
@@ -90,6 +94,8 @@ pub mod imp {
         page_primary_confirm: TemplateChild<adw::NavigationPage>,
         #[template_child]
         page_finished: TemplateChild<adw::NavigationPage>,
+        #[template_child]
+        page_error: TemplateChild<adw::NavigationPage>,
 
         #[template_child]
         entry_device_name: TemplateChild<adw::EntryRow>,
@@ -235,6 +241,10 @@ pub mod imp {
         #[template_callback]
         fn handle_finished_close(&self) {
             self.obj().close();
+        }
+
+        pub(super) fn abort(&self) {
+            self.content.replace(&[self.page_error.get()]);
         }
 
         pub(super) fn handle_setup_result(&self, result: &mut SetupResult) {

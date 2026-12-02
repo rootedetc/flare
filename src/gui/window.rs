@@ -148,6 +148,8 @@ pub mod imp {
 
         pub(super) settings: gio::Settings,
 
+        setup_window: RefCell<Option<SetupWindow>>,
+
         #[property(get, set, type = Manager)]
         manager: RefCell<Option<Manager>>,
     }
@@ -163,6 +165,7 @@ pub mod imp {
                 channel_messages: Default::default(),
                 new_channel_dialog: Default::default(),
                 manager: Default::default(),
+                setup_window: Default::default(),
                 settings: Settings::new(BASE_ID),
             }
         }
@@ -673,8 +676,6 @@ pub mod imp {
                     obj.imp().setup_linked_devices_action();
                     obj.imp().setup_active_window_handler();
 
-                    let setup_window: RefCell<Option<SetupWindow>> = RefCell::default();
-
                     manager.connect_local(
                         "setup-result",
                         false,
@@ -683,8 +684,6 @@ pub mod imp {
                             obj,
                             #[weak]
                             manager,
-                            #[strong]
-                            setup_window,
                             #[upgrade_or_default]
                             move |r| {
                                 // r[0] is the manager
@@ -692,7 +691,7 @@ pub mod imp {
                                     .get::<BoxedAnyObject>()
                                     .expect("Setup-Result to be BoxedAnyObject");
                                 let result: &mut SetupResult = &mut result.borrow_mut();
-                                let mut setup_window = setup_window.borrow_mut();
+                                let mut setup_window = obj.imp().setup_window.borrow_mut();
 
                                 if !matches!(result, SetupResult::Finished)
                                     || setup_window.is_some()
@@ -727,6 +726,10 @@ pub mod imp {
 
                                 let dialog = ErrorDialog::new(error, &obj);
                                 dialog.present(Some(&obj));
+
+                                if let Some(setup_window) = &*obj.imp().setup_window.borrow() {
+                                    setup_window.abort();
+                                }
 
                                 None
                             }
