@@ -39,6 +39,11 @@
   </description>
 
   <releases>
+    <release version="0.23.0" date="2026-12-11">
+      <description translate="no">
+        <p>Added</p> <ul> <li>Call messages are now displayed in the timeline.</li> <li>Delivery receipts are now sent.</li> <li>Discard messages from blocked contacts and groups.</li> </ul> <p>Fixed</p> <ul> <li>Threads not showing up if their last message was a reaction, receipt, or similar.</li> <li>Rare segfaults on shutdown.</li> <li>Bug where the message list did not scroll down when sending a longer message.</li> <li>Setup window not responding when an error happened during setup; now an error page is shown.</li> <li>Require the captcha field when registering as a primary device.</li> <li>Contact and group avatars not updating when someone changes their avatar.</li> <li>Very long messages not sending correctly, and only receiving partially.</li> <li>Contacts synchronization should work reliably again.</li> <li>Potential fix for slow pagination through the message list.</li> </ul> <p>Removed</p> <ul> <li>Menu option to synchronize contacts; this should now be synchronized on demand.</li> </ul>
+      </description>
+    </release>
     <release version="0.22.8" date="2026-11-05">
       <description translate="no">
         <p>HOTFIX</p> <ul> <li>Fixed attachment uploading failing.</li> </ul> <p>Fixed</p> <ul> <li>Fixed automatic startup on boot opening the window instead of running in the background, for some systems.</li> </ul>
