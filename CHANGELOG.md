@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Call messages are now displayed in the timeline.
+- Delivery receipts are now sent.
+- Discard messages from blocked contacts and groups.
 
 ### Fixed
 
@@ -17,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bug where the message list did not scroll down when sending a longer message.
 - Setup window not responding when an error happened during setup; now an error page is shown.
 - Require the captcha field when registering as a primary device.
+- Contact and group avatars not updating when someone changes their avatar.
+- Very long messages not sending correctly, and only receiving partially.
+- Contacts synchronization should work reliably again.
+- Potential fix for slow pagination through the message list.
 
 ### Removed
 
