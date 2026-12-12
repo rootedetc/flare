@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.23.1] - 2026-12-12
+
 ### HOTFIX
 
 - Fixed loading messages of some threads infinitely stalling the application.
@@ -1064,7 +1066,8 @@ Note: The release process for this release failed; this version was re-released 
 - Fixed cargo clippy.
 - Updated presage to official repository.
 
-[Unreleased]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.23.0...master
+[Unreleased]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.23.1...master
+[0.23.1]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.23.0...0.23.1
 [0.23.0]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.8...0.23.0
 [0.22.8]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.7...0.22.8
 [0.22.7]: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.6...0.22.7
