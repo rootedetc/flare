@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: flare\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-07-23 19:23+0200\n"
-"PO-Revision-Date: 2025-10-25 10:02+0000\n"
-"Last-Translator: Sabri Ünal <yakushabb@gmail.com>\n"
+"PO-Revision-Date: 2026-12-17 10:01+0000\n"
+"Last-Translator: okdfakfjdaşf akdfjdksfjsd "
+"<fadjfkdjw@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/schmiddi-on-"
 "mobile/flare/tr/>\n"
 "Language: tr\n"
@@ -17,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.14.1-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: data/resources/ui/channel_info_dialog.blp:54
 #: data/resources/ui/setup_window.blp:381
@@ -241,7 +242,7 @@ msgstr ""
 #. Translators: i.e. delivering a message.
 #: data/resources/ui/message_info_dialog.blp:72
 msgid "Delivered"
-msgstr ""
+msgstr "İletildi"
 
 #: data/resources/ui/message_info_dialog.blp:83
 msgid "No Receipts Yet"
@@ -258,7 +259,7 @@ msgstr ""
 
 #: data/resources/ui/message_item.blp:13
 msgid "Reply"
-msgstr "Cevapla"
+msgstr "Yanıtla"
 
 #: data/resources/ui/message_item.blp:20
 msgid "Delete"
@@ -277,18 +278,18 @@ msgid "Open with…"
 msgstr "Birlikte Aç…"
 
 #: data/resources/ui/message_item.blp:82
-#, fuzzy
 msgid "Sending this message failed"
 msgstr "İleti gönderilemedi."
 
 #: data/resources/ui/message_item.blp:291
+#, fuzzy
 msgid "Sent a message type that is currently not supported by Flare"
-msgstr ""
+msgstr "Flare'in henüz desteklemediği bir mesaj türü gönderilmiş"
 
 #: data/resources/ui/message_item.blp:306
 #, fuzzy
 msgid "Message was deleted"
-msgstr "İleti Depolama"
+msgstr "Silinen ileti"
 
 #: data/resources/ui/new_channel_dialog.blp:13
 msgid "New Chat"
@@ -358,7 +359,7 @@ msgstr "Bildirim Gönder"
 
 #: data/resources/ui/preferences_window.blp:39
 msgid "Send Notifications on Reactions"
-msgstr "Tepkiler Hakkında Bildirim Gönder"
+msgstr "Alınan tepkiler için bildirim gönder"
 
 #: data/resources/ui/preferences_window.blp:44
 msgid "Background Notifications"
@@ -366,7 +367,7 @@ msgstr "Arka Plan Bildirimleri"
 
 #: data/resources/ui/preferences_window.blp:45
 msgid "Fetch notifications while the app is closed"
-msgstr "Uygulama kapalıyken bildirimleri al"
+msgstr "Uygulama kapalıyken de bildirimleri almaya devam et"
 
 #: data/resources/ui/preferences_window.blp:52
 msgid "Mobile Compatibility"
@@ -379,7 +380,7 @@ msgid ""
 "useful on desktop devices."
 msgstr ""
 "Dokunmatik ve mobil aygıtlarda daha iyi deneyim için bu seçenekler "
-"değiştirilebilir. Bu tercihlerin öntanımlı değerleri, masaüstü aygıtlarda "
+"değiştirilebilir. Bu tercihlerin ön tanımlı değerleri, masaüstü aygıtlarda "
 "kullanışlı olacak şekilde seçilmiştir."
 
 #: data/resources/ui/preferences_window.blp:58
@@ -394,7 +395,7 @@ msgstr ""
 
 #: data/resources/ui/preferences_window.blp:63
 msgid "Press “Enter” to Send Message"
-msgstr "İletiyi göndermek için “Enter” tuşuna basın"
+msgstr "İletiyi göndermek için “Enter” tuşu kullanılsın"
 
 #: data/resources/ui/preferences_window.blp:65
 msgid ""
