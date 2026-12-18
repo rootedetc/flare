@@ -1,0 +1,32 @@
+[package]
+name = "flare-gpui"
+description = "Chat with your friends on Signal — GPUI/macOS port"
+authors = ["Julian Schmidhuber <mobile@schmidhuberj.de>"]
+homepage = "https://mobile.schmidhuberj.de/flare"
+repository = "https://github.com/rootedetc/flare"
+license = "AGPL-3.0-only"
+version = "0.23.1"
+edition = "2021"
+
+[dependencies]
+gpui = { git = "https://github.com/zed-industries/gpui", rev = "ae352876787d0f3ec39592b7ba8fc6186eb4700e", features = ["image"] }
+gpui_platform = { git = "https://github.com/zed-industries/gpui", rev = "ae352876787d0f3ec39592b7ba8fc6186eb4700e" }
+
+# Async runtime (uncomment when integrating backend)
+# tokio = { version = "1", features = ["rt", "macros", "rt-multi-thread", "time"] }
+# futures = "0.3"
+
+# Utilities
+anyhow = "1"
+log = "0.4"
+env_logger = "0.11"
+chrono = "0.4"
+uuid = { version = "1", features = ["v4"] }
+
+# Backend — shared with the GTK version (uncomment when ready to integrate)
+# ftypes = { package = "flare-types", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "4d74154409c9a5ea65144b5cbc8d130c63250f51" }
+# fmanager = { package = "flare-manager", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "4d74154409c9a5ea65144b5cbc8d130c63250f51" }
+# fstore = { package = "flare-store", git = "https://gitlab.com/schmiddi-on-mobile/flare-backend.git", rev = "4d74154409c9a5ea65144b5cbc8d130c63250f51" }
+
+# Image handling
+image = "0.25"
