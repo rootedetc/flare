@@ -9,8 +9,8 @@ version = "0.23.1"
 edition = "2021"
 
 [dependencies]
-gpui = { git = "https://github.com/zed-industries/gpui", rev = "ae352876787d0f3ec39592b7ba8fc6186eb4700e", features = ["image"] }
-gpui_platform = { git = "https://github.com/zed-industries/gpui", rev = "ae352876787d0f3ec39592b7ba8fc6186eb4700e" }
+gpui = { git = "https://github.com/zed-industries/gpui", rev = "ae352876787d0f3ec39592b7ba8fc6186eb4700e", features = ["image", "font-kit"] }
+gpui_platform = { git = "https://github.com/zed-industries/gpui", rev = "ae352876787d0f3ec39592b7ba8fc6186eb4700e", features = ["font-kit"] }
 
 # Async runtime
 tokio = { version = "1", features = ["rt", "macros", "rt-multi-thread", "time", "sync"] }
