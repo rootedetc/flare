@@ -1,31 +1,142 @@
 use gpui::{
-    div, prelude::*, px, Context, Entity, FocusHandle, Render, SharedString, Window,
+    div, prelude::*, px, Context, Entity, EventEmitter, FocusHandle, Render, SharedString, Task,
+    Window,
 };
 
+use crate::backend::{BackendEvent, Manager, MemoryStore};
 use crate::models::{Channel, ChannelId};
 use crate::FlareApp;
 
+/// Events emitted by [`ChannelList`] — mirrors the signals of the GTK
+/// `ChannelList` ("channel-selected").
+///
+/// Subscribe with `cx.subscribe(&channel_list, |this, _, event, cx| { ... })`.
+#[derive(Clone, Debug)]
+pub enum ChannelListEvent {
+    /// A channel was selected, either by clicking it or programmatically
+    /// via [`ChannelList::select_channel`].
+    Selected(ChannelId),
+}
+
 /// Sidebar channel list — mirrors `src/gui/channel_list.rs` from the GTK version.
+///
+/// Channels are loaded asynchronously from the backend [`Manager`] and
+/// reloaded automatically whenever the backend broadcasts
+/// [`BackendEvent::ChannelUpdated`] (e.g. new last message, unread count
+/// reset). Clicking a channel updates the visual selection and emits
+/// [`ChannelListEvent::Selected`], so a parent view can wire the selection
+/// to e.g. a `MessageView`.
 pub struct ChannelList {
     app: Entity<FlareApp>,
+    manager: Manager<MemoryStore>,
     channels: Vec<Channel>,
     selected_id: Option<ChannelId>,
     focus_handle: FocusHandle,
+    /// Handle of the backend-event bridge task. Held (not detached) so that
+    /// dropping it — via [`ChannelList::set_manager`] or when this entity is
+    /// released — cancels the bridge.
+    backend_task: Option<Task<()>>,
 }
 
+impl EventEmitter<ChannelListEvent> for ChannelList {}
+
 impl ChannelList {
-    pub fn new(app: Entity<FlareApp>, cx: &mut Context<Self>) -> Self {
-        Self {
+    pub fn new(
+        app: Entity<FlareApp>,
+        manager: Manager<MemoryStore>,
+        cx: &mut Context<Self>,
+    ) -> Self {
+        let mut this = Self {
             app,
-            channels: demo_channels(),
+            manager,
+            channels: Vec::new(),
             selected_id: None,
             focus_handle: cx.focus_handle(),
-        }
+            backend_task: None,
+        };
+        this.refresh(cx);
+        this.start_backend_bridge(cx);
+        this
     }
 
+    /// Replace the backend manager, re-subscribe to its event bus and
+    /// reload the channel list.
+    pub fn set_manager(&mut self, manager: Manager<MemoryStore>, cx: &mut Context<Self>) {
+        self.manager = manager;
+        // Dropping the old task handle cancels the previous bridge.
+        self.backend_task = None;
+        self.start_backend_bridge(cx);
+        self.refresh(cx);
+    }
+
+    /// Reload the channel list from the backend.
+    pub fn refresh(&mut self, cx: &mut Context<Self>) {
+        let manager = self.manager.clone();
+        cx.spawn(async move |this, cx| {
+            match manager.list_channels().await {
+                Ok(channels) => {
+                    log::debug!("Loaded {} channels from the backend", channels.len());
+                    let _ = this.update(cx, |this, cx| {
+                        this.channels = channels;
+                        cx.notify();
+                    });
+                }
+                Err(error) => {
+                    log::error!("Failed to load channels: {error}");
+                }
+            }
+        })
+        .detach();
+    }
+
+    /// The currently loaded channels.
+    pub fn channels(&self) -> &[Channel] {
+        &self.channels
+    }
+
+    /// The currently selected channel, if any.
+    pub fn selected_id(&self) -> Option<ChannelId> {
+        self.selected_id
+    }
+
+    /// Select a channel: updates the visual selection and emits
+    /// [`ChannelListEvent::Selected`].
     pub fn select_channel(&mut self, id: ChannelId, _window: &mut Window, cx: &mut Context<Self>) {
         self.selected_id = Some(id);
+        cx.emit(ChannelListEvent::Selected(id));
         cx.notify();
+    }
+
+    /// Bridge the backend's `std::sync::mpsc` event bus into the GPUI event
+    /// loop (same pattern as `MainWindow`): a blocking thread forwards events
+    /// into a futures channel, and a GPUI task applies them to the UI.
+    /// Channel updates trigger a reload so the list (last message, unread
+    /// badge, ordering) stays in sync with the backend.
+    fn start_backend_bridge(&mut self, cx: &mut Context<Self>) {
+        let backend_rx = self.manager.subscribe();
+        let (tx, mut rx) = futures::channel::mpsc::unbounded::<BackendEvent>();
+        std::thread::spawn(move || {
+            while let Ok(event) = backend_rx.recv() {
+                if tx.unbounded_send(event).is_err() {
+                    break;
+                }
+            }
+        });
+        self.backend_task = Some(cx.spawn(async move |this, cx| {
+            use futures::StreamExt;
+            while let Some(event) = rx.next().await {
+                let alive = this
+                    .update(cx, |this, cx| {
+                        if matches!(event, BackendEvent::ChannelUpdated(_)) {
+                            this.refresh(cx);
+                        }
+                    })
+                    .is_ok();
+                if !alive {
+                    break;
+                }
+            }
+        }));
     }
 }
 
@@ -155,80 +266,4 @@ impl Render for ChannelList {
                     })),
             )
     }
-}
-
-/// Demo data — replace with real backend data.
-fn demo_channels() -> Vec<Channel> {
-    use crate::models::*;
-    use chrono::Utc;
-    use uuid::Uuid;
-
-    vec![
-        Channel {
-            id: Uuid::new_v4(),
-            name: "Alice Smith".into(),
-            avatar_url: None,
-            is_group: false,
-            participants: vec![],
-            last_message: Some(Message {
-                id: Uuid::new_v4(),
-                channel_id: Uuid::new_v4(),
-                sender_id: Uuid::new_v4(),
-                body: "Hey, are we still on for tonight?".into(),
-                timestamp: Utc::now(),
-                is_outgoing: false,
-                status: MessageStatus::Read,
-                attachments: vec![],
-                reply_to: None,
-            }),
-            last_activity: Some(Utc::now()),
-            unread_count: 2,
-            is_muted: false,
-            is_archived: false,
-        },
-        Channel {
-            id: Uuid::new_v4(),
-            name: "Team Standup".into(),
-            avatar_url: None,
-            is_group: true,
-            participants: vec![],
-            last_message: Some(Message {
-                id: Uuid::new_v4(),
-                channel_id: Uuid::new_v4(),
-                sender_id: Uuid::new_v4(),
-                body: "Bob: Shipping the new release today".into(),
-                timestamp: Utc::now(),
-                is_outgoing: false,
-                status: MessageStatus::Read,
-                attachments: vec![],
-                reply_to: None,
-            }),
-            last_activity: Some(Utc::now()),
-            unread_count: 0,
-            is_muted: false,
-            is_archived: false,
-        },
-        Channel {
-            id: Uuid::new_v4(),
-            name: "Mom".into(),
-            avatar_url: None,
-            is_group: false,
-            participants: vec![],
-            last_message: Some(Message {
-                id: Uuid::new_v4(),
-                channel_id: Uuid::new_v4(),
-                sender_id: Uuid::new_v4(),
-                body: "Call me when you get a chance".into(),
-                timestamp: Utc::now(),
-                is_outgoing: false,
-                status: MessageStatus::Delivered,
-                attachments: vec![],
-                reply_to: None,
-            }),
-            last_activity: Some(Utc::now()),
-            unread_count: 1,
-            is_muted: false,
-            is_archived: false,
-        },
-    ]
 }

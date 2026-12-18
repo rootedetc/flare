@@ -1,18 +1,19 @@
 use gpui::{
-    div, prelude::*, App, Context, Entity, FocusHandle, Render, SharedString, Subscription, Window,
+    div, prelude::*, px, App, Context, Entity, FocusHandle, Render, SharedString, Subscription,
+    Window,
 };
 
 use crate::backend::{BackendEvent, Store};
 use crate::models::{Channel, ChannelId, Message};
 use crate::views::emoji_picker::EmojiPicker;
 use crate::views::message_item::MessageItem;
-use crate::views::text_entry::{TextEntry, TextEntryEvent};
+use crate::views::text_input::{TextInput, TextInputEvent};
 use crate::FlareApp;
 
 /// Main message view — mirrors `src/gui/channel_messages.rs` from the GTK version.
 ///
 /// Renders the header bar, the message list (one [`MessageItem`] entity per
-/// message) and the [`TextEntry`] input bar. Messages are loaded from the
+/// message) and the [`TextInput`] input bar. Messages are loaded from the
 /// backend manager when a channel is selected via [`MessageView::set_channel`];
 /// new messages arrive in real time through [`MessageView::handle_backend_event`],
 /// which `MainWindow` feeds from the backend event bus.
@@ -22,31 +23,31 @@ pub struct MessageView {
     channel: Option<Channel>,
     messages: Vec<Message>,
     message_items: Vec<Entity<MessageItem>>,
-    text_entry: Entity<TextEntry>,
+    text_input: Entity<TextInput>,
     emoji_picker: Entity<EmojiPicker>,
     show_emoji_picker: bool,
     show_attach_panel: bool,
     error: Option<SharedString>,
     focus_handle: FocusHandle,
-    /// Keeps the TextEntry subscription alive (dropping a `Subscription`
+    /// Keeps the TextInput subscription alive (dropping a `Subscription`
     /// cancels it).
     _subscriptions: Vec<Subscription>,
 }
 
 impl MessageView {
     pub fn new(app: Entity<FlareApp>, cx: &mut Context<Self>) -> Self {
-        let text_entry = cx.new(|cx| TextEntry::new(app.clone(), cx));
+        let text_input = cx.new(|cx| TextInput::new(app.clone(), cx));
         let emoji_picker = cx.new(|cx| EmojiPicker::new(app.clone(), cx));
 
-        // Wire emoji selection: insert the emoji into the text entry and
+        // Wire emoji selection: insert the emoji into the text input and
         // close the picker (mirrors GTK `TextEntry::insert_emoji`).
         let weak_view = cx.weak_entity();
-        let entry = text_entry.clone();
+        let input = text_input.clone();
         emoji_picker.update(cx, |picker, _cx| {
             picker.set_on_emoji_selected(
-                move |emoji: SharedString, _window: &mut Window, app_cx: &mut App| {
-                    entry.update(app_cx, |entry, cx| {
-                        entry.insert_emoji(emoji.as_str(), cx);
+                move |emoji: SharedString, window: &mut Window, app_cx: &mut App| {
+                    input.update(app_cx, |input, cx| {
+                        input.insert_str(emoji.as_str(), window, cx);
                     });
                     if let Some(view) = weak_view.upgrade() {
                         view.update(app_cx, |view, cx| {
@@ -58,9 +59,9 @@ impl MessageView {
             );
         });
 
-        // Subscribe to the input bar's events (send / attach / emoji picker).
-        let subscription = cx.subscribe(&text_entry, |this, _entity, event, cx| {
-            this.on_text_entry_event(event, cx);
+        // Subscribe to the input field's events (send / changed / submit).
+        let subscription = cx.subscribe(&text_input, |this, _entity, event, cx| {
+            this.on_text_input_event(event, cx);
         });
 
         Self {
@@ -69,7 +70,7 @@ impl MessageView {
             channel: None,
             messages: Vec::new(),
             message_items: Vec::new(),
-            text_entry,
+            text_input,
             emoji_picker,
             show_emoji_picker: false,
             show_attach_panel: false,
@@ -148,9 +149,9 @@ impl MessageView {
             .collect();
     }
 
-    fn on_text_entry_event(&mut self, event: &TextEntryEvent, cx: &mut Context<Self>) {
+    fn on_text_input_event(&mut self, event: &TextInputEvent, cx: &mut Context<Self>) {
         match event {
-            TextEntryEvent::Send(text) => {
+            TextInputEvent::Send(text) => {
                 let Some(channel_id) = self.channel_id else {
                     return;
                 };
@@ -175,15 +176,13 @@ impl MessageView {
                 // The sent message comes back through BackendEvent::NewMessage
                 // (routed here by MainWindow), which appends it to the list.
             }
-            TextEntryEvent::Attach => {
-                self.show_attach_panel = !self.show_attach_panel;
-                self.show_emoji_picker = false;
+            TextInputEvent::Changed(_) => {
+                // Re-render so the send button's enabled state tracks the
+                // field's content.
                 cx.notify();
             }
-            TextEntryEvent::EmojiPicker => {
-                self.show_emoji_picker = !self.show_emoji_picker;
-                self.show_attach_panel = false;
-                cx.notify();
+            TextInputEvent::Submit => {
+                // Enter pressed with an empty field — nothing to send.
             }
         }
     }
@@ -199,6 +198,7 @@ impl Render for MessageView {
             .unwrap_or_else(|| SharedString::from("Flare"));
         let is_group = self.channel.as_ref().is_some_and(|c| c.is_group);
         let error = self.error.clone();
+        let input_is_empty = self.text_input.read(cx).is_empty();
 
         div()
             .track_focus(&self.focus_handle)
@@ -324,7 +324,92 @@ impl Render for MessageView {
                         .child(self.emoji_picker.clone()),
                 )
             })
-            // Input bar
-            .child(self.text_entry.clone())
+            // Input bar: [attach] [text input] [emoji] [send]
+            .child(
+                div()
+                    .flex()
+                    .flex_row()
+                    .items_end()
+                    .gap_2()
+                    .p_3()
+                    .border_t_1()
+                    .border_color(theme.border)
+                    .bg(theme.background)
+                    // Attachment button (GTK: "paste-file")
+                    .child(
+                        div()
+                            .id("attach-button")
+                            .size(px(36.0))
+                            .rounded_full()
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .text_color(theme.muted_foreground)
+                            .hover(|s| s.bg(theme.sidebar_hover))
+                            .cursor_pointer()
+                            .on_click(cx.listener(|this, _, _, cx| {
+                                this.show_attach_panel = !this.show_attach_panel;
+                                this.show_emoji_picker = false;
+                                cx.notify();
+                            }))
+                            .child(div().text_xl().child("+")),
+                    )
+                    // Text input field. The scroll wrapper caps the height
+                    // (TextInput grows vertically without bound — see its
+                    // module docs for the recommended wrapper pattern).
+                    .child(
+                        div()
+                            .id("message-input-scroll")
+                            .flex_1()
+                            .max_h(px(120.0))
+                            .overflow_y_scroll()
+                            .child(self.text_input.clone()),
+                    )
+                    // Emoji picker trigger
+                    .child(
+                        div()
+                            .id("emoji-button")
+                            .size(px(36.0))
+                            .rounded_full()
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .text_color(theme.muted_foreground)
+                            .hover(|s| s.bg(theme.sidebar_hover))
+                            .cursor_pointer()
+                            .on_click(cx.listener(|this, _, _, cx| {
+                                this.show_emoji_picker = !this.show_emoji_picker;
+                                this.show_attach_panel = false;
+                                cx.notify();
+                            }))
+                            .child("☺"),
+                    )
+                    // Send button (GTK: "activate"). TextInput::send no-ops
+                    // (emits Submit) when the field is empty, so the button
+                    // stays clickable but is styled muted while empty.
+                    .child(
+                        div()
+                            .id("send-button")
+                            .size(px(36.0))
+                            .rounded_full()
+                            .bg(if input_is_empty {
+                                theme.muted_foreground
+                            } else {
+                                theme.accent
+                            })
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .cursor_pointer()
+                            .when(!input_is_empty, |el| el.hover(|s| s.opacity(0.8)))
+                            .on_click(cx.listener(|this, _, window, cx| {
+                                let input = this.text_input.clone();
+                                input.update(cx, |input, cx| {
+                                    input.send(window, cx);
+                                });
+                            }))
+                            .child(div().text_color(gpui::white()).child("↑")),
+                    ),
+            )
     }
 }
