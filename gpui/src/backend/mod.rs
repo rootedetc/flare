@@ -13,12 +13,17 @@
 //! - `fmanager::ManagerHandle` is wrapped by [`Manager`], which is
 //!   generic over [`Store`] so the real `fmanager`/`fstore`/`ftypes`
 //!   crates (commented out in `Cargo.toml`) can be plugged in later
-//!   without changing the UI-facing API.
+//!   without changing the UI-facing API. [`SignalManager`] and
+//!   [`SignalStore`] provide that integration with the real crates.
 
 mod manager;
+mod signal_manager;
 mod store;
 
 pub use manager::{ConnectionState, Manager, SetupDecision, SetupState};
+pub use signal_manager::{
+    setup_decision_from_fmanager, SignalManager, SignalSetupDecision, SignalStore,
+};
 pub use store::{demo_own_contact_id, MemoryStore, Store};
 
 use crate::models::{Channel, Contact, Message};

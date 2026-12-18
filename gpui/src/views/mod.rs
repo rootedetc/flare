@@ -6,3 +6,4 @@ pub mod message_item;
 pub mod message_view;
 pub mod setup_view;
 pub mod text_entry;
+pub mod text_input;
