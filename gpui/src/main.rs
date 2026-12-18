@@ -7,6 +7,7 @@ use gpui_platform::application;
 mod theme;
 mod models;
 mod views;
+mod backend;
 
 use theme::FlareTheme;
 use views::{
