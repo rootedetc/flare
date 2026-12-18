@@ -1,6 +1,7 @@
 use gdk::glib::object::IsA;
 use gio::{ApplicationFlags, Settings, SettingsBindFlags};
 
+use std::ops::ControlFlow;
 use std::path::Path;
 
 mod config;
@@ -86,39 +87,37 @@ fn main() {
 
     // Do not start as a service if setting not set
     // Background portal may have created a .desktop file in ~/.config/autostart
-    if app.flags() & ApplicationFlags::IS_SERVICE == ApplicationFlags::IS_SERVICE {
-        let settings = Settings::new(BASE_ID);
-        let run_in_background = settings.boolean("run-in-background");
-        if !run_in_background {
-            return;
+    app.connect_handle_local_options(|app, _| {
+        if is_service(app) && !Settings::new(BASE_ID).boolean("run-in-background") {
+            return ControlFlow::Break(glib::ExitCode::SUCCESS);
         }
-    }
+        ControlFlow::Continue(())
+    });
 
-    match app.register(gio::Cancellable::NONE) {
-        Ok(_) => {}
-        Err(err) => log::warn!("Registration error, {}", err),
-    }
+    app.connect_startup(|app| {
+        sourceview5::init();
+        build_ui(app);
+    });
 
-    if !app.is_remote() {
-        build_ui(&app);
-    }
-    gtk::init().expect("Failed to initialize GTK");
-    sourceview5::init();
     app.run();
+}
+
+fn is_service(app: &adw::Application) -> bool {
+    app.flags().contains(ApplicationFlags::IS_SERVICE)
 }
 
 fn build_ui(app: &adw::Application) {
     let settings = Settings::new(BASE_ID);
     let window = crate::gui::Window::new(app);
     let run_in_background = settings.boolean("run-in-background");
-    let is_service = app.flags() & ApplicationFlags::IS_SERVICE == ApplicationFlags::IS_SERVICE;
+    let skip_activation = Cell::new(is_service(app) && run_in_background);
     settings
         .bind("run-in-background", &window, "hide-on-close")
         .flags(SettingsBindFlags::GET)
         .build();
     init_icons(&<crate::gui::Window as RootExt>::display(&window));
     app.connect_activate(move |_| {
-        if is_service && run_in_background {
+        if skip_activation.replace(false) {
             return;
         }
         window.present();
